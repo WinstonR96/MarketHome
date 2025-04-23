@@ -1,0 +1,21 @@
+﻿@page "/"
+@inject NavigationManager navigationManager
+
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+
+@code{
+    bool isLogged = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (isLogged)
+        {
+            navigationManager.NavigateTo("login");
+        }
+    }
+}
+
