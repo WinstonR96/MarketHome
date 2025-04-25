@@ -1,16 +1,25 @@
 ﻿@page "/login"
 @inject IJSRuntime JSRuntime
+@inject IConfiguration Configuration
+@* @using Microsoft.Extensions.Options
+@inject IOptions<ClientAppSettings>? options *@
 
 
 <h3>Login</h3>
-<button @onclick=ButtonClicked>Iniciar sesión</button>
+<button @onclick=ButtonClicked>@buttonName</button>
 
 
 @code {
+    string buttonName = "Ok";
+
+    // protected override async Task OnInitializedAsync()
+    // {
+    //     buttonName = options?.Value.MensajePrueba;
+    // }
 
     private async Task ButtonClicked()
     {
-        await JSRuntime.InvokeVoidAsync("alert", "Hello world");
+        await JSRuntime.InvokeVoidAsync("alert", Configuration["ClientAppSettings:MensajePrueba"]);
     }
 
 }
