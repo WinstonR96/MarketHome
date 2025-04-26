@@ -1,0 +1,47 @@
+﻿using MarketHome.Application.Services;
+using MarketHome.Domain.Request;
+using MarketHome.Domain.Response;
+using MarketHome.TransversalInfraestructure;
+using Microsoft.AspNetCore.Mvc;
+
+namespace MarketHome.API.Controllers
+{
+    [ApiController]
+    [Route("v1/[controller]")]
+    public class AuthController : ControllerBase
+    {
+        private readonly ILogger<AuthController> _logger;
+        private readonly IBusinessLogicService service;
+
+        public AuthController(ILogger<AuthController> logger, IBusinessLogicService service)
+        {
+            _logger = logger;
+            this.service = service;
+        }
+
+        [HttpPost("register")]
+        public async Task<IActionResult> register([FromBody] AuthDTO entity)
+        {
+            ResponseDTO response = new ResponseDTO();
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    _logger.LogError($"Error en el controller Auth: {ModelState}");
+                    return BadRequest($"Error en el controller Auth: {ModelState}");
+                }
+                var res = await service.InsertUserAuth(entity);
+
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error en Auth controller: {ex.Message}");
+                response.error = true;
+                response.message = ErrorHandler.MSG_ERROR_DESCRIPTION;
+                return StatusCode(StatusCodes.Status500InternalServerError, response);
+            }
+
+        }
+    }
+}

@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using MarketHome.Domain.Models;
+using MarketHome.Domain.Request;
 
 namespace MarketHome.Domain
 {
@@ -6,6 +8,9 @@ namespace MarketHome.Domain
     {
         public MapperConfig()
         {
+            CreateMap<AuthDTO, Auth>()
+                .ForMember(dest => dest.Username, opt => opt.MapFrom(src => src.username))
+                .ForMember(dest => dest.Pass, opt => opt.MapFrom(src => src.password));
         }
     }
 }

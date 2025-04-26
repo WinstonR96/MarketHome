@@ -1,0 +1,8 @@
+﻿namespace MarketHome.Domain.Request
+{
+    public class AuthDTO
+    {
+        public string username { get; set; }
+        public string password { get; set; }
+    }
+}

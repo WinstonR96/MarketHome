@@ -6,6 +6,10 @@ using MarketHome.TransversalInfraestructure;
 using MarketHome.Domain.Models;
 using Microsoft.OpenApi.Models;
 using Serilog;
+using MarketHome.Infraestructure.Repositories;
+using MarketHome.Infraestructure.Repositories.Implements;
+using MarketHome.Infraestructure.Services;
+using MarketHome.Infraestructure.Services.Implements;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -57,4 +61,6 @@ string GetAssemblyVersionDosDig()
 void AddScoped(IServiceCollection services)
 {
     services.AddScoped<IBusinessLogicService, BusinessLogicService>();
+    services.AddScoped<IAuthRepository, AuthRepository>();
+    services.AddScoped<IAuthService, AuthService>();
 }

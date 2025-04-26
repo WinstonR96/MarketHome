@@ -19,10 +19,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\MarketHome.Application\MarketHome.Application.csproj" />
     <ProjectReference Include="..\MarketHome.Domain\MarketHome.Domain.csproj" />
     <ProjectReference Include="..\MarketHome.Infraestructure\MarketHome.Infraestructure.csproj" />
