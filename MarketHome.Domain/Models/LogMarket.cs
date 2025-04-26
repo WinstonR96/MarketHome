@@ -1,0 +1,16 @@
+﻿namespace MarketHome.Domain.Models;
+
+public partial class LogMarket
+{
+    public long Id { get; set; }
+
+    public string Month { get; set; } = null!;
+
+    public long IdProduct { get; set; }
+
+    public int Quantity { get; set; }
+
+    public bool? State { get; set; }
+
+    public virtual Product IdProductNavigation { get; set; } = null!;
+}

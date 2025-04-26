@@ -7,6 +7,14 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.API", "MarketHom
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Client", "MarketHome.Client\MarketHome.Client.csproj", "{5A5981E3-09BE-4E4B-B71D-8B89246DD23E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.TransversalInfraestructure", "MarketHome.TransversalInfraestructure\MarketHome.TransversalInfraestructure.csproj", "{D89170FA-3565-49D0-A474-C00A9E32B0EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Infraestructure", "MarketHome.Infraestructure\MarketHome.Infraestructure.csproj", "{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Domain", "MarketHome.Domain\MarketHome.Domain.csproj", "{5E4056C5-9BB3-472A-B65D-5E3D6F184BE8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Application", "MarketHome.Application\MarketHome.Application.csproj", "{388BF7E9-277E-4449-ABDB-0EFC6330CE55}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +29,22 @@ Global
 		{5A5981E3-09BE-4E4B-B71D-8B89246DD23E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5A5981E3-09BE-4E4B-B71D-8B89246DD23E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5A5981E3-09BE-4E4B-B71D-8B89246DD23E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D89170FA-3565-49D0-A474-C00A9E32B0EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D89170FA-3565-49D0-A474-C00A9E32B0EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D89170FA-3565-49D0-A474-C00A9E32B0EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D89170FA-3565-49D0-A474-C00A9E32B0EE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E4056C5-9BB3-472A-B65D-5E3D6F184BE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E4056C5-9BB3-472A-B65D-5E3D6F184BE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E4056C5-9BB3-472A-B65D-5E3D6F184BE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E4056C5-9BB3-472A-B65D-5E3D6F184BE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{388BF7E9-277E-4449-ABDB-0EFC6330CE55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{388BF7E9-277E-4449-ABDB-0EFC6330CE55}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{388BF7E9-277E-4449-ABDB-0EFC6330CE55}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{388BF7E9-277E-4449-ABDB-0EFC6330CE55}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

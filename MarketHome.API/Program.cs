@@ -1,11 +1,35 @@
+using MarketHome.Application.Services.Implements;
+using MarketHome.Application.Services;
+using System.Reflection;
+using MarketHome.Domain;
+using MarketHome.TransversalInfraestructure;
+using MarketHome.Domain.Models;
+using Microsoft.OpenApi.Models;
+using Serilog;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Host.UseSerilog((context, configuration) =>
+    configuration.ReadFrom.Configuration(context.Configuration));
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(swagger =>
+{
+    swagger.SwaggerDoc("v" + GetAssemblyVersionDosDig(), new OpenApiInfo
+    {
+        Title = Assembly.GetExecutingAssembly().GetName().Name,
+        Version = "v" + GetAssemblyVersionDosDig()
+    });
+});
+
+builder.Services.AddAutoMapper(c => c.AddProfile<MapperConfig>(), typeof(Program));
+builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
+builder.Services.AddOptions();
+builder.Services.AddDbContext<BdContext>();
+AddScoped(builder.Services);
 
 var app = builder.Build();
 
@@ -13,13 +37,24 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v" + GetAssemblyVersionDosDig() + "/swagger.json", Assembly.GetExecutingAssembly().GetName().Name + GetAssemblyVersionDosDig()));
 }
 
 app.UseHttpsRedirection();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 
 app.Run();
+
+string GetAssemblyVersionDosDig()
+{
+    var type = typeof(Assembly).Assembly.GetType();
+    return Assembly.GetAssembly(type).GetName().Version!.ToString().Substring(0, 3);
+}
+
+void AddScoped(IServiceCollection services)
+{
+    services.AddScoped<IBusinessLogicService, BusinessLogicService>();
+}
