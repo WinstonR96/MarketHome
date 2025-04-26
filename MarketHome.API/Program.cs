@@ -30,7 +30,7 @@ builder.Services.AddSwaggerGen(swagger =>
 });
 
 builder.Services.AddAutoMapper(c => c.AddProfile<MapperConfig>(), typeof(Program));
-builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
+builder.Services.Configure<AppConfigAPI>(builder.Configuration.GetSection("AppConfigAPI"));
 builder.Services.AddOptions();
 builder.Services.AddDbContext<BdContext>();
 AddScoped(builder.Services);

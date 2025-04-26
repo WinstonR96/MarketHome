@@ -1,8 +1,7 @@
 ﻿@page "/login"
 @inject IJSRuntime JSRuntime
-@inject IConfiguration Configuration
-@* @using Microsoft.Extensions.Options
-@inject IOptions<ClientAppSettings>? options *@
+@using MarketHome.TransversalInfraestructure
+@inject IOptions<AppConfigWEB> options
 
 
 <h3>Login</h3>
@@ -10,16 +9,16 @@
 
 
 @code {
-    string buttonName = "Ok";
+    string buttonName = "";
 
-    // protected override async Task OnInitializedAsync()
-    // {
-    //     buttonName = options?.Value.MensajePrueba;
-    // }
+    protected override async Task OnInitializedAsync()
+    {
+        buttonName = options.Value.ApiURL;
+    }
 
     private async Task ButtonClicked()
     {
-        await JSRuntime.InvokeVoidAsync("alert", Configuration["ClientAppSettings:MensajePrueba"]);
+        await JSRuntime.InvokeVoidAsync("alert", options.Value.ApiURL);
     }
 
 }

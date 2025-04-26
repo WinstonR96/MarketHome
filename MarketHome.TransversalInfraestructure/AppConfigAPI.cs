@@ -1,6 +1,6 @@
 ﻿namespace MarketHome.TransversalInfraestructure
 {
-    public class AppConfig
+    public class AppConfigAPI
     {
         public DB DB { get; set; }
     }

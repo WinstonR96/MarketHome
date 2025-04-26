@@ -8,7 +8,7 @@ public partial class BdContext : DbContext
 {
     private string connectionString { get; set; }
 
-   public BdContext(DbContextOptions<BdContext> options, IOptions<AppConfig> config)
+   public BdContext(DbContextOptions<BdContext> options, IOptions<AppConfigAPI> config)
         : base(options)
     {
         connectionString = config.Value.DB.dbConnection;
