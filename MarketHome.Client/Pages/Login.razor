@@ -1,24 +1,44 @@
 ﻿@page "/login"
 @inject IJSRuntime JSRuntime
+@using MarketHome.Domain.Request
+@using MarketHome.Domain.Response
 @using MarketHome.TransversalInfraestructure
+@using System.ComponentModel.DataAnnotations;
+@using Newtonsoft.Json
 @inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
 
 
 <h3>Login</h3>
-<button @onclick=ButtonClicked>@buttonName</button>
+<EditForm Model="@authDTO" OnValidSubmit="@login">
+    <DataAnnotationsValidator />
+
+    <InputText @bind-Value="@authDTO.username" placeholder="Username" />
+
+    <InputText @bind-Value="@authDTO.password" placeholder="Password" />
+
+    <button type="submit">Submit</button>
+</EditForm>
 
 
 @code {
+    AuthDTO authDTO = new AuthDTO();
+    ResponseDTO response;
     string buttonName = "";
 
-    protected override async Task OnInitializedAsync()
+    protected async Task login()
     {
-        buttonName = options.Value.ApiURL;
+        // var res = await Http.PostAsJsonAsync($"http://192.168.1.9:8080/API/v1/Auth/login", authDTO);
+       var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/Auth/login", authDTO);
+        var jsonString = await res.Content.ReadAsStringAsync();
+        response = JsonConvert.DeserializeObject<ResponseDTO>(jsonString);
+
+        Console.WriteLine($"Respuesta de la peticion: {response.message}");
     }
 
     private async Task ButtonClicked()
     {
-        await JSRuntime.InvokeVoidAsync("alert", options.Value.ApiURL);
+        await JSRuntime.InvokeVoidAsync("alert", authDTO.username);
     }
 
 }
