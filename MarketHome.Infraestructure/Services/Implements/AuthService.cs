@@ -12,6 +12,18 @@ namespace MarketHome.Infraestructure.Services.Implements
             this.Repository = Repository;
         }
 
+        public async Task<bool> login(string username, string password)
+        {
+            try
+            {
+                return await Repository.login(username, password);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         public async Task<bool> userExists(string username)
         {
             try

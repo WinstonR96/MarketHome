@@ -49,6 +49,33 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"username\": \"WinstonR96\",\r\n  \"password\": \"WinstonR96\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ip}}v1/Auth/login",
+					"host": [
+						"{{ip}}v1"
+					],
+					"path": [
+						"Auth",
+						"login"
+					]
+				}
+			},
+			"response": []
 		}
 	],
 	"event": [

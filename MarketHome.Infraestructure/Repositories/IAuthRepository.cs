@@ -5,5 +5,6 @@ namespace MarketHome.Infraestructure.Repositories
     public interface IAuthRepository : IGenericRepository<Auth>
     {
         Task<bool> userExists(string username);
+        Task<bool> login(string username, string password);
     }
 }

@@ -43,5 +43,30 @@ namespace MarketHome.API.Controllers
             }
 
         }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> login([FromBody] AuthDTO entity)
+        {
+            ResponseDTO response = new ResponseDTO();
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    _logger.LogError($"Error en el controller Auth: {ModelState}");
+                    return BadRequest($"Error en el controller Auth: {ModelState}");
+                }
+                var res = await service.Login(entity);
+
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error en Auth controller: {ex.Message}");
+                response.error = true;
+                response.message = ErrorHandler.MSG_ERROR_DESCRIPTION;
+                return StatusCode(StatusCodes.Status500InternalServerError, response);
+            }
+
+        }
     }
 }

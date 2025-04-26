@@ -57,5 +57,33 @@ namespace MarketHome.Application.Services.Implements
             return responseDTO;            
 
         }
+
+        public async Task<ResponseDTO> Login(AuthDTO entity)
+        {
+            ResponseDTO responseDTO = new ResponseDTO();
+            try
+            {
+                entity.password = Utils.ComputeSha256Hash(entity.password);
+                var response = await authService.login(entity.username, entity.password);
+                if (response)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = ErrorHandler.MSG_LOGIN_SUCCES;
+                    responseDTO.Data = entity;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = ErrorHandler.MSG_LOGIN_FAILED;
+                    
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return responseDTO;
+        }
     }
 }
