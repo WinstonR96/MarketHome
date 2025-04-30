@@ -1,12 +1,14 @@
 ﻿@page "/login"
-@inject IJSRuntime JSRuntime
 @using MarketHome.Domain.Request
 @using MarketHome.Domain.Response
 @using MarketHome.TransversalInfraestructure
-@using System.ComponentModel.DataAnnotations;
-@using Newtonsoft.Json
+@using System.ComponentModel.DataAnnotations
+@using System.Text.Json
 @inject IOptions<AppConfigWEB> options
 @inject HttpClient Http
+@inject ISessionStorageService sessionStorage
+@inject IJSRuntime JSRuntime
+@inject NavigationManager navigationManager
 
 
 <h3>Login</h3>
@@ -23,22 +25,34 @@
 
 @code {
     AuthDTO authDTO = new AuthDTO();
-    ResponseDTO response;
-    string buttonName = "";
+    ResponseDTO? response;
+    bool isLogged = false;
 
     protected async Task login()
     {
-        // var res = await Http.PostAsJsonAsync($"http://192.168.1.9:8080/API/v1/Auth/login", authDTO);
-       var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/Auth/login", authDTO);
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/Auth/login", authDTO);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonConvert.DeserializeObject<ResponseDTO>(jsonString);
-
+        response = JsonSerializer.Deserialize<ResponseDTO>(jsonString);
+        if (!response.error)
+        {
+            sessionStorage.SetItem("isLogged", true);
+            await JSRuntime.InvokeVoidAsync("alert", "Usuario logueado");
+            navigationManager.NavigateTo("home");
+        }
+        else
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "No");
+        }
         Console.WriteLine($"Respuesta de la peticion: {response.message}");
+
     }
 
-    private async Task ButtonClicked()
+    protected override async Task OnInitializedAsync()
     {
-        await JSRuntime.InvokeVoidAsync("alert", authDTO.username);
+        isLogged = sessionStorage.GetItem<bool>("isLogged");
+        if (isLogged)
+        {
+            navigationManager.NavigateTo("home");
+        }
     }
-
 }

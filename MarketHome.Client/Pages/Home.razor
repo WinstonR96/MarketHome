@@ -1,5 +1,7 @@
 ﻿@page "/"
+@page "/home"
 @inject NavigationManager navigationManager
+@inject ISessionStorageService sessionStorage
 
 <PageTitle>Home</PageTitle>
 
@@ -7,15 +9,24 @@
 
 Welcome to your new app.
 
+<button onclick="@cerrarSesion">Cerrar sesión</button>
+
 @code{
-    bool isLogged = true;
+    bool isLogged = false;
 
     protected override async Task OnInitializedAsync()
     {
-        if (isLogged)
+        isLogged = sessionStorage.GetItem<bool>("isLogged");
+        if (!isLogged)
         {
             navigationManager.NavigateTo("login");
         }
+    }
+
+    private void cerrarSesion()
+    {
+        sessionStorage.SetItem("isLogged", false);
+        navigationManager.NavigateTo("login");
     }
 }
 
