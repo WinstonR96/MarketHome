@@ -5,6 +5,7 @@ using MarketHome.Domain.Response;
 using MarketHome.Infraestructure.Services;
 using MarketHome.TransversalInfraestructure;
 using Microsoft.Extensions.Logging;
+using System.Text.Json;
 
 namespace MarketHome.Application.Services.Implements
 {
@@ -21,12 +22,14 @@ namespace MarketHome.Application.Services.Implements
             this.authService = authService;
         }
 
-        public async Task<ResponseDTO> InsertUserAuth(AuthDTO entity)
+        public async Task<ResponseDTO> InsertUserAuth(RequestEncrypDTO entity)
         {
             ResponseDTO responseDTO = new ResponseDTO();
             try
             {
-                var userExists = await authService.userExists(entity.username);
+                var stringEntity = Utils.Base64Decode(entity.data); 
+                var entityAuth = JsonSerializer.Deserialize<AuthDTO>(stringEntity);
+                var userExists = await authService.userExists(entityAuth.username);
                 if (userExists)
                 {
                     responseDTO.error = false;
@@ -34,7 +37,7 @@ namespace MarketHome.Application.Services.Implements
                 }
                 else
                 {
-                    entity.password = Utils.ComputeSha256Hash(entity.password);
+                    entityAuth.password = Utils.ComputeSha256Hash(entityAuth.password);
                     var request = mapper.Map<Auth>(entity);
                     var response = await authService.Insert(request);
                     if (response > 0)
@@ -58,18 +61,20 @@ namespace MarketHome.Application.Services.Implements
 
         }
 
-        public async Task<ResponseDTO> Login(AuthDTO entity)
+        public async Task<ResponseDTO> Login(RequestEncrypDTO entity)
         {
             ResponseDTO responseDTO = new ResponseDTO();
             try
             {
-                entity.password = Utils.ComputeSha256Hash(entity.password);
-                var response = await authService.login(entity.username, entity.password);
+                var stringEntity = Utils.Base64Decode(entity.data);
+                var entityAuth = JsonSerializer.Deserialize<AuthDTO>(stringEntity);
+                entityAuth.password = Utils.ComputeSha256Hash(entityAuth.password);
+                var response = await authService.login(entityAuth.username, entityAuth.password);
                 if (response)
                 {
                     responseDTO.error = false;
                     responseDTO.message = ErrorHandler.MSG_LOGIN_SUCCES;
-                    responseDTO.Data = entity;
+                    responseDTO.Data = entityAuth.username;
                 }
                 else
                 {

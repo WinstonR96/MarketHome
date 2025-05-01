@@ -1,0 +1,21 @@
+Issue seems to be related to the way the Self-signed certificate gets generated from IIS. My issue got resolved after I used powershell to create the self-signed certificate.
+
+Delete previous Certificate
+
+Run Powershell as admin
+
+Paste the following command: New-SelfSignedCertificate -FriendlyName YourCertifcateName -DnsName YourServer -KeyUsage DigitalSignature -NotAfter (Get-Date).AddYears(20)
+
+Replace the “YourCertificateName” to one of your choice.
+
+Replace the “YourServer” to the hostname of the server.
+
+New-SelfSignedCertificate -FriendlyName MarketHomeIIS -DnsName LATAM-1Q61GG3 -KeyUsage DigitalSignature -NotAfter (Get-Date).AddYears(20)
+
+Then press Enter.
+
+The self-signed cert gets created and saved and is now available in IIS.
+
+Open IIS and bind the newly created certificate to the website on the https port.
+
+Refresh your webpage.

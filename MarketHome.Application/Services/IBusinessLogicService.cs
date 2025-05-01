@@ -5,7 +5,7 @@ namespace MarketHome.Application.Services
 {
     public interface IBusinessLogicService
     {
-        Task<ResponseDTO> InsertUserAuth(AuthDTO entity);
-        Task<ResponseDTO> Login(AuthDTO entity);
+        Task<ResponseDTO> InsertUserAuth(RequestEncrypDTO entity);
+        Task<ResponseDTO> Login(RequestEncrypDTO entity);
     }
 }

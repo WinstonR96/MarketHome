@@ -20,7 +20,7 @@ namespace MarketHome.API.Controllers
         }
 
         [HttpPost("register")]
-        public async Task<IActionResult> register([FromBody] AuthDTO entity)
+        public async Task<IActionResult> register([FromBody] RequestEncrypDTO entity)
         {
             ResponseDTO response = new ResponseDTO();
             try
@@ -45,7 +45,7 @@ namespace MarketHome.API.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<IActionResult> login([FromBody] AuthDTO entity)
+        public async Task<IActionResult> login([FromBody] RequestEncrypDTO entity)
         {
             ResponseDTO response = new ResponseDTO();
             try

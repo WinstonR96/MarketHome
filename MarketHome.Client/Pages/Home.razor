@@ -1,11 +1,12 @@
 ﻿@page "/"
 @page "/home"
+@using MarketHome.TransversalInfraestructure
 @inject NavigationManager navigationManager
 @inject ISessionStorageService sessionStorage
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<h1>Hello, @user!</h1>
 
 Welcome to your new app.
 
@@ -13,19 +14,22 @@ Welcome to your new app.
 
 @code{
     bool isLogged = false;
+    string user = String.Empty;
 
     protected override async Task OnInitializedAsync()
     {
-        isLogged = sessionStorage.GetItem<bool>("isLogged");
+        isLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         if (!isLogged)
         {
             navigationManager.NavigateTo("login");
         }
+        user = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
     }
 
     private void cerrarSesion()
     {
-        sessionStorage.SetItem("isLogged", false);
+        sessionStorage.Clear();
+        sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, false);
         navigationManager.NavigateTo("login");
     }
 }
