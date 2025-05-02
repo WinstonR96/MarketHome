@@ -19,7 +19,7 @@ namespace MarketHome.API.Controllers
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            ResponseDTO response = new ResponseDTO();
+            ResponseDTO<string> response = new ResponseDTO<string>();
             try
             {
                 response.error = false;
@@ -37,7 +37,7 @@ namespace MarketHome.API.Controllers
         [HttpPost("Encrypt")]
         public async Task<IActionResult> Encrypt(AuthDTO entity)
         {
-            ResponseDTO response = new ResponseDTO();
+            ResponseDTO<string> response = new ResponseDTO<string>();
             try
             {
                 string dataToJson = JsonSerializer.Serialize<AuthDTO>(entity);

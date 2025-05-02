@@ -14,17 +14,45 @@ namespace MarketHome.Application.Services.Implements
         private readonly ILogger<BusinessLogicService> logger;
         private readonly IMapper mapper;
         private readonly IAuthService authService;
+        private readonly ICategoryService categoryService;
 
-        public BusinessLogicService(ILogger<BusinessLogicService> logger, IMapper mapper, IAuthService authService)
+        public BusinessLogicService(ILogger<BusinessLogicService> logger, IMapper mapper, IAuthService authService, ICategoryService categoryService)
         {
             this.logger = logger;
             this.mapper = mapper;
             this.authService = authService;
+            this.categoryService = categoryService;
         }
 
-        public async Task<ResponseDTO> InsertUserAuth(RequestEncrypDTO entity)
+        public async Task<ResponseDTO<IEnumerable<CategoryDTO>>> GetAllCategory()
         {
-            ResponseDTO responseDTO = new ResponseDTO();
+            ResponseDTO<IEnumerable<CategoryDTO>> responseDTO = new ResponseDTO<IEnumerable<CategoryDTO>>();
+            try
+            {
+                var resList = await categoryService.GetAll();
+                if (resList == null)
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = ErrorHandler.MSG_DATA_NOT_FOUND;
+                }
+                else
+                {
+                    var resListDTO = mapper.Map<IEnumerable<CategoryDTO>>(resList);
+                    responseDTO.error = false;
+                    responseDTO.Data = resListDTO;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return responseDTO;
+        }
+
+        public async Task<ResponseDTO<string>> InsertUserAuth(RequestEncrypDTO entity)
+        {
+            ResponseDTO<string> responseDTO = new ResponseDTO<string>();
             try
             {
                 var stringEntity = Utils.Base64Decode(entity.data); 
@@ -61,9 +89,9 @@ namespace MarketHome.Application.Services.Implements
 
         }
 
-        public async Task<ResponseDTO> Login(RequestEncrypDTO entity)
+        public async Task<ResponseDTO<string>> Login(RequestEncrypDTO entity)
         {
-            ResponseDTO responseDTO = new ResponseDTO();
+            ResponseDTO<string> responseDTO = new ResponseDTO<string>();
             try
             {
                 var stringEntity = Utils.Base64Decode(entity.data);

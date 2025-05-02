@@ -5,26 +5,78 @@
 @inject ISessionStorageService sessionStorage
 
 <PageTitle>Home</PageTitle>
+<div class="container-fluid text-center">
+    <div class="row">
+        <div class="col-sm">
+            <h3>Dashboard</h3>
+        </div>
+        <div class="col-sm">
+        </div>
+        <div class="col-sm">
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Bienvenido, @user
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Perfil</a></li>
+                    <li><a class="dropdown-item" onclick="@cerrarSesion" href="#">Cerrar sesión</a></li>
+                    @* <li><button type="button" class="btn btn-link" onclick="@cerrarSesion">Cerrar sesión</button></li> *@
+                </ul>
+            </div>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Categorias</h5>
+                    <p class="card-text">Se puede listar, crear, actualizar y eliminar categorias.</p>
+                    <button type="button" class="btn btn-primary" onclick="@gotocategorydash">Ir</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Productos</h5>
+                    <p class="card-text">Se puede listar, crear, actualizar y eliminar productos.</p>
+                    <a href="#" class="btn btn-primary">Ir</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Historico</h5>
+                    <p class="card-text">Se puede listar, crear, actualizar y eliminar productos del mercado mes a mes.</p>
+                    <a href="#" class="btn btn-primary">Ir</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-<h1>Hello, @user!</h1>
 
-Welcome to your new app.
+@* Welcome to your new app.
 
-<button onclick="@gotoedit">Ver detalles</button>
-<button onclick="@cerrarSesion">Cerrar sesión</button>
+<button onclick="@gotoedit">Ver detalles</button> *@
+
 
 @code{
-    bool isLogged = false;
-    string user = String.Empty;
+    // bool isLogged = false;
+    // string user = String.Empty; 
+    bool isLogged = true;
+    string user = "Admin";
 
     protected override async Task OnInitializedAsync()
     {
-        isLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
-        if (!isLogged)
-        {
-            navigationManager.NavigateTo("login");
-        }
-        user = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
+        // isLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        // if (!isLogged)
+        // {
+        //     navigationManager.NavigateTo("login");
+        // }
+        // user = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
     }
 
     private void cerrarSesion()
@@ -39,6 +91,9 @@ Welcome to your new app.
         navigationManager.NavigateTo("catalog/edit/1");
     }
 
-
+    private void gotocategorydash()
+    {
+        navigationManager.NavigateTo("category");
+    }
 }
 

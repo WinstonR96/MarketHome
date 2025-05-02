@@ -10,5 +10,6 @@
         public const string MSG_LOGIN_FAILED = "Fallo Login";
         public const string MSG_REGISTERED_FAILED = "No se pudo registrar intentelo de nuevo";
         public const string MSG_ERROR_DESCRIPTION = "Ocurrió un error inesperado";
+        public const string MSG_DATA_NOT_FOUND = "No se encontro record";
     }
 }

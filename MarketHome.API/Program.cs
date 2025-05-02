@@ -68,5 +68,7 @@ void AddScoped(IServiceCollection services)
 {
     services.AddScoped<IBusinessLogicService, BusinessLogicService>();
     services.AddScoped<IAuthRepository, AuthRepository>();
+    services.AddScoped<ICategoryRepository, CategoryRepository>();
     services.AddScoped<IAuthService, AuthService>();
+    services.AddScoped<ICategoryService, CategoryService>();
 }

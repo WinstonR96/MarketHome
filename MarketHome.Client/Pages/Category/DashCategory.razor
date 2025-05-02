@@ -1,0 +1,46 @@
+﻿@page "/category"
+@using MarketHome.Domain.Response
+@using MarketHome.TransversalInfraestructure
+@inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
+
+
+<h3>DashCategory</h3>
+@if (categories == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var category in categories)
+            {
+                <tr>
+                    <td><a href="/category/edit/@category.Id">@category.Id </a></td>
+                    <td>@category.Name</td>
+                    <td>@category.Description</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private IEnumerable<CategoryDTO>? categories;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<CategoryDTO>>>($"{options.Value.ApiURL}v1/category");
+        categories = res.Data;
+    }
+
+
+}

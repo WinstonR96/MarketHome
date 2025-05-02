@@ -1,9 +1,9 @@
 ﻿namespace MarketHome.Domain.Response
 {
-    public class ResponseDTO
+    public class ResponseDTO<T>
     {
         public string message { get; set; }
         public bool error { get; set; }
-        public object? Data { get; set; }
+        public T Data { get; set; }
     }
 }

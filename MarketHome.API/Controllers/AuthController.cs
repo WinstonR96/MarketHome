@@ -22,7 +22,7 @@ namespace MarketHome.API.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> register([FromBody] RequestEncrypDTO entity)
         {
-            ResponseDTO response = new ResponseDTO();
+            ResponseDTO<string> response = new ResponseDTO<string>();
             try
             {
                 if (!ModelState.IsValid)
@@ -47,7 +47,7 @@ namespace MarketHome.API.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> login([FromBody] RequestEncrypDTO entity)
         {
-            ResponseDTO response = new ResponseDTO();
+            ResponseDTO<string> response = new ResponseDTO<string>();
             try
             {
                 if (!ModelState.IsValid)

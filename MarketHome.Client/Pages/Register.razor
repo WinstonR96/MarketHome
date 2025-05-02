@@ -41,7 +41,7 @@
 @code {
     AuthDTO authDTO = new AuthDTO();
     RequestEncrypDTO requestEncrypDTO = new RequestEncrypDTO();
-    ResponseDTO? response;
+    ResponseDTO<string>? response;
     bool isLogged = false;
 
     protected override async Task OnInitializedAsync()
@@ -70,7 +70,7 @@
         requestEncrypDTO.data = dataEncrypt;
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/Auth/register", requestEncrypDTO);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO>(jsonString);
+        response = JsonSerializer.Deserialize<ResponseDTO<string>>(jsonString);
         if (!response.error)
         {            
             await JSRuntime.InvokeVoidAsync("alert", response.message);

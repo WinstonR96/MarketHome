@@ -47,7 +47,7 @@
 @code {
     AuthDTO authDTO = new AuthDTO();
     RequestEncrypDTO requestEncrypDTO = new RequestEncrypDTO();
-    ResponseDTO? response;
+    ResponseDTO<string>? response;
     bool isLogged = false;
 
     protected async Task login()
@@ -67,7 +67,7 @@
         requestEncrypDTO.data = dataEncrypt;
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/Auth/login", requestEncrypDTO);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO>(jsonString);
+        response = JsonSerializer.Deserialize<ResponseDTO<string>>(jsonString);
         if (!response.error)
         {
             sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, true);
