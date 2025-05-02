@@ -34,6 +34,11 @@
             </div>
         </div>        
     </EditForm>
+    <div class="row">
+        <div class="col">
+            ¿No tienes un usuario?, <button type="button" onclick="@gotoregister" class="btn btn-link">registrate aquí</button>
+        </div>
+    </div>
 </div>
 
 
@@ -66,16 +71,13 @@
         if (!response.error)
         {
             sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, true);
-            sessionStorage.SetItem(SessionStorageHandler.USER, response.Data);
-            await JSRuntime.InvokeVoidAsync("alert", "Usuario logueado");
+            sessionStorage.SetItem(SessionStorageHandler.USER, authDTO.username);
             navigationManager.NavigateTo("home");
         }
         else
         {
-            await JSRuntime.InvokeVoidAsync("alert", "No");
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
         }
-        Console.WriteLine($"Respuesta de la peticion: {response.message}");
-
     }
 
     protected override async Task OnInitializedAsync()
@@ -85,5 +87,10 @@
         {
             navigationManager.NavigateTo("home");
         }
+    }
+
+    private void gotoregister()
+    {
+        navigationManager.NavigateTo("register");
     }
 }

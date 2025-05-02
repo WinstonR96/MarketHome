@@ -10,6 +10,7 @@
 
 Welcome to your new app.
 
+<button onclick="@gotoedit">Ver detalles</button>
 <button onclick="@cerrarSesion">Cerrar sesión</button>
 
 @code{
@@ -32,5 +33,12 @@ Welcome to your new app.
         sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, false);
         navigationManager.NavigateTo("login");
     }
+
+    private void gotoedit()
+    {
+        navigationManager.NavigateTo("catalog/edit/1");
+    }
+
+
 }
 

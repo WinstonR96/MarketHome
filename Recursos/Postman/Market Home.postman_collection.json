@@ -85,7 +85,7 @@
 					"script": {
 						"exec": [
 							"var jsonData = pm.response.json()\r",
-							"pm.collectionVariables.set(\"tokenAuth\", jsonData.message)"
+							"pm.collectionVariables.set(\"tokenAuth\", jsonData.data)"
 						],
 						"type": "text/javascript",
 						"packages": {}

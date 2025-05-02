@@ -1,0 +1,11 @@
+﻿@page "/catalog/edit/{Id:int}"
+
+<PageTitle>Edit Catalog</PageTitle>
+
+<h1>Catalog: @Id</h1>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+}

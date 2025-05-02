@@ -38,7 +38,7 @@ namespace MarketHome.Application.Services.Implements
                 else
                 {
                     entityAuth.password = Utils.ComputeSha256Hash(entityAuth.password);
-                    var request = mapper.Map<Auth>(entity);
+                    var request = mapper.Map<Auth>(entityAuth);
                     var response = await authService.Insert(request);
                     if (response > 0)
                     {

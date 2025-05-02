@@ -1,0 +1,85 @@
+﻿@page "/register"
+@using MarketHome.Domain.Request
+@using MarketHome.Domain.Response
+@using MarketHome.TransversalInfraestructure
+@using System.ComponentModel.DataAnnotations
+@using System.Text.Json
+@inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
+@inject ISessionStorageService sessionStorage
+@inject IJSRuntime JSRuntime
+@inject NavigationManager navigationManager
+
+
+<div class="container-fluid text-center">
+    <div class="row">
+        <div class="col">
+            <h3>Register</h3>
+        </div>
+    </div>
+    <EditForm Model="@authDTO" OnValidSubmit="@register">
+        <h1><DataAnnotationsValidator /></h1>
+        <div class="row">
+            <div class="col">
+                <InputText @bind-Value="@authDTO.username" placeholder="Username" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <InputText type="password" @bind-Value="@authDTO.password" typeof="password" placeholder="Password" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <button type="submit">Submit</button>
+            </div>
+        </div>
+    </EditForm>
+</div>
+
+
+@code {
+    AuthDTO authDTO = new AuthDTO();
+    RequestEncrypDTO requestEncrypDTO = new RequestEncrypDTO();
+    ResponseDTO? response;
+    bool isLogged = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        if (isLogged)
+        {
+            navigationManager.NavigateTo("home");
+        }
+    }
+
+    protected async Task register()
+    {
+        if (String.IsNullOrEmpty(authDTO.username))
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar un usuario");
+            return;
+        }
+        if (String.IsNullOrEmpty(authDTO.password))
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar un password");
+            return;
+        }
+        string dataToJson = JsonSerializer.Serialize<AuthDTO>(authDTO);
+        string dataEncrypt = Utils.Base64Encode(dataToJson);
+        requestEncrypDTO.data = dataEncrypt;
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/Auth/register", requestEncrypDTO);
+        var jsonString = await res.Content.ReadAsStringAsync();
+        response = JsonSerializer.Deserialize<ResponseDTO>(jsonString);
+        if (!response.error)
+        {            
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            navigationManager.NavigateTo("login");
+        }
+        else
+        {
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
+        }
+    }
+
+}
