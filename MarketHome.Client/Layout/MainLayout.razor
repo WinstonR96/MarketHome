@@ -1,13 +1,60 @@
 ﻿@inherits LayoutComponentBase
+@using MarketHome.Client.Helper
+@using MarketHome.TransversalInfraestructure
+@inject NavigationManager navigationManager
+@inject ISessionStorageService sessionStorage
+@inject IOptions<AppConfigWEB> options
+@inject AppStateService appStateService;
+@implements IDisposable
+
+
+
 <div class="page">
-    @* <div class="sidebar">
-        <NavMenu />
-    </div> *@
+    @if (appStateService.IsLogged)
+    {
+        <div class="sidebar">
+            <NavMenu />
+        </div>
+    }
 
     <main>
-        @* <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>*@
-            @Body
+        @if (appStateService.IsLogged)
+        {
+            <div class="top-row px-4">
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Bienvenido, @appStateService.User
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Perfil</a></li>
+                        <li><button type="button" class="btn btn-link" onclick="@cerrarSesion">Cerrar sesión</button></li>
+                    </ul>
+                </div>
+            </div>
+        }
+        @Body
     </main>
 </div>
+
+@code{
+
+    protected override void OnInitialized()
+    {
+        appStateService.OnChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        appStateService.OnChange -= StateHasChanged;
+    }
+
+    private void cerrarSesion()
+    {
+        sessionStorage.Clear();
+        sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, false);
+        appStateService.IsLogged = false;
+        appStateService.User = String.Empty;
+        navigationManager.NavigateTo("login");
+    }
+
+}
