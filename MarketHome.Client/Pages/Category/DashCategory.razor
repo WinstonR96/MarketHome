@@ -14,6 +14,7 @@
 else
 {
     <button onclick="@gotocreate">Crear</button>
+        <button onclick="@gotohome">Volver</button>
     <table class="table">
         <thead>
             <tr>
@@ -26,7 +27,7 @@ else
             @foreach (var category in categories)
             {
                 <tr>
-                    <td><a href="/category/edit/@category.Id">@category.Id </a></td>
+                    <td><a @onclick="() => gotoedit(category.Id)" class="btn btn-link">@category.Id </a></td>
                     <td>@category.Name</td>
                     <td>@category.Description</td>
                 </tr>
@@ -49,5 +50,13 @@ else
         navigationManager.NavigateTo("category/create");
     }
 
+    private void gotohome()
+    {
+        navigationManager.NavigateTo("home");
+    }
 
+    private void gotoedit(long id)
+    {
+        navigationManager.NavigateTo($"category/edit/{id}");
+    }
 }
