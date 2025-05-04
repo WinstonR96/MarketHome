@@ -14,13 +14,15 @@ namespace MarketHome.Application.Services.Implements
         private readonly IMapper mapper;
         private readonly IAuthService authService;
         private readonly ICategoryService categoryService;
+        private readonly IProductService productService;
 
-        public BusinessLogicService(ILogger<BusinessLogicService> logger, IMapper mapper, IAuthService authService, ICategoryService categoryService)
+        public BusinessLogicService(ILogger<BusinessLogicService> logger, IMapper mapper, IAuthService authService, ICategoryService categoryService, IProductService productService)
         {
             this.logger = logger;
             this.mapper = mapper;
             this.authService = authService;
             this.categoryService = categoryService;
+            this.productService = productService;
         }
 
         public async Task<ResponseDTO<CategoryDTO>> CreateCategory(CategoryDTO categoryDTO)
@@ -73,6 +75,31 @@ namespace MarketHome.Application.Services.Implements
                 throw ex;
             }
 
+            return responseDTO;
+        }
+
+        public async Task<ResponseDTO<IEnumerable<ProductDTO>>> GetAllProduct()
+        {
+            ResponseDTO<IEnumerable<ProductDTO>> responseDTO = new ResponseDTO<IEnumerable<ProductDTO>>();
+            try
+            {
+                var resList = await productService.GetAllProductInclude();
+                var resListDTO = mapper.Map<IEnumerable<ProductDTO>>(resList);
+                if (resList.Any())
+                {
+                    responseDTO.error = false;
+                    responseDTO.Data = resListDTO;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
             return responseDTO;
         }
 

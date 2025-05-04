@@ -11,5 +11,17 @@ namespace MarketHome.Infraestructure.Services.Implements
         {
             this.Repository = Repository;
         }
+
+        public async Task<IEnumerable<Product>> GetAllProductInclude()
+        {
+            try
+            {
+                return await Repository.GetAllProductInclude();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
     }
 }

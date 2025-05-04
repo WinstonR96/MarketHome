@@ -1,4 +1,5 @@
 ﻿using MarketHome.Domain.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace MarketHome.Infraestructure.Repositories.Implements
 {
@@ -8,6 +9,19 @@ namespace MarketHome.Infraestructure.Repositories.Implements
         public ProductRepository(BdContext dbContext) : base(dbContext)
         {
             this.dbContext = dbContext;
+        }
+
+        public async Task<IEnumerable<Product>> GetAllProductInclude()
+        {
+            try
+            {
+                var res = dbContext.Products.Include(c => c.IdCategoryNavigation).ToList();
+                return res;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
     }
 }
