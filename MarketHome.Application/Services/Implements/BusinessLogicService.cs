@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
+using MarketHome.Domain.DTOs;
 using MarketHome.Domain.Models;
-using MarketHome.Domain.Request;
-using MarketHome.Domain.Response;
 using MarketHome.Infraestructure.Services;
 using MarketHome.TransversalInfraestructure;
 using Microsoft.Extensions.Logging;

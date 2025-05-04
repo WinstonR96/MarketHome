@@ -19,4 +19,8 @@
     <ProjectReference Include="..\MarketHome.TransversalInfraestructure\MarketHome.TransversalInfraestructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Pages\Product\" />
+  </ItemGroup>
+
 </Project>

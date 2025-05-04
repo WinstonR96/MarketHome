@@ -1,4 +1,4 @@
-﻿namespace MarketHome.Domain.Response
+﻿namespace MarketHome.Domain.DTOs
 {
     public class CategoryDTO
     {

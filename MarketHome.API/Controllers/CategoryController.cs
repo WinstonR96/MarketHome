@@ -1,6 +1,5 @@
 ﻿using MarketHome.Application.Services;
-using MarketHome.Domain.Request;
-using MarketHome.Domain.Response;
+using MarketHome.Domain.DTOs;
 using MarketHome.TransversalInfraestructure;
 using Microsoft.AspNetCore.Mvc;
 

@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace MarketHome.Domain.Request
+﻿namespace MarketHome.Domain.DTOs
 {
     public class AuthDTO
     {

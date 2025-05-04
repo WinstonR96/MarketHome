@@ -1,5 +1,4 @@
-﻿using MarketHome.Domain.Request;
-using MarketHome.Domain.Response;
+﻿using MarketHome.Domain.DTOs;
 
 namespace MarketHome.Application.Services
 {

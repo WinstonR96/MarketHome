@@ -1,4 +1,4 @@
-﻿namespace MarketHome.Domain.Request
+﻿namespace MarketHome.Domain.DTOs
 {
     public class RequestEncrypDTO
     {

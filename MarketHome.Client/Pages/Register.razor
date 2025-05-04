@@ -1,9 +1,8 @@
 ﻿@page "/register"
-@using MarketHome.Domain.Request
-@using MarketHome.Domain.Response
-@using MarketHome.TransversalInfraestructure
 @using System.ComponentModel.DataAnnotations
 @using System.Text.Json
+@using MarketHome.Domain.DTOs
+@using MarketHome.TransversalInfraestructure
 @inject IOptions<AppConfigWEB> options
 @inject HttpClient Http
 @inject ISessionStorageService sessionStorage
