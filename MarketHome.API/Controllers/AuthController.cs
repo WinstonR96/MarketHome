@@ -38,7 +38,7 @@ namespace MarketHome.API.Controllers
             {
                 _logger.LogError($"Error en Auth controller: {ex.Message}");
                 response.error = true;
-                response.message = ErrorHandler.MSG_ERROR_DESCRIPTION;
+                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
                 return StatusCode(StatusCodes.Status500InternalServerError, response);
             }
 
@@ -63,7 +63,7 @@ namespace MarketHome.API.Controllers
             {
                 _logger.LogError($"Error en Auth controller: {ex.Message}");
                 response.error = true;
-                response.message = ErrorHandler.MSG_ERROR_DESCRIPTION;
+                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
                 return StatusCode(StatusCodes.Status500InternalServerError, response);
             }
 

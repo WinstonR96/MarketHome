@@ -1,6 +1,6 @@
 ﻿namespace MarketHome.TransversalInfraestructure
 {
-    public static class ErrorHandler
+    public static class MessageHandler
     {
         public const string MSG_API_WORKS = "API funciona";
         public const string MSG_API_DOESNTWORKS = "API no funciona";

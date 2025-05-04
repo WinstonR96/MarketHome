@@ -23,13 +23,13 @@ namespace MarketHome.API.Controllers
             try
             {
                 response.error = false;
-                response.message = ErrorHandler.MSG_API_WORKS;
+                response.message = MessageHandler.MSG_API_WORKS;
                 return Ok(response);
             }
             catch (Exception ex)
             {
                 response.error = true;
-                response.message = ErrorHandler.MSG_API_DOESNTWORKS;
+                response.message = MessageHandler.MSG_API_DOESNTWORKS;
                 return StatusCode(StatusCodes.Status500InternalServerError, response);
             }
         }
@@ -49,7 +49,7 @@ namespace MarketHome.API.Controllers
             catch (Exception ex)
             {
                 response.error = true;
-                response.message = ErrorHandler.MSG_API_DOESNTWORKS;
+                response.message = MessageHandler.MSG_API_DOESNTWORKS;
                 return StatusCode(StatusCodes.Status500InternalServerError, response);
             }
         }

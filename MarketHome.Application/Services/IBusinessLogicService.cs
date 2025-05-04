@@ -8,5 +8,8 @@ namespace MarketHome.Application.Services
         Task<ResponseDTO<string>> InsertUserAuth(RequestEncrypDTO entity);
         Task<ResponseDTO<string>> Login(RequestEncrypDTO entity);
         Task<ResponseDTO<IEnumerable<CategoryDTO>>> GetAllCategory();
+        Task<ResponseDTO<CategoryDTO>> GetCategoryById(long Id);
+        Task<ResponseDTO<CategoryDTO>> UpdateCategory(CategoryDTO categoryDTO);
+        Task<ResponseDTO<CategoryDTO>> CreateCategory(CategoryDTO categoryDTO);
     }
 }

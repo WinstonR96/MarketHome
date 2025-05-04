@@ -1,11 +1,88 @@
 ﻿@page "/category/edit/{Id:int}"
+@using MarketHome.Domain.Response
+@using MarketHome.TransversalInfraestructure
+@using System.Text.Json
+@inject IJSRuntime JSRuntime
+@inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
+@inject NavigationManager navigationManager
 
 <PageTitle>Edit Catalog</PageTitle>
 
-<h1>Catalog: @Id</h1>
+<h1>Category: @Id</h1>
+
+<div class="container-fluid text-center">
+    <div class="row">
+        <div class="col">
+            <h3>Editar Categoria</h3>
+        </div>
+    </div>
+    <EditForm Model="@category" OnValidSubmit="@Edit">
+        <h1><DataAnnotationsValidator /></h1>
+        <div class="row">
+            <div class="col">
+                <label>Ingresar nombre categoria</label><br />
+                <InputText @bind-Value="@category.Name"/>
+            </div>
+        </div>
+        <br/>
+        <div class="row">
+            <div class="col">
+                <label>Ingresar descripción categoria</label><br />
+                <InputTextArea @bind-Value="@category.Description" />
+            </div>
+        </div>
+        <br/>
+        <div class="row">
+            <div class="col">
+                <button class="btn btn-primary" type="submit">Actualizar</button><br /><br/>
+                <button class="btn btn-primary" onclick="@gotodash">Cancelar</button>
+            </div>
+        </div>
+    </EditForm>
+</div>
 
 @code {
     [Parameter]
     public int Id { get; set; }
+
+    private CategoryDTO? category = new CategoryDTO();
+    ResponseDTO<CategoryDTO>? response;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var res = await Http.GetFromJsonAsync<ResponseDTO<CategoryDTO>>($"{options.Value.ApiURL}v1/category/{Id}");
+        category = res.Data;
+    }
+
+    protected async Task Edit()
+    {
+        if (String.IsNullOrEmpty(category.Name))
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una categoria");
+            return;
+        }
+        if (String.IsNullOrEmpty(category.Description))
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una descripción");
+            return;
+        }
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/category/update", category);
+        var jsonString = await res.Content.ReadAsStringAsync();
+        response = JsonSerializer.Deserialize<ResponseDTO<CategoryDTO>>(jsonString);
+        if (!response.error)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            navigationManager.NavigateTo("category");
+        }
+        else
+        {
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
+        }
+    }
+    private void gotodash()
+    {
+        navigationManager.NavigateTo("category");
+    }
 
 }

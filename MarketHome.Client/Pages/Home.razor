@@ -3,6 +3,7 @@
 @using MarketHome.TransversalInfraestructure
 @inject NavigationManager navigationManager
 @inject ISessionStorageService sessionStorage
+@inject IOptions<AppConfigWEB> options
 
 <PageTitle>Home</PageTitle>
 <div class="container-fluid text-center">
@@ -64,19 +65,22 @@
 
 
 @code{
-    // bool isLogged = false;
-    // string user = String.Empty; 
-    bool isLogged = true;
-    string user = "Admin";
+    bool isLogged = false;
+    string user = String.Empty;
 
     protected override async Task OnInitializedAsync()
     {
-        // isLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
-        // if (!isLogged)
-        // {
-        //     navigationManager.NavigateTo("login");
-        // }
-        // user = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
+        if (options.Value.debug)
+        {
+            sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, true);
+            sessionStorage.SetItem(SessionStorageHandler.USER, "Admin");
+        }
+        isLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        if (!isLogged)
+        {
+            navigationManager.NavigateTo("login");
+        }
+        user = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
     }
 
     private void cerrarSesion()

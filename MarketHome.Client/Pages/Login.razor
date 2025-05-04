@@ -20,17 +20,21 @@
         <h1><DataAnnotationsValidator /></h1>
         <div class="row">
             <div class="col">
+                <label>Ingrese username</label><br/>
                 <InputText @bind-Value="@authDTO.username" placeholder="Username" />
             </div>
         </div>
+        <br />
         <div class="row">
             <div class="col">
+                <label>Ingrese contraseña</label><br />
                 <InputText type="password" @bind-Value="@authDTO.password" typeof="password" placeholder="Password" />
             </div>
         </div>
+        <br />
         <div class="row">
             <div class="col">
-                <button type="submit">Submit</button>
+                <button type="submit">Iniciar Sesión</button>
             </div>
         </div>        
     </EditForm>

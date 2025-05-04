@@ -21,20 +21,29 @@
         <h1><DataAnnotationsValidator /></h1>
         <div class="row">
             <div class="col">
+                <label>Ingrese username</label><br />
                 <InputText @bind-Value="@authDTO.username" placeholder="Username" />
             </div>
         </div>
+        <br/>
         <div class="row">
             <div class="col">
+                <label>Ingrese contraseña</label><br />
                 <InputText type="password" @bind-Value="@authDTO.password" typeof="password" placeholder="Password" />
             </div>
         </div>
+        <br/>
         <div class="row">
             <div class="col">
-                <button type="submit">Submit</button>
+                <button type="submit">Registrar</button>
             </div>
         </div>
     </EditForm>
+    <div class="row">
+        <div class="col">
+            ¿Ya tienes un usuario?, <button type="button" onclick="@gotologin" class="btn btn-link">Iniciar sesión aquí</button>
+        </div>
+    </div>
 </div>
 
 
@@ -80,6 +89,11 @@
         {
             await JSRuntime.InvokeVoidAsync("alert", response.message);
         }
+    }
+
+    private void gotologin()
+    {
+        navigationManager.NavigateTo("login");
     }
 
 }

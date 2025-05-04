@@ -24,6 +24,32 @@ namespace MarketHome.Application.Services.Implements
             this.categoryService = categoryService;
         }
 
+        public async Task<ResponseDTO<CategoryDTO>> CreateCategory(CategoryDTO categoryDTO)
+        {
+            ResponseDTO<CategoryDTO> responseDTO = new ResponseDTO<CategoryDTO>();
+            try
+            {
+                var category = mapper.Map<Category>(categoryDTO);
+                var res = await categoryService.Insert(category);
+                if (res > 0)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                    responseDTO.Data = categoryDTO;
+                }
+                else
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                }
+                return responseDTO;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         public async Task<ResponseDTO<IEnumerable<CategoryDTO>>> GetAllCategory()
         {
             ResponseDTO<IEnumerable<CategoryDTO>> responseDTO = new ResponseDTO<IEnumerable<CategoryDTO>>();
@@ -33,13 +59,40 @@ namespace MarketHome.Application.Services.Implements
                 if (resList == null)
                 {
                     responseDTO.error = true;
-                    responseDTO.message = ErrorHandler.MSG_DATA_NOT_FOUND;
+                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
                 }
                 else
                 {
+                    resList = resList.Where(s => s.State == true);
                     var resListDTO = mapper.Map<IEnumerable<CategoryDTO>>(resList);
                     responseDTO.error = false;
                     responseDTO.Data = resListDTO;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return responseDTO;
+        }
+
+        public async Task<ResponseDTO<CategoryDTO>> GetCategoryById(long Id)
+        {
+            ResponseDTO<CategoryDTO> responseDTO = new ResponseDTO<CategoryDTO>();
+            try
+            {
+                var categoryRes = await categoryService.GetById(Id);
+                if (categoryRes == null || categoryRes.State == false)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
+                }
+                else
+                {
+                    var categoryDTO = mapper.Map<CategoryDTO>(categoryRes);
+                    responseDTO.error = false;
+                    responseDTO.Data = categoryDTO;
                 }
             }
             catch (Exception ex)
@@ -61,7 +114,7 @@ namespace MarketHome.Application.Services.Implements
                 if (userExists)
                 {
                     responseDTO.error = false;
-                    responseDTO.message = ErrorHandler.MSG_USERExists;
+                    responseDTO.message = MessageHandler.MSG_USERExists;
                 }
                 else
                 {
@@ -71,12 +124,12 @@ namespace MarketHome.Application.Services.Implements
                     if (response > 0)
                     {
                         responseDTO.error = false;
-                        responseDTO.message = ErrorHandler.MSG_REGISTERED_SUCCES;
+                        responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
                     }
                     else
                     {
                         responseDTO.error = true;
-                        responseDTO.message = ErrorHandler.MSG_REGISTERED_FAILED;
+                        responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
                     }
                 }                           
             }
@@ -101,14 +154,42 @@ namespace MarketHome.Application.Services.Implements
                 if (response)
                 {
                     responseDTO.error = false;
-                    responseDTO.message = ErrorHandler.MSG_LOGIN_SUCCES;
+                    responseDTO.message = MessageHandler.MSG_LOGIN_SUCCES;
                     responseDTO.Data = entityAuth.username;
                 }
                 else
                 {
                     responseDTO.error = true;
-                    responseDTO.message = ErrorHandler.MSG_LOGIN_FAILED;
+                    responseDTO.message = MessageHandler.MSG_LOGIN_FAILED;
                     
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return responseDTO;
+        }
+
+        public async Task<ResponseDTO<CategoryDTO>> UpdateCategory(CategoryDTO categoryDTO)
+        {
+            ResponseDTO<CategoryDTO> responseDTO = new ResponseDTO<CategoryDTO>();
+            try
+            {
+                var category = mapper.Map<Category>(categoryDTO);
+                category.State = true;
+                var res = await categoryService.Update(category);
+                if (res == null)
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                }
+                else
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                    responseDTO.Data = categoryDTO;
                 }
             }
             catch (Exception ex)
