@@ -1,0 +1,53 @@
+﻿@page "/product"
+@using MarketHome.Domain.DTOs
+@using MarketHome.TransversalInfraestructure
+@inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
+
+
+@if (products == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+
+<div class="container">
+    <div class="row">
+        <div class="col text-center">
+            <h3>Productos</h3>
+        </div>
+    </div>
+    <div class="row">
+        @foreach (var product in products)
+        {
+            <div class="col-md-4">
+                <div class="card-group">
+                    <div class="card">
+                        <img src="@product.UrlImage" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="card-text">@product.Description</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-body-secondary">@product.Category</small>
+                            <span class="bi bi-plus-circle-fill" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+}
+
+
+@code {
+    private IEnumerable<ProductDTO>? products = new List<ProductDTO>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<ProductDTO>>>($"{options.Value.ApiURL}v1/product");
+        products = res.Data;
+    }
+}
