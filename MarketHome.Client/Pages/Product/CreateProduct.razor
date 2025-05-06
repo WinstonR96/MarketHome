@@ -1,6 +1,122 @@
 ﻿@page "/product/create"
-<h3>CreateProduct</h3>
+@using System.Text.Json
+@using MarketHome.Domain.DTOs
+@using MarketHome.TransversalInfraestructure
+@inject IJSRuntime JSRuntime
+@inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
+@inject NavigationManager navigationManager
+
+<div class="container-fluid text-center">
+    <br />
+    <div class="row">
+        <div class="col"></div>
+        <div class="col">
+            <h3>Crear Producto</h3>
+        </div>
+        <div class="col text-end">
+            <button class="btn btn-primary" onclick="@gotodash">Cancelar</button>
+        </div>
+    </div>
+    <EditForm Model="@product" OnValidSubmit="@Create">
+        <h1><DataAnnotationsValidator /></h1>
+        <div class="row">
+            <div class="col">
+                <label>Ingresar nombre producto</label><br />
+                <InputText @bind-Value="@product.Name" />
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col">
+                <label>Ingresar descripción producto</label><br />
+                <InputTextArea @bind-Value="@product.Description" />
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col">
+                <label>Seleccione Categoria</label><br />
+                <InputSelect @bind-Value="@product!.IdCategory">
+                    @if(categories != null)
+                    {
+                        <option value="0">Seleccione</option>
+                        @foreach (var category in categories)
+                        {
+                            <option value="@category.Id">@category.Name</option>
+                        }
+                    }
+                    @* @if(product.IdCategory is null)
+                    {
+                        <option value="0">Seleccione</option>
+                    }
+                    else
+                    {
+                        <option value=@product?.IdCategory>@product?.Category</option>
+                    }     *@                
+                    @* @if (product.IdCategory is not null)
+                    {
+                        <option value="">Seleccione</option>
+                    } *@
+                </InputSelect>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col">
+                <button class="btn btn-primary" type="submit">Crear</button>
+            </div>
+        </div>
+    </EditForm>
+</div>
+
 
 @code {
+    private IEnumerable<CategoryDTO>? categories;
+    private ProductDTO? product = new ProductDTO();
+    ResponseDTO<ProductDTO>? response;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<CategoryDTO>>>($"{options.Value.ApiURL}v1/category");
+        categories = res.Data;
+    }
+
+    protected async Task Create()
+    {
+        if (String.IsNullOrEmpty(product.Name))
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar un producto");
+            return;
+        }
+        if (String.IsNullOrEmpty(product.Description))
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una descripción");
+            return;
+        }
+        if (product.IdCategory == 0)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Debe asignar una categoria");
+            return;
+        }
+        Console.WriteLine($"categoria seleccionada: {product.IdCategory}");
+        // var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/product", product);
+        // var jsonString = await res.Content.ReadAsStringAsync();
+        // response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
+        // if (!response.error)
+        // {
+        //     await JSRuntime.InvokeVoidAsync("alert", response.message);
+        //     navigationManager.NavigateTo("product");
+        // }
+        // else
+        // {
+        //     await JSRuntime.InvokeVoidAsync("alert", response.message);
+        // }
+    }
+
+    private void gotodash()
+    {
+        navigationManager.NavigateTo("product");
+    }
 
 }

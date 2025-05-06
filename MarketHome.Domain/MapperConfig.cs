@@ -25,7 +25,7 @@ namespace MarketHome.Domain
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))
                 .ForMember(dest => dest.Description, opt => opt.MapFrom(src => src.Description))
-                .ForMember(dest => dest.IdCategory, opt => opt.MapFrom(src => src.Category));
+                .ForMember(dest => dest.IdCategory, opt => opt.MapFrom(src => src.IdCategory));
 
             CreateMap<Product, ProductDTO>()
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))

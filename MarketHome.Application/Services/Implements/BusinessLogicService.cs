@@ -51,6 +51,33 @@ namespace MarketHome.Application.Services.Implements
             }
         }
 
+        public async Task<ResponseDTO<ProductDTO>> CreateProduct(ProductDTO productDTO)
+        {
+            ResponseDTO<ProductDTO> responseDTO = new ResponseDTO<ProductDTO>();
+            try
+            {
+                var product = mapper.Map<Product>(productDTO);
+                var res = await productService.Insert(product);
+                if (res > 0)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                    responseDTO.Data = productDTO;
+                }
+                else
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                }
+
+                return responseDTO;
+            }
+            catch(Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         public async Task<ResponseDTO<IEnumerable<CategoryDTO>>> GetAllCategory()
         {
             ResponseDTO<IEnumerable<CategoryDTO>> responseDTO = new ResponseDTO<IEnumerable<CategoryDTO>>();

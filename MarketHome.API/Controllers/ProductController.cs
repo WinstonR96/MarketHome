@@ -29,7 +29,25 @@ namespace MarketHome.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError($"Error en category controller: {ex.Message}");
+                _logger.LogError($"Error en product controller: {ex.Message}");
+                response.error = true;
+                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
+                return StatusCode(StatusCodes.Status500InternalServerError, response);
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Post([FromBody] ProductDTO entity)
+        {
+            ResponseDTO<ProductDTO> response = new ResponseDTO<ProductDTO>();
+            try
+            {
+                var res = await service.CreateProduct(entity);
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error en product controller: {ex.Message}");
                 response.error = true;
                 response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
                 return StatusCode(StatusCodes.Status500InternalServerError, response);
