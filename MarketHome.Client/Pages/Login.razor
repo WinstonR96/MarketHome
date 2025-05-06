@@ -12,60 +12,91 @@
 @inject AppStateService appStateService;
 
 
-<div class="container-fluid text-center">
+<div class="container-fluid text-center" style="height: 100vh !important">
     <div class="row">
-        <div class="col">
-            <h3>Login</h3>
+        <div class="col-8">
+            <br />
+            <img src="fondomain.svg" style="font-size: 5em;" />
         </div>
-    </div>
-    <EditForm Model="@authDTO" OnValidSubmit="@login">
-        <h1><DataAnnotationsValidator /></h1>
-        <div class="row">
-            <div class="col">
-                <label>Ingrese username</label><br/>
-                <InputText @bind-Value="@authDTO.username" placeholder="Username" />
+        <div class="col-4">
+            <br /><br /><br />
+            <div class="row">
+                <div class="col">
+                    <h1>
+                        <span><i class="bi bi-box-arrow-in-right" style="font-size: 3em;"></i></span>
+                        <br />Login</h1>
+
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <EditForm Model="@authDTO" OnValidSubmit="@login">
+                            <h1><DataAnnotationsValidator /></h1>
+                            <div class="row">
+                                <div class="col">
+                                    <label>Ingrese username</label><br />
+                                    <InputText class="form-control-sm" @bind-Value="@authDTO.username" placeholder="Username" />
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col">
+                                    <label>Ingrese contraseña</label><br />
+                                    <InputText class="form-control-sm" type="password" @bind-Value="@authDTO.password" typeof="password" placeholder="Password" />
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col">
+                                    <button class="btn btn-primary" type="submit">Iniciar Sesión</button>
+                                </div>
+                            </div>
+                        </EditForm>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        ¿No tienes un usuario? <button type="button" onclick="@gotoregister" class="btn btn-link">Registrate aquí</button>
+                    </div>
+                </div>
+                @if (error)
+                {
+                    <div class="row">
+                        <div class="col-sm">
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                @errorMessage
+                                <button type="button" class="btn-close" onclick="@closeAlert" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                    </div>
+                }
+
             </div>
-        </div>
-        <br />
-        <div class="row">
-            <div class="col">
-                <label>Ingrese contraseña</label><br />
-                <InputText type="password" @bind-Value="@authDTO.password" typeof="password" placeholder="Password" />
-            </div>
-        </div>
-        <br />
-        <div class="row">
-            <div class="col">
-                <button type="submit">Iniciar Sesión</button>
-            </div>
-        </div>        
-    </EditForm>
-    <div class="row">
-        <div class="col">
-            ¿No tienes un usuario?, <button type="button" onclick="@gotoregister" class="btn btn-link">registrate aquí</button>
         </div>
     </div>
 </div>
-
-
-
 
 @code {
     AuthDTO authDTO = new AuthDTO();
     RequestEncrypDTO requestEncrypDTO = new RequestEncrypDTO();
     ResponseDTO<string>? response;
     bool isLogged = false;
+    bool error = false;
+    string errorMessage = String.Empty;
 
     protected async Task login()
     {
         if (String.IsNullOrEmpty(authDTO.username))
         {
-            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar un usuario");
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar un usuario");
+            error = true;
+            errorMessage = "Debe diligenciar un usuario";
             return;
         }
         if (String.IsNullOrEmpty(authDTO.password))
         {
-            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar un password");
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar un password");
+            error = true;
+            errorMessage = "Debe diligenciar un password";
             return;
         }
         string dataToJson = JsonSerializer.Serialize<AuthDTO>(authDTO);
@@ -84,7 +115,9 @@
         }
         else
         {
-            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            error = true;
+            errorMessage = response.message;
+            //await JSRuntime.InvokeVoidAsync("alert", response.message);
         }
     }
 
@@ -100,5 +133,10 @@
     private void gotoregister()
     {
         navigationManager.NavigateTo("register");
+    }
+
+    private void closeAlert()
+    {
+        error = false;
     }
 }

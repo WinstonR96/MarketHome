@@ -23,21 +23,21 @@
         <div class="row">
             <div class="col">
                 <label>Ingresar nombre producto</label><br />
-                <InputText @bind-Value="@product.Name" />
+                <InputText class="form-control-sm" @bind-Value="@product.Name" />
             </div>
         </div>
         <br />
         <div class="row">
             <div class="col">
                 <label>Ingresar descripción producto</label><br />
-                <InputTextArea @bind-Value="@product.Description" />
+                <InputTextArea class="form-control-sm" @bind-Value="@product.Description" />
             </div>
         </div>
         <br />
         <div class="row">
             <div class="col">
                 <label>Seleccione Categoria</label><br />
-                <InputSelect @bind-Value="@product!.IdCategory">
+                <InputSelect class="form-control-sm" @bind-Value="@product!.IdCategory">
                     @if(categories != null)
                     {
                         <option value="0">Seleccione</option>
@@ -59,6 +59,13 @@
                         <option value="">Seleccione</option>
                     } *@
                 </InputSelect>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col">
+                <label>Ingresar descripción producto</label><br />
+                <InputFile class="form-control-sm" OnChange="OnFileChange"/>
             </div>
         </div>
         <br />
@@ -100,23 +107,44 @@
             return;
         }
         Console.WriteLine($"categoria seleccionada: {product.IdCategory}");
-        // var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/product", product);
-        // var jsonString = await res.Content.ReadAsStringAsync();
-        // response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
-        // if (!response.error)
-        // {
-        //     await JSRuntime.InvokeVoidAsync("alert", response.message);
-        //     navigationManager.NavigateTo("product");
-        // }
-        // else
-        // {
-        //     await JSRuntime.InvokeVoidAsync("alert", response.message);
-        // }
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/product", product);
+        var jsonString = await res.Content.ReadAsStringAsync();
+        response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
+        if (!response.error)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            navigationManager.NavigateTo("product");
+        }
+        else
+        {
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
+        }
     }
 
     private void gotodash()
     {
         navigationManager.NavigateTo("product");
+    }
+
+    private async Task OnFileChange(InputFileChangeEventArgs e)
+    {
+        if (e.File.Name.ToLower().Contains(".png") || e.File.Name.ToLower().Contains(".jpg") || e.File.Name.ToLower().Contains(".jpeg"))
+        {
+            var format = "image/png";
+            var resizeImage = await e.File.RequestImageFileAsync(format, 30, 300);
+            var buffer = new byte[resizeImage.Size];
+            await resizeImage.OpenReadStream().ReadAsync(buffer);
+            var imageData = $"data:{format};base64,{Convert.ToBase64String(buffer)}";
+
+            product.UrlImage = imageData;
+
+            await JSRuntime.InvokeVoidAsync("alert", imageData);
+        }
+        else
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Wrong format selected");
+        }
+
     }
 
 }

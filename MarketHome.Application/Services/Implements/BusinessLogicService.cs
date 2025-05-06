@@ -166,7 +166,7 @@ namespace MarketHome.Application.Services.Implements
                 var userExists = await authService.userExists(entityAuth.username);
                 if (userExists)
                 {
-                    responseDTO.error = false;
+                    responseDTO.error = true;
                     responseDTO.message = MessageHandler.MSG_USERExists;
                 }
                 else
