@@ -1,9 +1,11 @@
 ﻿@page "/product"
+@implements IDisposable
 @using MarketHome.Domain.DTOs
 @using MarketHome.TransversalInfraestructure
 @inject IOptions<AppConfigWEB> options
 @inject HttpClient Http
 @inject NavigationManager navigationManager
+@inject IJSRuntime JS
 
 
 @if (products == null)
@@ -28,7 +30,7 @@ else
         <br />
         <div class="row">
             <div class="col">
-                <table class="table">
+                <table class="table" id="dtProduct">
                     <thead>
                         <tr>
                             <th>Id</th>
@@ -56,12 +58,22 @@ else
 
 
 @code {
-    private IEnumerable<ProductDTO>? products = new List<ProductDTO>();
+    private IEnumerable<ProductDTO>? products;
 
     protected override async Task OnInitializedAsync()
     {
         var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<ProductDTO>>>($"{options.Value.ApiURL}v1/product");
         products = res.Data;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (products is not null)
+        {
+            await JS.InvokeVoidAsync("DataTablesPro.destroyDataTablePro");
+            await JS.InvokeVoidAsync("DataTablesPro.buildDataTablePro");
+        }
     }
 
     private void gotocreate()
@@ -77,5 +89,10 @@ else
     private void gotoedit(long id)
     {
         navigationManager.NavigateTo($"product/edit/{id}");
+    }
+
+    async void IDisposable.Dispose()
+    {
+        await JS.InvokeVoidAsync("DataTablesPro.destroyDataTablePro");
     }
 }

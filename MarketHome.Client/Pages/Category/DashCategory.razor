@@ -1,10 +1,11 @@
 ﻿@page "/category"
+@implements IDisposable
 @using MarketHome.Domain.DTOs
 @using MarketHome.TransversalInfraestructure
 @inject IOptions<AppConfigWEB> options
 @inject HttpClient Http
 @inject NavigationManager navigationManager
-
+@inject IJSRuntime JS
 
 
 @if (categories == null)
@@ -29,7 +30,7 @@ else
         <br />
         <div class="row">
             <div class="col">
-                <table class="table">
+                <table class="table" id="dtCategory">
                     <thead>
                         <tr>
                             <th>Id</th>
@@ -62,6 +63,16 @@ else
         categories = res.Data;
     }
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (categories is not null)
+        {
+            await JS.InvokeVoidAsync("DataTablesCat.destroyDataTableCat");
+            await JS.InvokeVoidAsync("DataTablesCat.buildDataTableCat");
+        }
+    }
+
     private void gotocreate()
     {
         navigationManager.NavigateTo("category/create");
@@ -70,6 +81,11 @@ else
     private void gotohome()
     {
         navigationManager.NavigateTo("home");
+    }
+
+    async void IDisposable.Dispose()
+    {
+        await JS.InvokeVoidAsync("DataTablesCat.destroyDataTableCat");
     }
 
     private void gotoedit(long id)

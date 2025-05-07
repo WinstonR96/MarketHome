@@ -19,44 +19,68 @@
             <button class="btn btn-primary" onclick="@gotodash">Cancelar</button>
         </div>
     </div>
-    <EditForm Model="@category" OnValidSubmit="@Create">
-        <h1><DataAnnotationsValidator /></h1>
-        <div class="row">
-            <div class="col">
-                <label>Ingresar nombre categoria</label><br/>
-                <InputText class="form-control-sm" @bind-Value="@category.Name" />
-            </div>
+    <div class="row">
+        <div class="col">
+            <EditForm Model="@category" OnValidSubmit="@Create">
+                <h1><DataAnnotationsValidator /></h1>
+                <div class="row">
+                    <div class="col">
+                        <label>Ingresar nombre categoria</label><br />
+                        <InputText class="form-control-sm" @bind-Value="@category.Name" />
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <label>Ingresar descripción categoria</label><br />
+                        <InputTextArea class="form-control-sm" @bind-Value="@category.Description" />
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <button class="btn btn-primary" type="submit">Crear</button>
+                    </div>
+                </div>
+            </EditForm>
         </div>
+    </div>
+    @if (error)
+    {
         <br />
-        <div class="row">
+        <div class="row fixed-bottom">
+            <div class="col"></div>            
+            <div class="col"></div>
             <div class="col">
-                <label>Ingresar descripción categoria</label><br />
-                <InputTextArea class="form-control-sm" @bind-Value="@category.Description" />
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @errorMessage
+                    <button type="button" class="btn-close" onclick="@closeAlert" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
             </div>
         </div>
-        <br/>
-        <div class="row">
-            <div class="col">
-                <button class="btn btn-primary" type="submit">Crear</button>           
-            </div>
-        </div>
-    </EditForm>
+    }
 </div>
 
 @code {
-    private CategoryDTO? category = new CategoryDTO();
+    CategoryDTO category = new CategoryDTO();
     ResponseDTO<CategoryDTO>? response;
+    bool error = false;
+    string errorMessage = String.Empty;
 
     protected async Task Create()
     {
         if (String.IsNullOrEmpty(category.Name))
         {
-            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una categoria");
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una categoria");
+            error = true;
+            errorMessage = "Debe diligenciar una categoria";
             return;
         }
         if (String.IsNullOrEmpty(category.Description))
         {
-            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una descripción");
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una descripción");
+            error = true;
+            errorMessage = "Debe diligenciar una descripción";
             return;
         }
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/category", category);
@@ -69,13 +93,20 @@
         }
         else
         {
-            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            //await JSRuntime.InvokeVoidAsync("alert", response.message);
+            error = true;
+            errorMessage = response.message;
         }
     }
 
     private void gotodash()
     {
         navigationManager.NavigateTo("category");
+    }
+
+    private void closeAlert()
+    {
+        error = false;
     }
 
 }

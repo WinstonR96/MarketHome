@@ -8,6 +8,7 @@
 @inject ISessionStorageService sessionStorage
 @inject IOptions<AppConfigWEB> options
 @inject AppStateService appStateService;
+@inject IJSRuntime JSRuntime
 
 <PageTitle>Home</PageTitle>
 
@@ -23,12 +24,46 @@ else
                 <h3>Dashboard</h3>
             </div>
         </div>
+        <br />
+        <div class="row">
+            <div class="col text-center">
+                <label>Filtrar por:</label><br />
+                <InputSelect class="form-select form-control-sm" TValue="string" Value="@filterBy" ValueChanged="HandleChangeSelectFil" ValueExpression="@(() => filterBy)">
+                    <option value="Seleccione">Seleccione</option>
+                    <option value="Nombre">Nombre</option>
+                    <option value="Categoria">Categoria</option>
+                </InputSelect>
+            </div>
+            <div class="col text-center">
+                @if (filterProductRequired)
+                {
+                    <label>Buscar:</label>
+                    <br />
+                    <input class="form-control" @bind="@productSearch" @bind:event="onchange" @bind:after="HandlerNameSearch" />
+                }
+                @if (filterCategoryRequired)
+                {
+                    <label>Buscar:</label>
+                    <br />
+                    <input class="form-text form-control-sm" @bind="@categorySearch" @bind:event="onchange" @bind:after="HandlerCategorySearch" />
+                }
+            </div>
+            <div class="col text-center">
+                <label>Ordenar por:</label><br />
+                <InputSelect class="form-select form-control-sm" TValue="string" Value="@orderBy" ValueChanged="HandleChangeSelect" ValueExpression="@(() => orderBy)">
+                    <option value="Seleccione">Seleccione</option>
+                    <option value="Nombre">Nombre</option>
+                    <option value="Categoria">Categoria</option>
+                </InputSelect>
+            </div>
+        </div>
+        <br />
         <div class="row">
             @foreach (var product in products)
             {
-                <div class="col-md-4">
+                <div class="col-sm-2">
                     <div class="card-group">
-                        <div class="card">
+                        <div class="card" style="width: 18rem;">
                             <img src="@product.UrlImage" class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">@product.Name</h5>
@@ -41,6 +76,7 @@ else
                         </div>
                     </div>
                 </div>
+                <br />
             }
         </div>
     </div>
@@ -49,6 +85,13 @@ else
 @code{
     bool isLogged = false;
     private IEnumerable<ProductDTO>? products = new List<ProductDTO>();
+    private IEnumerable<ProductDTO>? productsAux = new List<ProductDTO>();
+    string productSearch = String.Empty;
+    string categorySearch = String.Empty;
+    string orderBy = String.Empty;
+    string filterBy = String.Empty;
+    bool filterCategoryRequired = false;
+    bool filterProductRequired = false;
 
     protected override async Task OnInitializedAsync()
     {
@@ -68,12 +111,71 @@ else
         {
             var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<ProductDTO>>>($"{options.Value.ApiURL}v1/product");
             products = res.Data;
+            productsAux = products;
         }
     }
 
     private void gotocategorydash()
     {
         navigationManager.NavigateTo("category");
+    }
+
+    private void HandlerNameSearch()
+    {
+        products = productsAux;
+        products = products.Where(s => s.Name.ToLower().Contains(productSearch.ToLower()));
+    }
+
+    private void HandleChangeSelect(string selectedValue)
+    {
+        products = productsAux;
+        orderBy = selectedValue;
+        switch (selectedValue)
+        {
+            case "Seleccione":
+                products = products.OrderBy(s => s.Id);
+                break;
+            case "Nombre":
+                products = products.OrderBy(s => s.Name);
+                break;
+            case "Categoria":
+                products = products.OrderBy(s => s.Category);
+                break;
+            default:
+                products = products.OrderBy(s => s.Id);
+                break;
+
+        }
+    }
+    private void HandleChangeSelectFil(string selectedValue)
+    {
+        products = productsAux;
+        filterBy = selectedValue;
+        switch (selectedValue)
+        {
+            case "Seleccione":
+                filterCategoryRequired = false;
+                filterProductRequired = false;
+                break;
+            case "Nombre":
+                filterCategoryRequired = false;
+                filterProductRequired = true;
+                break;
+            case "Categoria":
+                filterCategoryRequired = true;
+                filterProductRequired = false;
+                break;
+            default:
+                filterCategoryRequired = false;
+                filterProductRequired = false;
+                break;
+
+        }
+    }
+    private void HandlerCategorySearch()
+    {
+        products = productsAux;
+        products = products.Where(s => s.Category.ToLower().Contains(categorySearch.ToLower()));
     }
 }
 

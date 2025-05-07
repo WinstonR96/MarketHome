@@ -18,35 +18,37 @@
             <button class="btn btn-primary" onclick="@gotodash">Cancelar</button>
         </div>
     </div>
-    <EditForm Model="@product" OnValidSubmit="@Create">
-        <h1><DataAnnotationsValidator /></h1>
-        <div class="row">
-            <div class="col">
-                <label>Ingresar nombre producto</label><br />
-                <InputText class="form-control-sm" @bind-Value="@product.Name" />
-            </div>
-        </div>
-        <br />
-        <div class="row">
-            <div class="col">
-                <label>Ingresar descripción producto</label><br />
-                <InputTextArea class="form-control-sm" @bind-Value="@product.Description" />
-            </div>
-        </div>
-        <br />
-        <div class="row">
-            <div class="col">
-                <label>Seleccione Categoria</label><br />
-                <InputSelect class="form-control-sm" @bind-Value="@product!.IdCategory">
-                    @if(categories != null)
-                    {
-                        <option value="0">Seleccione</option>
-                        @foreach (var category in categories)
-                        {
-                            <option value="@category.Id">@category.Name</option>
-                        }
-                    }
-                    @* @if(product.IdCategory is null)
+    <div class="row">
+        <div class="col">
+            <EditForm Model="@product" OnValidSubmit="@Create">
+                <h1><DataAnnotationsValidator /></h1>
+                <div class="row">
+                    <div class="col">
+                        <label>Ingresar nombre producto</label><br />
+                        <InputText class="form-control-sm" @bind-Value="@product.Name" />
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <label>Ingresar descripción producto</label><br />
+                        <InputTextArea class="form-control-sm" @bind-Value="@product.Description" />
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <label>Seleccione Categoria</label><br />
+                        <InputSelect class="form-control-sm" @bind-Value="@product!.IdCategory">
+                            @if (categories != null)
+                            {
+                                <option value="0">Seleccione</option>
+                                @foreach (var category in categories)
+                                {
+                                    <option value="@category.Id">@category.Name</option>
+                                }
+                            }
+                            @* @if(product.IdCategory is null)
                     {
                         <option value="0">Seleccione</option>
                     }
@@ -54,27 +56,43 @@
                     {
                         <option value=@product?.IdCategory>@product?.Category</option>
                     }     *@                
-                    @* @if (product.IdCategory is not null)
+                            @* @if (product.IdCategory is not null)
                     {
                         <option value="">Seleccione</option>
                     } *@
-                </InputSelect>
-            </div>
+                        </InputSelect>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <label>Subir imagen</label><br />
+                        <InputFile class="form-control-sm" OnChange="OnFileChange"/>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <button class="btn btn-primary" type="submit">Crear</button>
+                    </div>
+                </div>
+            </EditForm>
         </div>
+    </div>
+    @if (error)
+    {
         <br />
-        <div class="row">
+        <div class="row fixed-bottom">
+            <div class="col"></div>
+            <div class="col"></div>
             <div class="col">
-                <label>Ingresar descripción producto</label><br />
-                <InputFile class="form-control-sm" OnChange="OnFileChange"/>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @errorMessage
+                    <button type="button" class="btn-close" onclick="@closeAlert" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
             </div>
         </div>
-        <br />
-        <div class="row">
-            <div class="col">
-                <button class="btn btn-primary" type="submit">Crear</button>
-            </div>
-        </div>
-    </EditForm>
+    }
 </div>
 
 
@@ -82,6 +100,8 @@
     private IEnumerable<CategoryDTO>? categories;
     private ProductDTO? product = new ProductDTO();
     ResponseDTO<ProductDTO>? response;
+    bool error = false;
+    string errorMessage = String.Empty;
 
     protected override async Task OnInitializedAsync()
     {
@@ -93,17 +113,23 @@
     {
         if (String.IsNullOrEmpty(product.Name))
         {
-            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar un producto");
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar un producto");
+            error = true;
+            errorMessage = "Debe diligenciar un producto";
             return;
         }
         if (String.IsNullOrEmpty(product.Description))
         {
-            await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una descripción");
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una descripción");
+            error = true;
+            errorMessage = "Debe diligenciar una descripción";
             return;
         }
         if (product.IdCategory == 0)
         {
-            await JSRuntime.InvokeVoidAsync("alert", "Debe asignar una categoria");
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe asignar una categoria");
+            error = true;
+            errorMessage = "Debe diligenciar una categoria";
             return;
         }
         Console.WriteLine($"categoria seleccionada: {product.IdCategory}");
@@ -117,7 +143,9 @@
         }
         else
         {
-            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            //await JSRuntime.InvokeVoidAsync("alert", response.message);
+            error = true;
+            errorMessage = response.message;
         }
     }
 
@@ -131,6 +159,18 @@
         if (e.File.Name.ToLower().Contains(".png") || e.File.Name.ToLower().Contains(".jpg") || e.File.Name.ToLower().Contains(".jpeg"))
         {
             var format = "image/png";
+            if (e.File.Name.ToLower().Contains(".png"))
+            {
+                format = "image/png";
+            }
+            if (e.File.Name.ToLower().Contains(".jpg"))
+            {
+                format = "image/jpg";
+            }
+            if (e.File.Name.ToLower().Contains(".jpeg"))
+            {
+                format = "image/jpeg";
+            }
             var resizeImage = await e.File.RequestImageFileAsync(format, 30, 300);
             var buffer = new byte[resizeImage.Size];
             await resizeImage.OpenReadStream().ReadAsync(buffer);
@@ -138,13 +178,20 @@
 
             product.UrlImage = imageData;
 
-            await JSRuntime.InvokeVoidAsync("alert", imageData);
+            //await JSRuntime.InvokeVoidAsync("alert", imageData);
         }
         else
         {
-            await JSRuntime.InvokeVoidAsync("alert", "Wrong format selected");
+            //await JSRuntime.InvokeVoidAsync("alert", "Wrong format selected");
+            error = true;
+            errorMessage = "Escoja un formato correcto";
         }
 
+    }
+
+    private void closeAlert()
+    {
+        error = false;
     }
 
 }
