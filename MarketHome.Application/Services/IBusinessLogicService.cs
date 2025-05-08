@@ -12,5 +12,7 @@ namespace MarketHome.Application.Services
         Task<ResponseDTO<CategoryDTO>> CreateCategory(CategoryDTO categoryDTO);
         Task<ResponseDTO<IEnumerable<ProductDTO>>> GetAllProduct();
         Task<ResponseDTO<ProductDTO>> CreateProduct(ProductDTO productDTO);
+        Task<ResponseDTO<ProductDTO>> GetProductById(long Id);
+        Task<ResponseDTO<ProductDTO>> UpdateProduct(ProductDTO productDTO);
     }
 }

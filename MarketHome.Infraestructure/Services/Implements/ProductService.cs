@@ -23,5 +23,17 @@ namespace MarketHome.Infraestructure.Services.Implements
                 throw ex;
             }
         }
+
+        public async Task<Product> GetProductByIdInclude(long id)
+        {
+            try
+            {
+                return await Repository.GetProductByIdInclude(id);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
     }
 }

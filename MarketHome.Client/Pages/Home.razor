@@ -61,10 +61,13 @@ else
         <div class="row">
             @foreach (var product in products)
             {
+                <br />
                 <div class="col-2">
+                    <br />
                     <div class="card-group">
+                        <br />
                         <div class="card" style="width: 18rem; height: 20rem;">
-                            <img src="@product.UrlImage" class="card-img-top" alt="..." style="object-fit: cover; height: 100%;">
+                            <img src="@product.UrlImage" class="card-img-top" alt="..." style="object-fit: cover; height: 100%; border: 1px solid #f0f0f0;">
                             <div class="card-body">
                                 <h5 class="card-title">@product.Name</h5>
                                 <p class="card-text">@product.Description</p>
@@ -80,7 +83,9 @@ else
                                 </div>                             
                             </div>
                         </div>
+                        <br />
                     </div>
+                    <br />
                  </div>
                 <br />
             }

@@ -156,6 +156,31 @@ namespace MarketHome.Application.Services.Implements
             return responseDTO;
         }
 
+        public async Task<ResponseDTO<ProductDTO>> GetProductById(long Id)
+        {
+            ResponseDTO<ProductDTO> responseDTO = new ResponseDTO<ProductDTO>();
+            try
+            {
+                var productRes = await productService.GetById(Id);
+                if (productRes == null || productRes.State == false)
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
+                }
+                else
+                {
+                    var productDTO = mapper.Map<ProductDTO>(productRes);
+                    responseDTO.error = false;
+                    responseDTO.Data = productDTO;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return responseDTO;
+        }
+
         public async Task<ResponseDTO<string>> InsertUserAuth(RequestEncrypDTO entity)
         {
             ResponseDTO<string> responseDTO = new ResponseDTO<string>();
@@ -243,6 +268,34 @@ namespace MarketHome.Application.Services.Implements
                     responseDTO.error = false;
                     responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
                     responseDTO.Data = categoryDTO;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return responseDTO;
+        }
+
+        public async Task<ResponseDTO<ProductDTO>> UpdateProduct(ProductDTO productDTO)
+        {
+            ResponseDTO<ProductDTO> responseDTO = new ResponseDTO<ProductDTO>();
+            try
+            {
+                var product = mapper.Map<Product>(productDTO);
+                product.State = true;
+                var res = await productService.Update(product);
+                if (res == null)
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                }
+                else
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                    responseDTO.Data = productDTO;
                 }
             }
             catch (Exception ex)

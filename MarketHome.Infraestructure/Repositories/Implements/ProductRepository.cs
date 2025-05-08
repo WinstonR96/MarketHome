@@ -23,5 +23,18 @@ namespace MarketHome.Infraestructure.Repositories.Implements
                 throw ex;
             }
         }
+
+        public async Task<Product> GetProductByIdInclude(long id)
+        {
+            try
+            {
+                var res = await dbContext.Products.Where(s => s.Id == id).Include(c => c.IdCategoryNavigation).FirstOrDefaultAsync();
+                return res;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
     }
 }

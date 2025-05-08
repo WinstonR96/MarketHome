@@ -39,7 +39,7 @@ namespace MarketHome.API.Controllers
         [HttpGet("{Id}")]
         public async Task<IActionResult> GetById(long Id)
         {
-            ResponseDTO<IEnumerable<CategoryDTO>> response = new ResponseDTO<IEnumerable<CategoryDTO>>();
+            ResponseDTO<CategoryDTO> response = new ResponseDTO<CategoryDTO>();
             try
             {
                 var res = await service.GetCategoryById(Id);
