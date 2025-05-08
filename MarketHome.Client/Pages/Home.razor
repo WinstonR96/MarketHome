@@ -61,21 +61,27 @@ else
         <div class="row">
             @foreach (var product in products)
             {
-                <div class="col-sm-2">
+                <div class="col-2">
                     <div class="card-group">
-                        <div class="card" style="width: 18rem;">
-                            <img src="@product.UrlImage" class="card-img-top" alt="...">
+                        <div class="card" style="width: 18rem; height: 20rem;">
+                            <img src="@product.UrlImage" class="card-img-top" alt="..." style="object-fit: cover; height: 100%;">
                             <div class="card-body">
                                 <h5 class="card-title">@product.Name</h5>
                                 <p class="card-text">@product.Description</p>
                             </div>
                             <div class="card-footer">
-                                <small class="text-body-secondary">@product.Category</small>
-                                <span class="bi bi-plus-circle-fill" aria-hidden="true"></span>
+                                <div class="row">
+                                    <div class="col text-start">
+                                        <small class="text-body-secondary">@product.Category</small>
+                                    </div>
+                                    <div class="col text-end">
+                                        <span class="bi bi-plus-circle-fill" aria-hidden="true"></span>
+                                    </div>
+                                </div>                             
                             </div>
                         </div>
                     </div>
-                </div>
+                 </div>
                 <br />
             }
         </div>
