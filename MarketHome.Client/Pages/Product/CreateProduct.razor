@@ -71,6 +71,15 @@
                     </div>
                 </div>
                 <br />
+                @if (isFileUpload)
+                {
+                    <div class="row">
+                        <div class="col">
+                            <img src="@product.UrlImage" style="width: 18rem; height: 20rem;"/>
+                        </div>
+                    </div>
+                    <br />
+                }
                 <div class="row">
                     <div class="col">
                         <button class="btn btn-primary" type="submit">Crear</button>
@@ -102,6 +111,7 @@
     ResponseDTO<ProductDTO>? response;
     bool error = false;
     string errorMessage = String.Empty;
+    bool isFileUpload = false;
 
     protected override async Task OnInitializedAsync()
     {
@@ -158,20 +168,9 @@
     {
         if (e.File.Name.ToLower().Contains(".png") || e.File.Name.ToLower().Contains(".jpg") || e.File.Name.ToLower().Contains(".jpeg"))
         {
-            var format = "image/png";
-            if (e.File.Name.ToLower().Contains(".png"))
-            {
-                format = "image/png";
-            }
-            if (e.File.Name.ToLower().Contains(".jpg"))
-            {
-                format = "image/jpg";
-            }
-            if (e.File.Name.ToLower().Contains(".jpeg"))
-            {
-                format = "image/jpeg";
-            }
-            var resizeImage = await e.File.RequestImageFileAsync(format, 30, 300);
+            isFileUpload = true;
+            var format = e.File.ContentType;
+            var resizeImage = await e.File.RequestImageFileAsync(format, 288, 320);
             var buffer = new byte[resizeImage.Size];
             await resizeImage.OpenReadStream().ReadAsync(buffer);
             var imageData = $"data:{format};base64,{Convert.ToBase64String(buffer)}";
