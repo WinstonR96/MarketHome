@@ -1,9 +1,13 @@
-﻿namespace MarketHome.Client.Helper
+﻿using MarketHome.Domain.DTOs;
+
+namespace MarketHome.Client.Helper
 {
     public class AppStateService
     {
         private bool isLogged;
         private string user;
+        private List<LogMarketDTO> logMarketDTOs = new List<LogMarketDTO>();
+        private int count;
         public event Action OnChange;
         public bool IsLogged
         {
@@ -25,6 +29,32 @@
                 if (user != value)
                 {
                     user = value;
+                    NotifyStateChanged();
+                }
+            }
+        }
+
+        public List<LogMarketDTO> LogMarketDTOs
+        {
+            get { return logMarketDTOs; }
+            set
+            {
+                if (logMarketDTOs != value)
+                {
+                    logMarketDTOs = value;
+                    NotifyStateChanged();
+                }
+            }
+        }
+
+        public int Count
+        {
+            get { return count; }
+            set
+            {
+                if (count != value)
+                {
+                    count = value;
                     NotifyStateChanged();
                 }
             }

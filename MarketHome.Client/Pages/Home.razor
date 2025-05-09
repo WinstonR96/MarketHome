@@ -19,6 +19,17 @@
 else
 {
     <div class="container">
+        @if (error)
+        {
+            <div class="row">
+                <div class="col-sm">
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @errorMessage
+                        <button type="button" class="btn-close" onclick="@closeAlert" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            </div>
+        }
         <div class="row">
             <div class="col text-center">
                 <h3>Dashboard</h3>
@@ -78,7 +89,7 @@ else
                                         <small class="text-body-secondary">@product.Category</small>
                                     </div>
                                     <div class="col text-end">
-                                        <span class="bi bi-plus-circle-fill" aria-hidden="true"></span>
+                                        <span class="bi bi-plus-circle-fill" aria-hidden="true" @onclick="() => addToCart(product.Id)"></span>
                                     </div>
                                 </div>                             
                             </div>
@@ -86,10 +97,10 @@ else
                         <br />
                     </div>
                     <br />
-                 </div>
+                </div>
                 <br />
             }
-        </div>
+        </div>        
     </div>
 }
 
@@ -97,12 +108,15 @@ else
     bool isLogged = false;
     private IEnumerable<ProductDTO>? products = new List<ProductDTO>();
     private IEnumerable<ProductDTO>? productsAux = new List<ProductDTO>();
+    private List<LogMarketDTO>? logMarketDTOs = new List<LogMarketDTO>();
     string productSearch = String.Empty;
     string categorySearch = String.Empty;
     string orderBy = String.Empty;
     string filterBy = String.Empty;
     bool filterCategoryRequired = false;
     bool filterProductRequired = false;
+    bool error = false;
+    string errorMessage = String.Empty;
 
     protected override async Task OnInitializedAsync()
     {
@@ -129,6 +143,11 @@ else
     private void gotocategorydash()
     {
         navigationManager.NavigateTo("category");
+    }
+
+    private void closeAlert()
+    {
+        error = false;
     }
 
     private void HandlerNameSearch()
@@ -187,6 +206,32 @@ else
     {
         products = productsAux;
         products = products.Where(s => s.Category.ToLower().Contains(categorySearch.ToLower()));
+    }
+
+    private void addToCart(long id)
+    {
+        var product = products.Where(options => options.Id == id).FirstOrDefault();
+        var res = appStateService.LogMarketDTOs.Where(s => s.IdProduct == product.Id).FirstOrDefault();
+        if (res == null)
+        {
+            logMarketDTOs.Add(
+            new LogMarketDTO()
+                {
+                    IdProduct = product.Id,
+                    Month = Utils.StringMonth(),
+                    Product = product,
+                    Quantity = 1
+                }
+            );
+            appStateService.LogMarketDTOs = logMarketDTOs;
+            appStateService.Count = logMarketDTOs.Count;
+        }
+        else
+        {
+            error = true;
+            errorMessage = "El producto ya esta agregado, actualize la cantidad desde el carrito";
+        }
+
     }
 }
 

@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography;
+﻿using System.Globalization;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace MarketHome.TransversalInfraestructure
@@ -33,6 +34,13 @@ namespace MarketHome.TransversalInfraestructure
         {
             var base64EncodedBytes = System.Convert.FromBase64String(base64EncodedData);
             return System.Text.Encoding.UTF8.GetString(base64EncodedBytes);
+        }
+
+        public static string StringMonth()
+        {
+            DateTime fecha = DateTime.Now;
+            string mesLiteral = fecha.ToString("MMMM", CultureInfo.CurrentCulture);
+            return mesLiteral;
         }
     }
 }

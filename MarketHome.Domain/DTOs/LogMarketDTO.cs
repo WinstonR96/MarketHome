@@ -1,0 +1,17 @@
+﻿namespace MarketHome.Domain.DTOs
+{
+    public class LogMarketDTO
+    {
+        public long Id { get; set; }
+
+        public string Month { get; set; } = null!;
+
+        public long IdProduct { get; set; }
+
+        public ProductDTO Product { get; set; }
+
+        public int Quantity { get; set; }
+
+
+    }
+}
