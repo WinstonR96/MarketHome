@@ -137,9 +137,12 @@
 
     private void confirmarMercado()
     {
-        string nameProduct = appStateService.LogMarketDTOs.FirstOrDefault().Product.Name;
-        int cantidad = appStateService.LogMarketDTOs.FirstOrDefault().Quantity;
-        Console.WriteLine($"Del producto: {nameProduct} tenemos la cantidad: {cantidad}");
+        foreach(var item in appStateService.LogMarketDTOs)
+        {
+            string nameProduct = item.Product.Name;
+            int cantidad = item.Quantity;
+            Console.WriteLine($"Del producto: {nameProduct} tenemos la cantidad: {cantidad}");
+        }
     }
 
 }

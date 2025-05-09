@@ -12,6 +12,10 @@ builder.Services.AddSessionStorageServices();
 
 builder.Services.Configure<AppConfigWEB>(builder.Configuration.GetSection("AppConfigWEB"));
 
+builder.Services.AddBlazorBootstrap();
+
+
+
 
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 builder.Services.AddSingleton<AppStateService>();

@@ -22,12 +22,12 @@ else
         @if (error)
         {
             <div class="row">
-                <div class="col-sm">
+                <div class="col">
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
                         @errorMessage
                         <button type="button" class="btn-close" onclick="@closeAlert" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
-                </div>
+                </div>                
             </div>
         }
         <div class="row">
@@ -100,7 +100,8 @@ else
                 </div>
                 <br />
             }
-        </div>        
+        </div>
+        <Toasts class="p-3" Messages="messages" AutoHide="true" Delay="3000" Placement="ToastsPlacement.BottomRight" />
     </div>
 }
 
@@ -117,6 +118,7 @@ else
     bool filterProductRequired = false;
     bool error = false;
     string errorMessage = String.Empty;
+    List<ToastMessage> messages = new List<ToastMessage>();
 
     protected override async Task OnInitializedAsync()
     {
@@ -225,6 +227,7 @@ else
             );
             appStateService.LogMarketDTOs = logMarketDTOs;
             appStateService.Count = logMarketDTOs.Count;
+            ShowMessage(ToastType.Primary, $"{product.Name} agregado al carrito");
         }
         else
         {
@@ -233,5 +236,16 @@ else
         }
 
     }
+
+    private void ShowMessage(ToastType toastType, string message) => messages.Add(CreateToastMessage(toastType, message));
+
+    private ToastMessage CreateToastMessage(ToastType toastType, string message)
+    => new ToastMessage
+        {
+            Type = toastType,
+            Title = "Carrito de compra",
+            HelpText = $"{DateTime.Now}",
+            Message = message,
+        };
 }
 
