@@ -19,17 +19,6 @@
 else
 {
     <div class="container">
-        @if (error)
-        {
-            <div class="row">
-                <div class="col">
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        @errorMessage
-                        <button type="button" class="btn-close" onclick="@closeAlert" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                </div>                
-            </div>
-        }
         <div class="row">
             <div class="col text-center">
                 <h3>Dashboard</h3>
@@ -116,8 +105,6 @@ else
     string filterBy = String.Empty;
     bool filterCategoryRequired = false;
     bool filterProductRequired = false;
-    bool error = false;
-    string errorMessage = String.Empty;
     List<ToastMessage> messages = new List<ToastMessage>();
 
     protected override async Task OnInitializedAsync()
@@ -147,12 +134,7 @@ else
         navigationManager.NavigateTo("category");
     }
 
-    private void closeAlert()
-    {
-        error = false;
-    }
-
-    private void HandlerNameSearch()
+   private void HandlerNameSearch()
     {
         products = productsAux;
         products = products.Where(s => s.Name.ToLower().Contains(productSearch.ToLower()));
@@ -231,8 +213,7 @@ else
         }
         else
         {
-            error = true;
-            errorMessage = "El producto ya esta agregado, actualize la cantidad desde el carrito";
+            ShowMessage(ToastType.Warning, $"{product.Name} ya esta agregado, actualize la cantidad desde el carrito");
         }
 
     }
