@@ -14,5 +14,8 @@ namespace MarketHome.Application.Services
         Task<ResponseDTO<ProductDTO>> CreateProduct(ProductDTO productDTO);
         Task<ResponseDTO<ProductDTO>> GetProductById(long Id);
         Task<ResponseDTO<ProductDTO>> UpdateProduct(ProductDTO productDTO);
+        Task<ResponseDTO<IEnumerable<LogMarketDTO>>> GetAllLogMarket();
+        Task<ResponseDTO<List<LogMarketDTO>>> CreateListLogMarket(List<LogMarketDTO> logMarketDTOs);
+        Task<ResponseDTO<LogMarketDTO>> GetLogMarketById(long Id);
     }
 }

@@ -33,6 +33,19 @@ namespace MarketHome.Domain
                 .ForMember(dest => dest.Description, opt => opt.MapFrom(src => src.Description))
                 .ForMember(dest => dest.Category, opt => opt.MapFrom(src => src.IdCategoryNavigation.Name));
 
+            CreateMap<LogMarketDTO, LogMarket>()
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))
+                .ForMember(dest => dest.Month, opt => opt.MapFrom(src => src.Month))
+                .ForMember(dest => dest.IdProduct, opt => opt.MapFrom(src => src.IdProduct))
+                .ForMember(dest => dest.Quantity, opt => opt.MapFrom(src => src.Quantity));
+
+            CreateMap<LogMarket, LogMarketDTO>()
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))
+                .ForMember(dest => dest.Month, opt => opt.MapFrom(src => src.Month))
+                .ForMember(dest => dest.IdProduct, opt => opt.MapFrom(src => src.IdProduct))
+                .ForMember(dest => dest.Product, opt => opt.MapFrom(src => src.IdProductNavigation))
+                .ForMember(dest => dest.Quantity, opt => opt.MapFrom(src => src.Quantity));
+
         }
     }
 }

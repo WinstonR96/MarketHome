@@ -15,14 +15,16 @@ namespace MarketHome.Application.Services.Implements
         private readonly IAuthService authService;
         private readonly ICategoryService categoryService;
         private readonly IProductService productService;
+        private readonly ILogMarketService logMarketService;
 
-        public BusinessLogicService(ILogger<BusinessLogicService> logger, IMapper mapper, IAuthService authService, ICategoryService categoryService, IProductService productService)
+        public BusinessLogicService(ILogger<BusinessLogicService> logger, IMapper mapper, IAuthService authService, ICategoryService categoryService, IProductService productService, ILogMarketService logMarketService)
         {
             this.logger = logger;
             this.mapper = mapper;
             this.authService = authService;
             this.categoryService = categoryService;
             this.productService = productService;
+            this.logMarketService = logMarketService;
         }
 
         public async Task<ResponseDTO<CategoryDTO>> CreateCategory(CategoryDTO categoryDTO)
@@ -43,6 +45,33 @@ namespace MarketHome.Application.Services.Implements
                     responseDTO.error = false;
                     responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
                 }
+                return responseDTO;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public async Task<ResponseDTO<List<LogMarketDTO>>> CreateListLogMarket(List<LogMarketDTO> logMarketDTOs)
+        {
+            ResponseDTO<List<LogMarketDTO>> responseDTO = new ResponseDTO<List<LogMarketDTO>>();
+            try
+            {
+                var resListLog = mapper.Map<List<LogMarket>>(logMarketDTOs);
+                var res = await logMarketService.InsertList(resListLog);
+                if (res > 0)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                    responseDTO.Data = logMarketDTOs;
+                }
+                else
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                }
+
                 return responseDTO;
             }
             catch (Exception ex)
@@ -105,6 +134,31 @@ namespace MarketHome.Application.Services.Implements
             return responseDTO;
         }
 
+        public async Task<ResponseDTO<IEnumerable<LogMarketDTO>>> GetAllLogMarket()
+        {
+            ResponseDTO<IEnumerable<LogMarketDTO>> responseDTO = new ResponseDTO<IEnumerable<LogMarketDTO>>();
+            try
+            {
+                var resList = await logMarketService.GetAllLogMarketInclude();
+                var resListDTO = mapper.Map<IEnumerable<LogMarketDTO>>(resList);
+                if (resList.Any())
+                {
+                    responseDTO.error = false;
+                    responseDTO.Data = resListDTO;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return responseDTO;
+        }
+
         public async Task<ResponseDTO<IEnumerable<ProductDTO>>> GetAllProduct()
         {
             ResponseDTO<IEnumerable<ProductDTO>> responseDTO = new ResponseDTO<IEnumerable<ProductDTO>>();
@@ -156,12 +210,37 @@ namespace MarketHome.Application.Services.Implements
             return responseDTO;
         }
 
+        public async Task<ResponseDTO<LogMarketDTO>> GetLogMarketById(long Id)
+        {
+            ResponseDTO<LogMarketDTO> responseDTO = new ResponseDTO<LogMarketDTO>();
+            try
+            {
+                var logRes = await logMarketService.GetLogMarketyIdInclude(Id);
+                if (logRes == null || logRes.State == false)
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
+                }
+                else
+                {
+                    var logResDTO = mapper.Map<LogMarketDTO>(logRes);
+                    responseDTO.error = false;
+                    responseDTO.Data = logResDTO;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return responseDTO;
+        }
+
         public async Task<ResponseDTO<ProductDTO>> GetProductById(long Id)
         {
             ResponseDTO<ProductDTO> responseDTO = new ResponseDTO<ProductDTO>();
             try
             {
-                var productRes = await productService.GetById(Id);
+                var productRes = await productService.GetProductByIdInclude(Id);
                 if (productRes == null || productRes.State == false)
                 {
                     responseDTO.error = true;

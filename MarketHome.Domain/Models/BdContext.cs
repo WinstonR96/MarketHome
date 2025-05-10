@@ -65,7 +65,7 @@ public partial class BdContext : DbContext
 
             entity.Property(e => e.IdProduct).HasColumnName("Id_Product");
             entity.Property(e => e.Month)
-                .HasMaxLength(2)
+                .HasMaxLength(10)
                 .IsUnicode(false);
             entity.Property(e => e.State).HasDefaultValue(true);
 
