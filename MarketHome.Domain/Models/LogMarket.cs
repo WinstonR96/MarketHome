@@ -6,6 +6,8 @@ public partial class LogMarket
 
     public string Month { get; set; } = null!;
 
+    public string Year { get; set; } = null!;
+
     public long IdProduct { get; set; }
 
     public int Quantity { get; set; }

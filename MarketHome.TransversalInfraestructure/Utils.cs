@@ -43,5 +43,13 @@ namespace MarketHome.TransversalInfraestructure
             string mesLiteral = fecha.ToString("MMMM", culturaEspañol);
             return mesLiteral;
         }
+
+        public static string StringYear()
+        {
+            DateTime fecha = DateTime.Now;
+            CultureInfo culturaEspañol = new CultureInfo("es-ES");
+            string year = fecha.Year.ToString();
+            return year;
+        }
     }
 }

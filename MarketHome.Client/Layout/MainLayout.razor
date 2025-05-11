@@ -1,12 +1,15 @@
 ﻿@inherits LayoutComponentBase
 @using MarketHome.Client.Helper
+@using MarketHome.Domain.DTOs
 @using MarketHome.TransversalInfraestructure
+@using System.Text.Json
 @inject NavigationManager navigationManager
 @inject ISessionStorageService sessionStorage
 @inject IOptions<AppConfigWEB> options
 @inject AppStateService appStateService;
 @implements IDisposable
-
+@inject HttpClient Http
+@inject IJSRuntime JSRuntime
 
 
 <div class="page">
@@ -103,6 +106,8 @@
 
 @code{
 
+    ResponseDTO<List<LogMarketDTO>>? response;
+
     protected override void OnInitialized()
     {
         appStateService.OnChange += StateHasChanged;
@@ -135,13 +140,23 @@
         appStateService.Count = appStateService.LogMarketDTOs.Count;
     }
 
-    private void confirmarMercado()
+    private async void confirmarMercado()
     {
-        foreach(var item in appStateService.LogMarketDTOs)
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/logmarket", appStateService.LogMarketDTOs);
+        var jsonString = await res.Content.ReadAsStringAsync();
+        response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString);
+        if (!response.error)
         {
-            string nameProduct = item.Product.Name;
-            int cantidad = item.Quantity;
-            Console.WriteLine($"Para el mes: {item.Month} del producto: {nameProduct} tenemos la cantidad: {cantidad}");
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            navigationManager.NavigateTo("logmarket");
+            appStateService.Count = 0;
+            appStateService.LogMarketDTOs.Clear();
+        }
+        else
+        {
+            appStateService.Count = 0;
+            appStateService.LogMarketDTOs.Clear();
+            await JSRuntime.InvokeVoidAsync("alert", $"{response.message} {Utils.StringMonth()} por favor editelo si desea añadir mas productos");
         }
     }
 

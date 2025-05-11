@@ -1,0 +1,159 @@
+﻿@page "/logmarket"
+@using MarketHome.Client.Helper
+@using MarketHome.Domain.DTOs
+@using MarketHome.TransversalInfraestructure
+@inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
+@inject NavigationManager navigationManager
+@inject AppStateService appStateService;
+@inject IJSRuntime JS
+@implements IDisposable
+
+
+
+<div class="container">
+    <br />
+    <div class="row">
+        <div class="col">
+        </div>
+        <div class="col">
+            <h3>Mercados del: @year</h3>
+        </div>
+        <div class="col text-end">
+            <button class="btn btn-primary" onclick="@gotohome">Volver</button>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col">
+            @if (logMarketDTOs == null)
+            {
+                <p><em>No se encontraron datos...</em></p>
+            }
+            else
+            {
+                <div class="accordion accordion-flush" id="accordionFlushExample">
+                    @foreach (var mes in meses)
+                    {
+                        string id = $"flush-collapseOne{mes}";
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#@id" aria-expanded="false" aria-controls="flush-collapseOne">
+                                    @mes.ToUpper()
+                                </button>
+                            </h2>
+                            <div id="@id" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body">
+                                    @if (getByMonth(mes) == null)
+                                    {
+                                        <p><em>Loading...</em></p>
+                                    }
+                                    else
+                                    {
+                                        @if (getByMonth(mes).FirstOrDefault().Month.Equals(monthCurrent))
+                                        {
+                                            <br />
+                                            <button class="btn btn-primary" type="button" @onclick="() => edit(mes)">Editar Mercado</button>
+                                            <br />
+                                        }
+                                        <br />
+                                        <table class="table dtLogMarmet" id="dtLogMarmet">
+                                            <thead>
+                                                <tr>
+                                                    <th>Name</th>
+                                                    <th>Categoria</th>
+                                                    <th>Cantidad</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var item in getByMonth(mes))
+                                                {
+                                                    <tr>
+
+                                                        @* <td><a @onclick="() => gotoedit(product.Id)" class="btn btn-link">@product.Id </a></td> *@
+                                                        <td>@item.Product.Name</td>
+                                                        <td>@item.Product.Category</td>
+                                                        <td>@item.Quantity</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+@code {
+    private IEnumerable<LogMarketDTO>? logMarketDTOs;
+    private List<string> meses = new List<string>();
+    private string year = DateTime.Now.Year.ToString();
+    private string monthCurrent = Utils.StringMonth();
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<LogMarketDTO>>>($"{options.Value.ApiURL}v1/logmarket");
+        logMarketDTOs = res.Data;
+        if (logMarketDTOs != null)
+        {
+            GetMonths(logMarketDTOs);
+        }
+    }
+
+    private void gotohome()
+    {
+        navigationManager.NavigateTo("home");
+    }
+
+    private void GetMonths(IEnumerable<LogMarketDTO> logMarketDTOs)
+    {
+        foreach (var item in logMarketDTOs)
+        {
+            if (!meses.Contains(item.Month))
+            {
+                meses.Add(item.Month);
+            }
+        }
+
+        meses.Reverse();
+    }
+
+    private List<LogMarketDTO> getByMonth(string month)
+    {
+        List<LogMarketDTO> logMarkets = new List<LogMarketDTO>();
+        logMarkets = logMarketDTOs.Where(s => s.Month.ToLower().Equals(month.ToLower())).ToList();
+        return logMarkets;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (logMarketDTOs is not null)
+        {
+            await JS.InvokeVoidAsync("DataTablesLog.destroyDataTablesLog");
+            await JS.InvokeVoidAsync("DataTablesLog.buildDataTablesLog");
+        }
+    }
+
+    async void IDisposable.Dispose()
+    {
+        await JS.InvokeVoidAsync("DataTablesLog.destroyDataTablesLog");
+    }
+
+    private async void edit(string mes)
+    {
+        var marketLogs = getByMonth(mes);
+        appStateService.LogMarketDTOs = marketLogs;
+        appStateService.Count = marketLogs.Count;
+        await JS.InvokeVoidAsync("alert", "Carrito de compra cargado");
+        navigationManager.NavigateTo("home");
+    }
+
+}

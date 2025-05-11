@@ -59,19 +59,29 @@ namespace MarketHome.Application.Services.Implements
             try
             {
                 var resListLog = mapper.Map<List<LogMarket>>(logMarketDTOs);
-                var res = await logMarketService.InsertList(resListLog);
-                if (res > 0)
+                var resLog = resListLog.FirstOrDefault();
+                var logExists = await logMarketService.logExists(resLog.Month, resLog.Year);
+                if (!logExists)
                 {
-                    responseDTO.error = false;
-                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
-                    responseDTO.Data = logMarketDTOs;
+                    var res = await logMarketService.InsertList(resListLog);
+                    if (res > 0)
+                    {
+                        responseDTO.error = false;
+                        responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                        responseDTO.Data = logMarketDTOs;
+                    }
+                    else
+                    {
+                        responseDTO.error = false;
+                        responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                    }
                 }
                 else
                 {
-                    responseDTO.error = false;
-                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_LOG_EXISTS;
                 }
-
+                
                 return responseDTO;
             }
             catch (Exception ex)
@@ -113,17 +123,16 @@ namespace MarketHome.Application.Services.Implements
             try
             {
                 var resList = await categoryService.GetAll();
-                if (resList == null)
+                var resListDTO = mapper.Map<IEnumerable<CategoryDTO>>(resList);
+                if (resList.Any())
                 {
-                    responseDTO.error = true;
-                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
+                    responseDTO.error = false;
+                    responseDTO.Data = resListDTO;
                 }
                 else
                 {
-                    resList = resList.Where(s => s.State == true);
-                    var resListDTO = mapper.Map<IEnumerable<CategoryDTO>>(resList);
-                    responseDTO.error = false;
-                    responseDTO.Data = resListDTO;
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
                 }
             }
             catch (Exception ex)

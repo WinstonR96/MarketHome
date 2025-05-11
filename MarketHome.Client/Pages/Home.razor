@@ -12,19 +12,24 @@
 
 <PageTitle>Home</PageTitle>
 
-@if (products == null)
-{
-    <p><em>Loading...</em></p>
-}
-else
-{
-    <div class="container">
+
+<div class="container">
+    <div class="row">
+        <div class="col text-center">
+            <h3>Dashboard</h3>
+        </div>
+    </div>
+    <br />
+    @if (products == null)
+    {
         <div class="row">
             <div class="col text-center">
-                <h3>Dashboard</h3>
+                <p>No se encontraron registros</p>
             </div>
         </div>
-        <br />
+    }
+    else
+    {
         <div class="row">
             <div class="col text-center">
                 <label>Filtrar por:</label><br />
@@ -80,7 +85,7 @@ else
                                     <div class="col text-end">
                                         <span class="bi bi-plus-circle-fill" aria-hidden="true" @onclick="() => addToCart(product.Id)"></span>
                                     </div>
-                                </div>                             
+                                </div>
                             </div>
                         </div>
                         <br />
@@ -90,11 +95,11 @@ else
                 <br />
             }
         </div>
-        <Toasts class="p-3" Messages="messages" AutoHide="true" Delay="3000" Placement="ToastsPlacement.BottomRight" />
-    </div>
-}
+    }
+    <Toasts class="p-3" Messages="messages" AutoHide="true" Delay="3000" Placement="ToastsPlacement.BottomRight" />
+</div>
 
-@code{
+@code {
     bool isLogged = false;
     private IEnumerable<ProductDTO>? products = new List<ProductDTO>();
     private IEnumerable<ProductDTO>? productsAux = new List<ProductDTO>();
@@ -134,7 +139,7 @@ else
         navigationManager.NavigateTo("category");
     }
 
-   private void HandlerNameSearch()
+    private void HandlerNameSearch()
     {
         products = productsAux;
         products = products.Where(s => s.Name.ToLower().Contains(productSearch.ToLower()));
@@ -203,6 +208,7 @@ else
                 {
                     IdProduct = product.Id,
                     Month = Utils.StringMonth(),
+                    Year = Utils.StringYear(),
                     Product = product,
                     Quantity = 1
                 }

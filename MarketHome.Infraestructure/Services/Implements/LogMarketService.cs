@@ -13,6 +13,18 @@ namespace MarketHome.Infraestructure.Services.Implements
             this.Repository = Repository;
         }
 
+        public async Task<int> deleteLogMarket(string month, string year)
+        {
+            try
+            {
+                return await Repository.deleteLogMarket(month, year);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         public async Task<IEnumerable<LogMarket>> GetAllLogMarketInclude()
         {
             try
@@ -41,6 +53,18 @@ namespace MarketHome.Infraestructure.Services.Implements
             try
             {
                 return await Repository.InsertList(logMarkets);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public async Task<bool> logExists(string month, string year)
+        {
+            try
+            {
+                return await Repository.logExists(month, year);
             }
             catch (Exception ex)
             {

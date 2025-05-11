@@ -17,5 +17,6 @@ namespace MarketHome.Application.Services
         Task<ResponseDTO<IEnumerable<LogMarketDTO>>> GetAllLogMarket();
         Task<ResponseDTO<List<LogMarketDTO>>> CreateListLogMarket(List<LogMarketDTO> logMarketDTOs);
         Task<ResponseDTO<LogMarketDTO>> GetLogMarketById(long Id);
+        Task<ResponseDTO<LogMarketDTO>> UpdateLogMarketById(List<LogMarketDTO> logMarketDTOs);
     }
 }
