@@ -8,6 +8,7 @@ namespace MarketHome.Client.Helper
         private string user;
         private List<LogMarketDTO> logMarketDTOs = new List<LogMarketDTO>();
         private int count;
+        private bool isUpdateLogMarket;
         public event Action OnChange;
         public bool IsLogged
         {
@@ -55,6 +56,19 @@ namespace MarketHome.Client.Helper
                 if (count != value)
                 {
                     count = value;
+                    NotifyStateChanged();
+                }
+            }
+        }
+
+        public bool IsUpdateLogMarket
+        {
+            get { return isUpdateLogMarket; }
+            set
+            {
+                if (isUpdateLogMarket != value)
+                {
+                    isUpdateLogMarket = value;
                     NotifyStateChanged();
                 }
             }

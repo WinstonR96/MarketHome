@@ -71,5 +71,24 @@ namespace MarketHome.API.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, response);
             }
         }
+
+        [HttpPost]
+        [Route("[action]")]
+        public async Task<IActionResult> Update([FromBody] List<LogMarketDTO> entity)
+        {
+            ResponseDTO<List<LogMarketDTO>> response = new ResponseDTO<List<LogMarketDTO>>();
+            try
+            {
+                var res = await service.UpdateLogMarketByMonth(entity);
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error en log market controller: {ex.Message}");
+                response.error = true;
+                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
+                return StatusCode(StatusCodes.Status500InternalServerError, response);
+            }
+        }
     }
 }

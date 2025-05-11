@@ -8,6 +8,8 @@ public partial class LogMarket
 
     public string Year { get; set; } = null!;
 
+    public string Quincena { get; set; } = null!;
+
     public long IdProduct { get; set; }
 
     public int Quantity { get; set; }

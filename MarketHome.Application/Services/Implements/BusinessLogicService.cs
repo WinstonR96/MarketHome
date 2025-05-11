@@ -60,7 +60,7 @@ namespace MarketHome.Application.Services.Implements
             {
                 var resListLog = mapper.Map<List<LogMarket>>(logMarketDTOs);
                 var resLog = resListLog.FirstOrDefault();
-                var logExists = await logMarketService.logExists(resLog.Month, resLog.Year);
+                var logExists = await logMarketService.logExists(resLog.Month, resLog.Year, resLog.Quincena);
                 if (!logExists)
                 {
                     var res = await logMarketService.InsertList(resListLog);
@@ -363,6 +363,42 @@ namespace MarketHome.Application.Services.Implements
                 throw ex;
             }
 
+            return responseDTO;
+        }
+
+        public async Task<ResponseDTO<List<LogMarketDTO>>> UpdateLogMarketByMonth(List<LogMarketDTO> logMarketDTOs)
+        {
+            ResponseDTO<List<LogMarketDTO>> responseDTO = new ResponseDTO<List<LogMarketDTO>>();
+            try
+            {
+                var logmarkets = mapper.Map<List<LogMarket>>(logMarketDTOs);
+                var logmarket = logmarkets.FirstOrDefault();
+                var res = await logMarketService.deleteLogMarket(logmarket.Month, logmarket.Year, logmarket.Quincena);
+                if(res > 0)
+                {
+                    var resList = await logMarketService.InsertList(logmarkets);
+                    if (resList > 0)
+                    {
+                        responseDTO.error = false;
+                        responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                        responseDTO.Data = logMarketDTOs;
+                    }
+                    else
+                    {
+                        responseDTO.error = false;
+                        responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                    }
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.Data = null;
+                    responseDTO.message= MessageHandler.MSG_REGISTERED_FAILED;
+                }
+            }catch(Exception ex)
+            {
+                throw ex;
+            }
             return responseDTO;
         }
 

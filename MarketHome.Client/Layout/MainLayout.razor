@@ -90,7 +90,15 @@
                         @if(appStateService.Count > 0)
                         {
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" @onclick="vaciarCarrito">Vaciar carrito</button>
-                            <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="@confirmarMercado">Confirmar mercado</button>
+                            @if (appStateService.IsUpdateLogMarket)
+                            {
+                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="@actualizarMercado">Actualizar mercado</button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="@confirmarMercado">Confirmar mercado</button>
+                            }
+
                         }
                         else
                         {
@@ -151,6 +159,27 @@
             navigationManager.NavigateTo("logmarket");
             appStateService.Count = 0;
             appStateService.LogMarketDTOs.Clear();
+        }
+        else
+        {
+            appStateService.Count = 0;
+            appStateService.LogMarketDTOs.Clear();
+            await JSRuntime.InvokeVoidAsync("alert", $"{response.message} {Utils.StringMonth()} por favor editelo si desea añadir mas productos");
+        }
+    }
+
+    private async void actualizarMercado()
+    {
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/logmarket/update", appStateService.LogMarketDTOs);
+        var jsonString = await res.Content.ReadAsStringAsync();
+        response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString);
+        if (!response.error)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            navigationManager.NavigateTo("logmarket");
+            appStateService.Count = 0;
+            appStateService.LogMarketDTOs.Clear();
+            appStateService.IsUpdateLogMarket = false;
         }
         else
         {

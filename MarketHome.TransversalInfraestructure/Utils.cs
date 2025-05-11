@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using System.Net.NetworkInformation;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -50,6 +51,21 @@ namespace MarketHome.TransversalInfraestructure
             CultureInfo culturaEspañol = new CultureInfo("es-ES");
             string year = fecha.Year.ToString();
             return year;
+        }
+
+        public static string getQuincena()
+        {
+            string quincena = "";
+            DateTime fecha = DateTime.Now;
+            if (fecha.Day <= 15)
+            {
+                quincena = "1";
+            }
+            else
+            {
+                quincena = "2";
+            }
+            return quincena;
         }
     }
 }

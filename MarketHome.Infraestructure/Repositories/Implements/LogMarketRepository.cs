@@ -11,11 +11,11 @@ namespace MarketHome.Infraestructure.Repositories.Implements
             this.dbContext = dbContext;
         }
 
-        public async Task<int> deleteLogMarket(string month, string year)
+        public async Task<int> deleteLogMarket(string month, string year, string quincena)
         {
             try
             {
-                var res = await dbContext.LogMarkets.Where(s => s.Month == month && s.Year == year).ToListAsync();
+                var res = await dbContext.LogMarkets.Where(s => s.Month == month && s.Year == year && s.Quincena == quincena).ToListAsync();
                 dbContext.LogMarkets.RemoveRange(res);
                 return dbContext.SaveChanges();
             }
@@ -64,12 +64,12 @@ namespace MarketHome.Infraestructure.Repositories.Implements
             }
         }
 
-        public async Task<bool> logExists(string month, string year)
+        public async Task<bool> logExists(string month, string year, string quincena)
         {
             bool res = false;
             try
             {
-                var log = dbContext.LogMarkets.Where(b => b.Month == month && b.Year == year).FirstOrDefault();
+                var log = dbContext.LogMarkets.Where(b => b.Month == month && b.Year == year && b.Quincena == quincena).FirstOrDefault();
                 if (log != null)
                 {
                     res = true;

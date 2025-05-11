@@ -199,6 +199,7 @@
 
     private void addToCart(long id)
     {
+        logMarketDTOs = appStateService.LogMarketDTOs;
         var product = products.Where(options => options.Id == id).FirstOrDefault();
         var res = appStateService.LogMarketDTOs.Where(s => s.IdProduct == product.Id).FirstOrDefault();
         if (res == null)
@@ -209,6 +210,7 @@
                     IdProduct = product.Id,
                     Month = Utils.StringMonth(),
                     Year = Utils.StringYear(),
+                    Quincena = Utils.getQuincena(),
                     Product = product,
                     Quantity = 1
                 }

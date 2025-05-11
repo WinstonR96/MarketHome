@@ -13,11 +13,11 @@ namespace MarketHome.Infraestructure.Services.Implements
             this.Repository = Repository;
         }
 
-        public async Task<int> deleteLogMarket(string month, string year)
+        public async Task<int> deleteLogMarket(string month, string year, string quincena)
         {
             try
             {
-                return await Repository.deleteLogMarket(month, year);
+                return await Repository.deleteLogMarket(month, year, quincena);
             }
             catch (Exception ex)
             {
@@ -60,11 +60,11 @@ namespace MarketHome.Infraestructure.Services.Implements
             }
         }
 
-        public async Task<bool> logExists(string month, string year)
+        public async Task<bool> logExists(string month, string year, string quincena)
         {
             try
             {
-                return await Repository.logExists(month, year);
+                return await Repository.logExists(month, year, quincena);
             }
             catch (Exception ex)
             {
