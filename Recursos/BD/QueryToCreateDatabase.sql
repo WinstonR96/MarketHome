@@ -45,6 +45,7 @@ CREATE TABLE LogMarket(
 	Quincena VARCHAR(1) NOT NULL,
 	Id_Product BIGINT NOT NULL,
 	Quantity INT NOT NULL,
+	Description VARCHAR(MAX) NULL,
 	State BIT DEFAULT 1,
 	CONSTRAINT FK_logMarketProduct FOREIGN KEY (Id_Product) REFERENCES Product(Id)
 )

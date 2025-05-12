@@ -10,6 +10,8 @@
 
         public string Quincena { get; set; } = null!;
 
+        public string Description { get; set; } = null!;
+
         public long IdProduct { get; set; }
 
         public ProductDTO Product { get; set; }

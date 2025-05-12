@@ -70,6 +70,10 @@ public partial class BdContext : DbContext
             entity.Property(e => e.Year)
                 .HasMaxLength(4)
                 .IsUnicode(false);
+            entity.Property(e => e.Quincena)
+                .HasMaxLength(1)
+                .IsUnicode(false);
+            entity.Property(e => e.Description).IsUnicode(false);
             entity.Property(e => e.State).HasDefaultValue(true);
 
             entity.HasOne(d => d.IdProductNavigation).WithMany(p => p.LogMarkets)

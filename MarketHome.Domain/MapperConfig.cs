@@ -38,6 +38,7 @@ namespace MarketHome.Domain
                 .ForMember(dest => dest.Month, opt => opt.MapFrom(src => src.Month))
                 .ForMember(dest => dest.Year, opt => opt.MapFrom(src => src.Year))
                 .ForMember(dest => dest.Quincena, opt => opt.MapFrom(src => src.Quincena))
+                .ForMember(dest => dest.Description, opt => opt.MapFrom(src => src.Description))
                 .ForMember(dest => dest.IdProduct, opt => opt.MapFrom(src => src.IdProduct))
                 .ForMember(dest => dest.Quantity, opt => opt.MapFrom(src => src.Quantity));
 
@@ -46,6 +47,7 @@ namespace MarketHome.Domain
                 .ForMember(dest => dest.Month, opt => opt.MapFrom(src => src.Month))
                 .ForMember(dest => dest.Year, opt => opt.MapFrom(src => src.Year))
                 .ForMember(dest => dest.Quincena, opt => opt.MapFrom(src => src.Quincena))
+                .ForMember(dest => dest.Description, opt => opt.MapFrom(src => src.Description))
                 .ForMember(dest => dest.IdProduct, opt => opt.MapFrom(src => src.IdProduct))
                 .ForMember(dest => dest.Product, opt => opt.MapFrom(src => src.IdProductNavigation))
                 .ForMember(dest => dest.Quantity, opt => opt.MapFrom(src => src.Quantity));

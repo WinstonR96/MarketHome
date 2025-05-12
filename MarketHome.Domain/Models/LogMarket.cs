@@ -14,6 +14,8 @@ public partial class LogMarket
 
     public int Quantity { get; set; }
 
+    public string Description { get; set; } = null!;
+
     public bool? State { get; set; }
 
     public virtual Product IdProductNavigation { get; set; } = null!;
