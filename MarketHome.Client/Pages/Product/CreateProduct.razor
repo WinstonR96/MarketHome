@@ -1,11 +1,14 @@
 ﻿@page "/product/create"
 @using System.Text.Json
+@using MarketHome.Client.Helper
 @using MarketHome.Domain.DTOs
 @using MarketHome.TransversalInfraestructure
 @inject IJSRuntime JSRuntime
 @inject IOptions<AppConfigWEB> options
 @inject HttpClient Http
 @inject NavigationManager navigationManager
+@inject AppStateService appStateService;
+@inject ISessionStorageService sessionStorage
 
 <div class="container-fluid text-center">
     <br />
@@ -115,6 +118,8 @@
 
     protected override async Task OnInitializedAsync()
     {
+        appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<CategoryDTO>>>($"{options.Value.ApiURL}v1/category");
         categories = res.Data;
     }

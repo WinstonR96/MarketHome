@@ -108,9 +108,11 @@
         if (!response.error)
         {
             sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, true);
-            appStateService.IsLogged = true;
-            appStateService.User = authDTO.username;
             sessionStorage.SetItem(SessionStorageHandler.USER, authDTO.username);
+            appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+            appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
+            // appStateService.IsLogged = true;
+            // appStateService.User = authDTO.username;
             navigationManager.NavigateTo("home");
         }
         else

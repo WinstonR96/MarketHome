@@ -2,10 +2,13 @@
 @implements IDisposable
 @using MarketHome.Domain.DTOs
 @using MarketHome.TransversalInfraestructure
+@using MarketHome.Client.Helper
 @inject IOptions<AppConfigWEB> options
 @inject HttpClient Http
 @inject NavigationManager navigationManager
 @inject IJSRuntime JS
+@inject AppStateService appStateService;
+@inject ISessionStorageService sessionStorage
 
 
 
@@ -60,6 +63,8 @@
 
     protected override async Task OnInitializedAsync()
     {
+        appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<CategoryDTO>>>($"{options.Value.ApiURL}v1/category");
         categories = res.Data;
     }
