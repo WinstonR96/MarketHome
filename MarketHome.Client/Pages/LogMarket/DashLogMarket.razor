@@ -136,8 +136,8 @@
         {
             GetMonths(logMarketDTOs);
             GetYears(logMarketDTOs);
+            logMarketDTOs = logMarketDTOs.Where(s => s.Year.Equals(year));
         }
-        logMarketDTOs = logMarketDTOs.Where(s => s.Year.Equals(year));
     }
 
     private void gotohome()
