@@ -1,0 +1,11 @@
+﻿@page "/profile/{Id:int}"
+
+
+<h3>Profile: @Id</h3>
+
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+}

@@ -42,7 +42,7 @@ namespace MarketHome.API.Controllers
                 string dataToJson = JsonSerializer.Serialize<AuthDTO>(entity);
                 string dataEncrypt = Utils.Base64Encode(dataToJson);
                 response.error = false;
-                response.Data = dataEncrypt;
+                response.data = dataEncrypt;
                 return Ok(response);
             }
             catch (Exception ex)

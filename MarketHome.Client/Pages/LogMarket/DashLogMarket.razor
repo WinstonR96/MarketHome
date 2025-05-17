@@ -134,7 +134,7 @@
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<LogMarketDTO>>>($"{options.Value.ApiURL}v1/logmarket");
-        logMarketDTOs = res.Data;
+        logMarketDTOs = res.data;
         logMarketDTOsaux = logMarketDTOs;        
         if (logMarketDTOs != null)
         {

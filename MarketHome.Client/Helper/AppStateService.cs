@@ -6,6 +6,7 @@ namespace MarketHome.Client.Helper
     {
         private bool isLogged;
         private string user;
+        private string userid;
         private List<LogMarketDTO> logMarketDTOs = new List<LogMarketDTO>();
         private int count;
         private bool isUpdateLogMarket;
@@ -30,6 +31,19 @@ namespace MarketHome.Client.Helper
                 if (user != value)
                 {
                     user = value;
+                    NotifyStateChanged();
+                }
+            }
+        }
+
+        public string UserId
+        {
+            get { return userid; }
+            set
+            {
+                if (userid != value)
+                {
+                    userid = value;
                     NotifyStateChanged();
                 }
             }

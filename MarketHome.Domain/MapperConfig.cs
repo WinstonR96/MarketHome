@@ -9,8 +9,14 @@ namespace MarketHome.Domain
         public MapperConfig()
         {
             CreateMap<AuthDTO, Auth>()
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.id))
                 .ForMember(dest => dest.Username, opt => opt.MapFrom(src => src.username))
                 .ForMember(dest => dest.Pass, opt => opt.MapFrom(src => src.password));
+
+            CreateMap<Auth, AuthDTO>()
+                .ForMember(dest => dest.id, opt => opt.MapFrom(src => src.Id))
+                .ForMember(dest => dest.username, opt => opt.MapFrom(src => src.Username))
+                .ForMember(dest => dest.password, opt => opt.MapFrom(src => src.Pass));
 
             CreateMap<CategoryDTO, Category>()
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))

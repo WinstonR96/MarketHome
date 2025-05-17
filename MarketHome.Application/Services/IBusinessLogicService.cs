@@ -5,7 +5,7 @@ namespace MarketHome.Application.Services
     public interface IBusinessLogicService
     {
         Task<ResponseDTO<string>> InsertUserAuth(RequestEncrypDTO entity);
-        Task<ResponseDTO<string>> Login(RequestEncrypDTO entity);
+        Task<ResponseDTO<AuthDTO>> Login(RequestEncrypDTO entity);
         Task<ResponseDTO<IEnumerable<CategoryDTO>>> GetAllCategory();
         Task<ResponseDTO<CategoryDTO>> GetCategoryById(long Id);
         Task<ResponseDTO<CategoryDTO>> UpdateCategory(CategoryDTO categoryDTO);

@@ -123,9 +123,9 @@
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<CategoryDTO>>>($"{options.Value.ApiURL}v1/category");
-        categories = res.Data;
+        categories = res.data;
         var resPro = await Http.GetFromJsonAsync<ResponseDTO<ProductDTO>>($"{options.Value.ApiURL}v1/product/{Id}");
-        product = resPro.Data;
+        product = resPro.data;
         if (!String.IsNullOrEmpty(product.UrlImage))
         {
             isFileUpload = true;

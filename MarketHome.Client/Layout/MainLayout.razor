@@ -32,7 +32,7 @@
                         Bienvenido @appStateService.User
                     </button>
                     <ul class="dropdown-menu">
-                        <li><button type="button" class="btn btn-link">Perfil</button></li>
+                        <li><button type="button" class="btn btn-link" @onclick="() => goToProfile(appStateService.UserId)">Perfil</button></li>
                         <li><button type="button" class="btn btn-link" onclick="@cerrarSesion">Cerrar sesión</button></li>
                     </ul>
                 </div>
@@ -193,6 +193,11 @@
             appStateService.LogMarketDTOs.Clear();
             await JSRuntime.InvokeVoidAsync("alert", $"{response.message} {Utils.StringMonth()} por favor editelo si desea añadir mas productos");
         }
+    }
+
+    private void goToProfile(string id)
+    {
+        navigationManager.NavigateTo($"profile/{id}");
     }
 
 }

@@ -38,7 +38,7 @@ namespace MarketHome.Application.Services.Implements
                 {
                     responseDTO.error = false;
                     responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
-                    responseDTO.Data = categoryDTO;
+                    responseDTO.data = categoryDTO;
                 }
                 else
                 {
@@ -68,7 +68,7 @@ namespace MarketHome.Application.Services.Implements
                     {
                         responseDTO.error = false;
                         responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
-                        responseDTO.Data = logMarketDTOs;
+                        responseDTO.data = logMarketDTOs;
                     }
                     else
                     {
@@ -101,7 +101,7 @@ namespace MarketHome.Application.Services.Implements
                 {
                     responseDTO.error = false;
                     responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
-                    responseDTO.Data = productDTO;
+                    responseDTO.data = productDTO;
                 }
                 else
                 {
@@ -127,7 +127,7 @@ namespace MarketHome.Application.Services.Implements
                 if (resList.Any())
                 {
                     responseDTO.error = false;
-                    responseDTO.Data = resListDTO;
+                    responseDTO.data = resListDTO;
                 }
                 else
                 {
@@ -153,7 +153,7 @@ namespace MarketHome.Application.Services.Implements
                 if (resList.Any())
                 {
                     responseDTO.error = false;
-                    responseDTO.Data = resListDTO;
+                    responseDTO.data = resListDTO;
                 }
                 else
                 {
@@ -178,7 +178,7 @@ namespace MarketHome.Application.Services.Implements
                 if (resList.Any())
                 {
                     responseDTO.error = false;
-                    responseDTO.Data = resListDTO;
+                    responseDTO.data = resListDTO;
                 }
                 else
                 {
@@ -208,7 +208,7 @@ namespace MarketHome.Application.Services.Implements
                 {
                     var categoryDTO = mapper.Map<CategoryDTO>(categoryRes);
                     responseDTO.error = false;
-                    responseDTO.Data = categoryDTO;
+                    responseDTO.data = categoryDTO;
                 }
             }
             catch (Exception ex)
@@ -234,7 +234,7 @@ namespace MarketHome.Application.Services.Implements
                 {
                     var logResDTO = mapper.Map<LogMarketDTO>(logRes);
                     responseDTO.error = false;
-                    responseDTO.Data = logResDTO;
+                    responseDTO.data = logResDTO;
                 }
             }
             catch (Exception ex)
@@ -259,7 +259,7 @@ namespace MarketHome.Application.Services.Implements
                 {
                     var productDTO = mapper.Map<ProductDTO>(productRes);
                     responseDTO.error = false;
-                    responseDTO.Data = productDTO;
+                    responseDTO.data = productDTO;
                 }
             }
             catch (Exception ex)
@@ -308,20 +308,21 @@ namespace MarketHome.Application.Services.Implements
 
         }
 
-        public async Task<ResponseDTO<string>> Login(RequestEncrypDTO entity)
+        public async Task<ResponseDTO<AuthDTO>> Login(RequestEncrypDTO entity)
         {
-            ResponseDTO<string> responseDTO = new ResponseDTO<string>();
+            ResponseDTO<AuthDTO> responseDTO = new ResponseDTO<AuthDTO>();
             try
             {
                 var stringEntity = Utils.Base64Decode(entity.data);
                 var entityAuth = JsonSerializer.Deserialize<AuthDTO>(stringEntity);
                 entityAuth.password = Utils.ComputeSha256Hash(entityAuth.password);
                 var response = await authService.login(entityAuth.username, entityAuth.password);
-                if (response)
+                if (response != null)
                 {
+                    var responseAuthDto = mapper.Map<AuthDTO>(response);
                     responseDTO.error = false;
                     responseDTO.message = MessageHandler.MSG_LOGIN_SUCCES;
-                    responseDTO.Data = entityAuth.username;
+                    responseDTO.data = responseAuthDto;
                 }
                 else
                 {
@@ -355,7 +356,7 @@ namespace MarketHome.Application.Services.Implements
                 {
                     responseDTO.error = false;
                     responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
-                    responseDTO.Data = categoryDTO;
+                    responseDTO.data = categoryDTO;
                 }
             }
             catch (Exception ex)
@@ -381,7 +382,7 @@ namespace MarketHome.Application.Services.Implements
                     {
                         responseDTO.error = false;
                         responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
-                        responseDTO.Data = logMarketDTOs;
+                        responseDTO.data = logMarketDTOs;
                     }
                     else
                     {
@@ -392,7 +393,7 @@ namespace MarketHome.Application.Services.Implements
                 else
                 {
                     responseDTO.error = true;
-                    responseDTO.Data = null;
+                    responseDTO.data = null;
                     responseDTO.message= MessageHandler.MSG_REGISTERED_FAILED;
                 }
             }catch(Exception ex)
@@ -419,7 +420,7 @@ namespace MarketHome.Application.Services.Implements
                 {
                     responseDTO.error = false;
                     responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
-                    responseDTO.Data = productDTO;
+                    responseDTO.data = productDTO;
                 }
             }
             catch (Exception ex)

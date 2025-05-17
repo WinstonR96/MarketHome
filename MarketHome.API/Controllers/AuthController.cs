@@ -46,7 +46,7 @@ namespace MarketHome.API.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> login([FromBody] RequestEncrypDTO entity)
         {
-            ResponseDTO<string> response = new ResponseDTO<string>();
+            ResponseDTO<AuthDTO> response = new ResponseDTO<AuthDTO>();
             try
             {
                 if (!ModelState.IsValid)

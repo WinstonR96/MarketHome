@@ -12,7 +12,7 @@ namespace MarketHome.Infraestructure.Services.Implements
             this.Repository = Repository;
         }
 
-        public async Task<bool> login(string username, string password)
+        public async Task<Auth> login(string username, string password)
         {
             try
             {

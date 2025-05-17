@@ -4,6 +4,6 @@
     {
         public string message { get; set; }
         public bool error { get; set; }
-        public T Data { get; set; }
+        public T data { get; set; }
     }
 }

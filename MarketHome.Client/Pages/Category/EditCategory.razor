@@ -80,7 +80,7 @@
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<CategoryDTO>>($"{options.Value.ApiURL}v1/category/{Id}");
-        category = res.Data;
+        category = res.data;
     }
 
     protected async Task Edit()
