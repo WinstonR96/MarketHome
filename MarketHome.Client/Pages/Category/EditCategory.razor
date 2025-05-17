@@ -74,13 +74,16 @@
     ResponseDTO<CategoryDTO>? response;
     bool error = false;
     string errorMessage = String.Empty;
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
 
     protected override async Task OnInitializedAsync()
     {
+        PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<CategoryDTO>>($"{options.Value.ApiURL}v1/category/{Id}");
         category = res.data;
+        PreloadService.Hide();
     }
 
     protected async Task Edit()
@@ -122,6 +125,15 @@
     private void closeAlert()
     {
         error = false;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (firstRender)
+        {
+            PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        }
     }
 
 }

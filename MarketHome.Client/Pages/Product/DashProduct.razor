@@ -63,18 +63,26 @@
 
 @code {
     private IEnumerable<ProductDTO>? products;
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
+
 
     protected override async Task OnInitializedAsync()
     {
+        PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<ProductDTO>>>($"{options.Value.ApiURL}v1/product");
         products = res.data;
+        PreloadService.Hide();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         await base.OnAfterRenderAsync(firstRender);
+        if (firstRender)
+        {
+            PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        }
         if (products is not null)
         {
             await JS.InvokeVoidAsync("DataTablesPro.destroyDataTablePro");

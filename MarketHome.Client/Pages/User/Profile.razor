@@ -1,0 +1,170 @@
+﻿@page "/profile/{Id:int}"
+@using System.Text.Json
+@using MarketHome.Client.Helper
+@using MarketHome.Domain.DTOs
+@using MarketHome.TransversalInfraestructure
+@inject IJSRuntime JSRuntime
+@inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
+@inject NavigationManager navigationManager
+@inject AppStateService appStateService;
+@inject ISessionStorageService sessionStorage
+
+
+<PageTitle>Profile</PageTitle>
+
+
+<div class="container-fluid text-center">
+    <br />
+    <div class="row">
+        <div class="col"></div>
+        <div class="col">
+            <h3>Perfil de usuario</h3>
+        </div>
+        <div class="col text-end">
+            <button class="btn btn-primary" onclick="@gotodash">Cancelar</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            @if (dataRegisted)
+            {
+                <EditForm Model="@user" OnValidSubmit="edit">
+                    <div class="row">
+                        <div class="col">
+                            <label>Ingresar Identificacion</label><br />
+                            <InputText class="form-control-sm" @bind-Value="@user.Identification" />
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col">
+                            <label>Ingresar nombre</label><br />
+                            <InputText class="form-control-sm" @bind-Value="@user.Name" />
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col">
+                            <label>Ingresar Apellido</label><br />
+                            <InputText class="form-control-sm" @bind-Value="@user.LastName" />
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col">
+                            <button class="btn btn-primary" type="submit">Actualizar</button>
+                        </div>
+                    </div>
+                </EditForm>
+            }
+            else
+            {
+                <EditForm Model="@user" OnValidSubmit="Create">
+                    <div class="row">
+                        <div class="col">
+                            <label>Ingresar Identificacion</label><br />
+                            <InputText class="form-control-sm" @bind-Value="@user.Identification" />
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col">
+                            <label>Ingresar nombre</label><br />
+                            <InputText class="form-control-sm" @bind-Value="@user.Name" />
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col">
+                            <label>Ingresar Apellido</label><br />
+                            <InputText class="form-control-sm" @bind-Value="@user.LastName" />
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col">
+                            <button class="btn btn-primary" type="submit">Registrar</button>
+                        </div>
+                    </div>
+                </EditForm>
+            }           
+        </div>
+    </div>
+    @if (error)
+    {
+        <br />
+        <div class="row fixed-bottom">
+            <div class="col"></div>
+            <div class="col"></div>
+            <div class="col">
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @errorMessage
+                    <button type="button" class="btn-close" onclick="@closeAlert" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <Toasts class="p-3" Messages="messages" AutoHide="true" Delay="3000" Placement="ToastsPlacement.BottomRight" />
+</div>
+
+
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private UserDTO? user = new UserDTO();
+    ResponseDTO<UserDTO>? response;
+    bool error = false;
+    bool dataRegisted = false;
+    string errorMessage = String.Empty;
+    List<ToastMessage> messages = new List<ToastMessage>();
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
+        var res = await Http.GetFromJsonAsync<ResponseDTO<UserDTO>>($"{options.Value.ApiURL}v1/user/{Id}");
+        user = res.data;
+        if(user != null)
+        {
+            dataRegisted = true;
+        }
+    }
+
+    private void gotodash()
+    {
+        navigationManager.NavigateTo("home");
+    }
+
+    private void closeAlert()
+    {
+        error = false;
+    }
+
+    protected async Task Create()
+    {
+        ShowMessage(ToastType.Primary, $"Creando un usuario");
+    }
+
+    protected async Task edit()
+    {
+        ShowMessage(ToastType.Primary, $"Actualizando un usuario");
+    }
+
+    private void ShowMessage(ToastType toastType, string message) => messages.Add(CreateToastMessage(toastType, message));
+
+    private ToastMessage CreateToastMessage(ToastType toastType, string message)
+    => new ToastMessage
+        {
+            Type = toastType,
+            Title = "Profile",
+            HelpText = $"{DateTime.Now}",
+            Message = message,
+        };
+
+
+}

@@ -1,7 +1,6 @@
-﻿@page "/login"
+﻿@page "/register"
 @using System.ComponentModel.DataAnnotations
 @using System.Text.Json
-@using MarketHome.Client.Helper
 @using MarketHome.Domain.DTOs
 @using MarketHome.TransversalInfraestructure
 @inject IOptions<AppConfigWEB> options
@@ -9,8 +8,6 @@
 @inject ISessionStorageService sessionStorage
 @inject IJSRuntime JSRuntime
 @inject NavigationManager navigationManager
-@inject AppStateService appStateService;
-
 
 <div class="container-fluid text-center" style="height: 100vh !important">
     <div class="row">
@@ -23,13 +20,14 @@
             <div class="row">
                 <div class="col">
                     <h1>
-                        <span><i class="bi bi-box-arrow-in-right" style="font-size: 3em;"></i></span>
-                        <br />Login</h1>
+                        <span><i class="bi bi-person-plus" style="font-size: 3em;"></i></span>
+                        <br />Registrar
+                    </h1>
 
                 </div>
                 <div class="row">
                     <div class="col">
-                        <EditForm Model="@authDTO" OnValidSubmit="@login">
+                        <EditForm Model="@authDTO" OnValidSubmit="@register">
                             <h1><DataAnnotationsValidator /></h1>
                             <div class="row">
                                 <div class="col">
@@ -47,7 +45,7 @@
                             <br />
                             <div class="row">
                                 <div class="col">
-                                    <button class="btn btn-primary" type="submit">Iniciar Sesión</button>
+                                    <button class="btn btn-primary" type="submit">Registrar</button>
                                 </div>
                             </div>
                         </EditForm>
@@ -55,7 +53,7 @@
                 </div>
                 <div class="row">
                     <div class="col">
-                        ¿No tienes un usuario? <button type="button" onclick="@gotoregister" class="btn btn-link">Registrate aquí</button>
+                        ¿Ya tienes un usuario? <button type="button" onclick="@gotologin" class="btn btn-link">Iniciar sesión aquí</button>
                     </div>
                 </div>
                 @if (error)
@@ -78,12 +76,23 @@
 @code {
     AuthDTO authDTO = new AuthDTO();
     RequestEncrypDTO requestEncrypDTO = new RequestEncrypDTO();
-    ResponseDTO<AuthDTO>? response;
+    ResponseDTO<string>? response;
     bool isLogged = false;
     bool error = false;
     string errorMessage = String.Empty;
 
-    protected async Task login()
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        if (isLogged)
+        {
+            navigationManager.NavigateTo("home");
+        }
+    }
+
+    protected async Task register()
     {
         if (String.IsNullOrEmpty(authDTO.username))
         {
@@ -99,21 +108,17 @@
             errorMessage = "Debe diligenciar un password";
             return;
         }
+        PreloadService.Show(SpinnerColor.Light, "Registrando información");
         string dataToJson = JsonSerializer.Serialize<AuthDTO>(authDTO);
         string dataEncrypt = Utils.Base64Encode(dataToJson);
         requestEncrypDTO.data = dataEncrypt;
-        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/Auth/login", requestEncrypDTO);
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/Auth/register", requestEncrypDTO);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO<AuthDTO>>(jsonString);
+        response = JsonSerializer.Deserialize<ResponseDTO<string>>(jsonString);
         if (!response.error)
-        {
-            sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, true);
-            sessionStorage.SetItem(SessionStorageHandler.USER, response.data.username);
-            sessionStorage.SetItem(SessionStorageHandler.USER_ID, response.data.id.ToString());
-            appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
-            appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
-            appStateService.UserId = sessionStorage.GetItem<string>(SessionStorageHandler.USER_ID);
-            navigationManager.NavigateTo("home");
+        {            
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            navigationManager.NavigateTo("login");
         }
         else
         {
@@ -121,24 +126,17 @@
             errorMessage = response.message;
             //await JSRuntime.InvokeVoidAsync("alert", response.message);
         }
+        PreloadService.Hide();
     }
 
-    protected override async Task OnInitializedAsync()
+    private void gotologin()
     {
-        isLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
-        if (isLogged)
-        {
-            navigationManager.NavigateTo("home");
-        }
-    }
-
-    private void gotoregister()
-    {
-        navigationManager.NavigateTo("register");
+        navigationManager.NavigateTo("login");
     }
 
     private void closeAlert()
     {
         error = false;
     }
+
 }

@@ -68,10 +68,12 @@ void AddScoped(IServiceCollection services)
 {
     services.AddScoped<IBusinessLogicService, BusinessLogicService>();
     services.AddScoped<IAuthRepository, AuthRepository>();
+    services.AddScoped<IUserRepository, UserRepository>();
     services.AddScoped<ICategoryRepository, CategoryRepository>();
     services.AddScoped<IProductRepository, ProductRepository>();
     services.AddScoped<ILogMarketRepository, LogMarketRepository>();
     services.AddScoped<IAuthService, AuthService>();
+    services.AddScoped<IUserService, UserService>();
     services.AddScoped<ICategoryService, CategoryService>();
     services.AddScoped<IProductService, ProductService>();
     services.AddScoped<ILogMarketService, LogMarketService>();

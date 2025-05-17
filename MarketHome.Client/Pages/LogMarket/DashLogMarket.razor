@@ -127,10 +127,12 @@
     private string year = DateTime.Now.Year.ToString();
     private string monthCurrent = Utils.StringMonth();
     private string quincenaCurrent = Utils.getQuincena();
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
 
 
     protected override async Task OnInitializedAsync()
     {
+        PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<LogMarketDTO>>>($"{options.Value.ApiURL}v1/logmarket");
@@ -142,6 +144,7 @@
             GetYears(logMarketDTOs);
             logMarketDTOs = logMarketDTOs.Where(s => s.Year.Equals(year));
         }
+        PreloadService.Hide();
     }
 
     private void gotohome()
@@ -222,6 +225,10 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         await base.OnAfterRenderAsync(firstRender);
+        if (firstRender)
+        {
+            PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        }
         if (logMarketDTOs is not null)
         {
             // await JS.InvokeVoidAsync("DataTablesLog.destroyDataTablesLog");

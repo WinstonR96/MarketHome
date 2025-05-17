@@ -117,8 +117,19 @@
     bool filterProductRequired = false;
     List<ToastMessage> messages = new List<ToastMessage>();
 
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        }
+    }
+
     protected override async Task OnInitializedAsync()
     {
+              
         if (options.Value.debug)
         {
             sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, true);
@@ -133,11 +144,13 @@
         }
         else
         {
+            PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
             appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
             appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
             var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<ProductDTO>>>($"{options.Value.ApiURL}v1/product");
             products = res.data;
             productsAux = products;
+            PreloadService.Hide();
         }
     }
 

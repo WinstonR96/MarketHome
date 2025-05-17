@@ -16,8 +16,9 @@ namespace MarketHome.Application.Services.Implements
         private readonly ICategoryService categoryService;
         private readonly IProductService productService;
         private readonly ILogMarketService logMarketService;
+        private readonly IUserService userService;
 
-        public BusinessLogicService(ILogger<BusinessLogicService> logger, IMapper mapper, IAuthService authService, ICategoryService categoryService, IProductService productService, ILogMarketService logMarketService)
+        public BusinessLogicService(ILogger<BusinessLogicService> logger, IMapper mapper, IAuthService authService, ICategoryService categoryService, IProductService productService, ILogMarketService logMarketService, IUserService userService)
         {
             this.logger = logger;
             this.mapper = mapper;
@@ -25,6 +26,7 @@ namespace MarketHome.Application.Services.Implements
             this.categoryService = categoryService;
             this.productService = productService;
             this.logMarketService = logMarketService;
+            this.userService = userService;
         }
 
         public async Task<ResponseDTO<CategoryDTO>> CreateCategory(CategoryDTO categoryDTO)
@@ -263,6 +265,32 @@ namespace MarketHome.Application.Services.Implements
                 }
             }
             catch (Exception ex)
+            {
+                throw ex;
+            }
+            return responseDTO;
+        }
+
+        public async Task<ResponseDTO<UserDTO>> GetUserById(long Id)
+        {
+            ResponseDTO<UserDTO> responseDTO = new ResponseDTO<UserDTO>();
+            try
+            {
+                var user = await userService.getByIdAuth(Id);
+                if(user == null)
+                {
+                    responseDTO.error = false;
+                    responseDTO.data = null;
+                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
+                }
+                else
+                {
+                    var responseUserDTO = mapper.Map<UserDTO>(user);
+                    responseDTO.error = false;
+                    responseDTO.data = responseUserDTO;
+                    responseDTO.message = null;
+                }
+            }catch(Exception ex)
             {
                 throw ex;
             }

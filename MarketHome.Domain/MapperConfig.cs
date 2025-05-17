@@ -18,6 +18,20 @@ namespace MarketHome.Domain
                 .ForMember(dest => dest.username, opt => opt.MapFrom(src => src.Username))
                 .ForMember(dest => dest.password, opt => opt.MapFrom(src => src.Pass));
 
+            CreateMap<UserDTO, User>()
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.id))
+                .ForMember(dest => dest.Identification, opt => opt.MapFrom(src => src.Identification))
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))
+                .ForMember(dest => dest.LastName, opt => opt.MapFrom(src => src.LastName))
+                .ForMember(dest => dest.IdAuth, opt => opt.MapFrom(src => src.IdAuth));
+
+            CreateMap<User, UserDTO>()
+                .ForMember(dest => dest.id, opt => opt.MapFrom(src => src.Id))
+                .ForMember(dest => dest.Identification, opt => opt.MapFrom(src => src.Identification))
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))
+                .ForMember(dest => dest.LastName, opt => opt.MapFrom(src => src.LastName))
+                .ForMember(dest => dest.IdAuth, opt => opt.MapFrom(src => src.IdAuth));
+
             CreateMap<CategoryDTO, Category>()
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))
                 .ForMember(dest => dest.Description, opt => opt.MapFrom(src => src.Description));
