@@ -115,13 +115,16 @@
     bool error = false;
     string errorMessage = String.Empty;
     bool isFileUpload = false;
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
 
     protected override async Task OnInitializedAsync()
     {
+        PreloadService.Show(SpinnerColor.Light, "Obteniendo informacion");
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<CategoryDTO>>>($"{options.Value.ApiURL}v1/category");
         categories = res.data;
+        PreloadService.Hide();
     }
 
     protected async Task Create()
@@ -147,17 +150,20 @@
             errorMessage = "Debe diligenciar una categoria";
             return;
         }
+        PreloadService.Show(SpinnerColor.Light, "Creando");
         Console.WriteLine($"categoria seleccionada: {product.IdCategory}");
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/product", product);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
         if (!response.error)
         {
+            PreloadService.Hide();
             await JSRuntime.InvokeVoidAsync("alert", response.message);
             navigationManager.NavigateTo("product");
         }
         else
         {
+            PreloadService.Hide();
             //await JSRuntime.InvokeVoidAsync("alert", response.message);
             error = true;
             errorMessage = response.message;
