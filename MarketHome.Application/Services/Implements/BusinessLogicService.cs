@@ -119,6 +119,31 @@ namespace MarketHome.Application.Services.Implements
             }
         }
 
+        public async Task<ResponseDTO<long>> CreateUser(UserDTO userDTO)
+        {
+            ResponseDTO<long> responseDTO = new ResponseDTO<long>();
+            try
+            {
+                var user = mapper.Map<User>(userDTO);
+                user.State = true;
+                var res = await userService.Insert(user);
+                if(res > 0)
+                {
+                    responseDTO.error = false;
+                    responseDTO.data = res;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_ERROR_DESCRIPTION;
+                }
+                return responseDTO;
+            }catch(Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         public async Task<ResponseDTO<IEnumerable<CategoryDTO>>> GetAllCategory()
         {
             ResponseDTO<IEnumerable<CategoryDTO>> responseDTO = new ResponseDTO<IEnumerable<CategoryDTO>>();
@@ -457,6 +482,32 @@ namespace MarketHome.Application.Services.Implements
             }
 
             return responseDTO;
+        }
+
+        public async Task<ResponseDTO<long>> UpdateUser(UserDTO userDTO)
+        {
+            ResponseDTO<long> responseDTO = new ResponseDTO<long>();
+            try
+            {
+                var user = mapper.Map<User>(userDTO);
+                user.State = true;
+                var res = await userService.Update(user);
+                if (res != null)
+                {
+                    responseDTO.error = false;
+                    responseDTO.data = res.Id;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_ERROR_DESCRIPTION;
+                }
+                return responseDTO;
+            }
+            catch(Exception ex)
+            {
+                throw ex;
+            }
         }
     }
 }

@@ -35,5 +35,42 @@ namespace MarketHome.API.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, response);
             }
         }
+
+        [HttpPost]
+        public async Task<IActionResult> Post([FromBody] UserDTO entity)
+        {
+            ResponseDTO<long> response = new ResponseDTO<long>();
+            try
+            {
+                var res = await service.CreateUser(entity);
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error en user controller: {ex.Message}");
+                response.error = true;
+                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
+                return StatusCode(StatusCodes.Status500InternalServerError, response);
+            }
+        }
+
+        [HttpPost]
+        [Route("[action]")]
+        public async Task<IActionResult> Update([FromBody] UserDTO entity)
+        {
+            ResponseDTO<long> response = new ResponseDTO<long>();
+            try
+            {
+                var res = await service.UpdateUser(entity);
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error en user controller: {ex.Message}");
+                response.error = true;
+                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
+                return StatusCode(StatusCodes.Status500InternalServerError, response);
+            }
+        }
     }
 }

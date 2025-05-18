@@ -121,6 +121,7 @@
 @code{
 
     ResponseDTO<List<LogMarketDTO>>? response;
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
 
     protected override void OnInitialized()
     {
@@ -134,65 +135,76 @@
 
     private void cerrarSesion()
     {
+        PreloadService.Show(SpinnerColor.Light, "Cerrando sesión");
         sessionStorage.Clear();
         sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, false);
         appStateService.IsLogged = false;
         appStateService.User = String.Empty;
+        PreloadService.Hide();
         navigationManager.NavigateTo("login");
     }
 
     private void vaciarCarrito()
     {
+        PreloadService.Show(SpinnerColor.Light, "Vaciando carrito");
         appStateService.LogMarketDTOs.Clear();
         appStateService.Count = appStateService.LogMarketDTOs.Count;
         appStateService.IsUpdateLogMarket = false;
+        PreloadService.Hide();
     }
 
     private void eliminarProductoDelCarrito(long id)
     {
+        PreloadService.Show(SpinnerColor.Light, "Actualizando carrito");
         var itemToRemove = appStateService.LogMarketDTOs.FirstOrDefault(r => r.IdProduct == id);
         appStateService.LogMarketDTOs.Remove(itemToRemove);
         appStateService.Count = appStateService.LogMarketDTOs.Count;
+        PreloadService.Hide();
     }
 
     private async void confirmarMercado()
     {
-        
+        PreloadService.Show(SpinnerColor.Light, "Confirmando mercado");
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/logmarket", appStateService.LogMarketDTOs);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString);
         if (!response.error)
-        {
-            await JSRuntime.InvokeVoidAsync("alert", response.message);
-            navigationManager.NavigateTo("logmarket");
+        {            
             appStateService.Count = 0;
             appStateService.LogMarketDTOs.Clear();
+            PreloadService.Hide();
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            navigationManager.NavigateTo("logmarket");
         }
         else
         {
             appStateService.Count = 0;
             appStateService.LogMarketDTOs.Clear();
+            PreloadService.Hide();
             await JSRuntime.InvokeVoidAsync("alert", $"{response.message} {Utils.StringMonth()} por favor editelo si desea añadir mas productos");
         }
     }
 
     private async void actualizarMercado()
     {
+        PreloadService.Show(SpinnerColor.Light, "Actualizando mercado");
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/logmarket/update", appStateService.LogMarketDTOs);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString);
         if (!response.error)
         {
-            await JSRuntime.InvokeVoidAsync("alert", response.message);
-            navigationManager.NavigateTo("logmarket");
             appStateService.Count = 0;
             appStateService.LogMarketDTOs.Clear();
             appStateService.IsUpdateLogMarket = false;
+            PreloadService.Hide();
+            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            navigationManager.NavigateTo("logmarket");
         }
         else
         {
             appStateService.Count = 0;
             appStateService.LogMarketDTOs.Clear();
+            PreloadService.Hide();
             await JSRuntime.InvokeVoidAsync("alert", $"{response.message} {Utils.StringMonth()} por favor editelo si desea añadir mas productos");
         }
     }
