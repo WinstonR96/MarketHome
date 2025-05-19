@@ -164,16 +164,19 @@
             return;
         }
         Console.WriteLine($"categoria seleccionada: {product.IdCategory}");
+        PreloadService.Show(SpinnerColor.Light, "Actualizando data");
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/product/update", product);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
         if (!response.error)
         {
+            PreloadService.Hide();
             await JSRuntime.InvokeVoidAsync("alert", response.message);
             navigationManager.NavigateTo("product");
         }
         else
         {
+            PreloadService.Hide();
             //await JSRuntime.InvokeVoidAsync("alert", response.message);
             error = true;
             errorMessage = response.message;

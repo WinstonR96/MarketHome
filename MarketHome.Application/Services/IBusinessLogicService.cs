@@ -9,8 +9,10 @@ namespace MarketHome.Application.Services
         Task<ResponseDTO<IEnumerable<CategoryDTO>>> GetAllCategory();
         Task<ResponseDTO<CategoryDTO>> GetCategoryById(long Id);
         Task<ResponseDTO<CategoryDTO>> UpdateCategory(CategoryDTO categoryDTO);
+        Task<ResponseDTO<CategoryDTO>> DeleteCategory(CategoryDTO categoryDTO);
         Task<ResponseDTO<CategoryDTO>> CreateCategory(CategoryDTO categoryDTO);
         Task<ResponseDTO<IEnumerable<ProductDTO>>> GetAllProduct();
+        Task<ResponseDTO<IEnumerable<ProductDTO>>> GetAllProductByCategory(long idCategory);
         Task<ResponseDTO<ProductDTO>> CreateProduct(ProductDTO productDTO);
         Task<ResponseDTO<ProductDTO>> GetProductById(long Id);
         Task<ResponseDTO<ProductDTO>> UpdateProduct(ProductDTO productDTO);
@@ -21,5 +23,6 @@ namespace MarketHome.Application.Services
         Task<ResponseDTO<UserDTO>> GetUserById(long Id);
         Task<ResponseDTO<long>> CreateUser(UserDTO userDTO);
         Task<ResponseDTO<long>> UpdateUser(UserDTO userDTO);
+        Task<ResponseDTO<long>> deleteProductsByCategory(long IdCategory);
     }
 }

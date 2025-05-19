@@ -55,6 +55,25 @@ namespace MarketHome.API.Controllers
             }
         }
 
+        [HttpGet]
+        [Route("[action]/{IdCategory}")]
+        public async Task<IActionResult> GetByCategory(long IdCategory)
+        {
+            ResponseDTO<IEnumerable<ProductDTO>> response = new ResponseDTO<IEnumerable<ProductDTO>>();
+            try
+            {
+                var res = await service.GetAllProductByCategory(IdCategory);
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error en product controller: {ex.Message}");
+                response.error = true;
+                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
+                return StatusCode(StatusCodes.Status500InternalServerError, response);
+            }
+        }
+
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] ProductDTO entity)
         {
@@ -86,6 +105,25 @@ namespace MarketHome.API.Controllers
             catch (Exception ex)
             {
                 _logger.LogError($"Error en category controller: {ex.Message}");
+                response.error = true;
+                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
+                return StatusCode(StatusCodes.Status500InternalServerError, response);
+            }
+        }
+
+        [HttpPost]
+        [Route("[action]")]
+        public async Task<IActionResult> Deletebycategory([FromBody] CategoryDTO entity)
+        {
+            ResponseDTO<long> response = new ResponseDTO<long>();
+            try
+            {
+                var res = await service.deleteProductsByCategory(entity.Id);
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error en product controller: {ex.Message}");
                 response.error = true;
                 response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
                 return StatusCode(StatusCodes.Status500InternalServerError, response);

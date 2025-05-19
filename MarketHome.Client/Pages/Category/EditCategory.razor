@@ -10,7 +10,7 @@
 @inject AppStateService appStateService;
 @inject ISessionStorageService sessionStorage
 
-<PageTitle>Edit Category</PageTitle>
+<PageTitle>Editar Category</PageTitle>
 
 
 <div class="container-fluid text-center">
@@ -102,16 +102,19 @@
             errorMessage = "Debe diligenciar una descripción";
             return;
         }
+        PreloadService.Show(SpinnerColor.Light, "Actualizando data");
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/category/update", category);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<CategoryDTO>>(jsonString);
         if (!response.error)
         {
+            PreloadService.Hide();
             await JSRuntime.InvokeVoidAsync("alert", response.message);
             navigationManager.NavigateTo("category");
         }
         else
         {
+            PreloadService.Hide();
             //await JSRuntime.InvokeVoidAsync("alert", response.message);
             error = true;
             errorMessage = response.message;

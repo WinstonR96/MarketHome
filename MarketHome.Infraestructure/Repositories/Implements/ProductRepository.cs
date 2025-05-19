@@ -11,6 +11,34 @@ namespace MarketHome.Infraestructure.Repositories.Implements
             this.dbContext = dbContext;
         }
 
+        public async Task<int> deleteProductsByCategory(long IdCategory)
+        {
+            try
+            {
+                List<Product> products = dbContext.Products.Where(u => u.IdCategory == IdCategory).ToList();
+                products.ForEach(a => { a.State = false; });
+                var res = await dbContext.SaveChangesAsync();
+                return res;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public async Task<IEnumerable<Product>> GetAllProductByCategory(long IdCategory)
+        {
+            try
+            {
+                var res = await dbContext.Products.Where(s => s.IdCategory == IdCategory && s.State == true).ToListAsync();
+                return res;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         public async Task<IEnumerable<Product>> GetAllProductInclude()
         {
             try
@@ -36,5 +64,7 @@ namespace MarketHome.Infraestructure.Repositories.Implements
                 throw ex;
             }
         }
+
+        
     }
 }

@@ -3,6 +3,7 @@ using MarketHome.Domain.DTOs;
 using MarketHome.Domain.Models;
 using MarketHome.Infraestructure.Services;
 using MarketHome.TransversalInfraestructure;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System.Text.Json;
 
@@ -144,15 +145,68 @@ namespace MarketHome.Application.Services.Implements
             }
         }
 
+        public async Task<ResponseDTO<CategoryDTO>> DeleteCategory(CategoryDTO categoryDTO)
+        {
+            ResponseDTO<CategoryDTO> responseDTO = new ResponseDTO<CategoryDTO>();
+            try
+            {
+                var category = mapper.Map<Category>(categoryDTO);
+                category.State = false;
+                var res = await categoryService.Update(category);
+                if (res == null)
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DELETE_FAILED;
+                }
+                else
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_DELETE_SUCCES;
+                    responseDTO.data = categoryDTO;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return responseDTO;
+        }
+
+        public async Task<ResponseDTO<long>> deleteProductsByCategory(long IdCategory)
+        {
+            ResponseDTO<long> responseDTO = new ResponseDTO<long>();
+            try
+            {
+                var res = await productService.deleteProductsByCategory(IdCategory);
+                if(res > 0)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_DELETE_SUCCES;
+                    responseDTO.data = res;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DELETE_FAILED;
+                }
+            }catch(Exception ex)
+            {
+                throw ex;
+            }
+            return responseDTO;
+        }
+
         public async Task<ResponseDTO<IEnumerable<CategoryDTO>>> GetAllCategory()
         {
             ResponseDTO<IEnumerable<CategoryDTO>> responseDTO = new ResponseDTO<IEnumerable<CategoryDTO>>();
             try
             {
                 var resList = await categoryService.GetAll();
-                var resListDTO = mapper.Map<IEnumerable<CategoryDTO>>(resList);
                 if (resList.Any())
                 {
+                    resList = resList.Where(s => s.State == true).ToList();
+                    var resListDTO = mapper.Map<IEnumerable<CategoryDTO>>(resList);
                     responseDTO.error = false;
                     responseDTO.data = resListDTO;
                 }
@@ -176,9 +230,10 @@ namespace MarketHome.Application.Services.Implements
             try
             {
                 var resList = await logMarketService.GetAllLogMarketInclude();
-                var resListDTO = mapper.Map<IEnumerable<LogMarketDTO>>(resList);
                 if (resList.Any())
                 {
+                    resList = resList.Where(s => s.State == true).ToList();
+                    var resListDTO = mapper.Map<IEnumerable<LogMarketDTO>>(resList);
                     responseDTO.error = false;
                     responseDTO.data = resListDTO;
                 }
@@ -201,9 +256,10 @@ namespace MarketHome.Application.Services.Implements
             try
             {
                 var resList = await productService.GetAllProductInclude();
-                var resListDTO = mapper.Map<IEnumerable<ProductDTO>>(resList);
                 if (resList.Any())
                 {
+                    resList = resList.Where(s => s.State == true).ToList();
+                    var resListDTO = mapper.Map<IEnumerable<ProductDTO>>(resList);
                     responseDTO.error = false;
                     responseDTO.data = resListDTO;
                 }
@@ -217,6 +273,33 @@ namespace MarketHome.Application.Services.Implements
             {
                 throw ex;
             }
+            return responseDTO;
+        }
+
+        public async Task<ResponseDTO<IEnumerable<ProductDTO>>> GetAllProductByCategory(long idCategory)
+        {
+            ResponseDTO<IEnumerable<ProductDTO>> responseDTO = new ResponseDTO<IEnumerable<ProductDTO>>();
+            try
+            {
+                var resList = await productService.GetAllProductByCategory(idCategory);
+                var resListDTO = mapper.Map<IEnumerable<ProductDTO>>(resList);
+                if (resList.Any())
+                {                    
+                    responseDTO.error = false;
+                    responseDTO.data = resListDTO;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
+                    responseDTO.data = resListDTO;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
             return responseDTO;
         }
 

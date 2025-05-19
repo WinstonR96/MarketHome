@@ -12,6 +12,30 @@ namespace MarketHome.Infraestructure.Services.Implements
             this.Repository = Repository;
         }
 
+        public async Task<int> deleteProductsByCategory(long IdCategory)
+        {
+            try
+            {
+                return await Repository.deleteProductsByCategory(IdCategory);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public async Task<IEnumerable<Product>> GetAllProductByCategory(long IdCategory)
+        {
+            try
+            {
+                return await Repository.GetAllProductByCategory(IdCategory);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         public async Task<IEnumerable<Product>> GetAllProductInclude()
         {
             try

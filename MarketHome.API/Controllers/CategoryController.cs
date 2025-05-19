@@ -90,5 +90,24 @@ namespace MarketHome.API.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, response);
             }
         }
+
+        [HttpPost]
+        [Route("[action]")]
+        public async Task<IActionResult> Delete([FromBody] CategoryDTO entity)
+        {
+            ResponseDTO<CategoryDTO> response = new ResponseDTO<CategoryDTO>();
+            try
+            {
+                var res = await service.DeleteCategory(entity);
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error en category controller: {ex.Message}");
+                response.error = true;
+                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
+                return StatusCode(StatusCodes.Status500InternalServerError, response);
+            }
+        }
     }
 }

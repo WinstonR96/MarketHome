@@ -14,11 +14,11 @@
 
 
 <div class="container">
-    <div class="row">
+    @* <div class="row">
         <div class="col text-center">
             <h3>Dashboard</h3>
         </div>
-    </div>
+    </div> *@
     <br />
     @if (products == null)
     {
@@ -81,7 +81,8 @@
                                         <p class="card-text text-secondary" style="height:20%">@product.Description</p>
                                     </div>
                                     <div class="col text-end" style="height: 100%">
-                                        <span class="bi bi-plus-circle-fill" aria-hidden="true" @onclick="() => addToCart(product.Id)"></span>
+                                        @* <span class="bi bi-plus-circle-fill" aria-hidden="true" @onclick="() => addToCart(product.Id)"></span> *@
+                                        <Icon Name="IconName.CartPlusFill" Size="IconSize.x3" Style="cursor: pointer" @onclick="() => addToCart(product.Id)" />
                                     </div>
                                 </div>                                
                             </div>
