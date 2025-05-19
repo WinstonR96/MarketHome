@@ -57,8 +57,10 @@
                 <label>Ordenar por:</label><br />
                 <InputSelect class="form-select form-control-sm" TValue="string" Value="@orderBy" ValueChanged="HandleChangeSelect" ValueExpression="@(() => orderBy)">
                     <option value="Seleccione">Seleccione</option>
-                    <option value="Nombre">Nombre</option>
-                    <option value="Categoria">Categoria</option>
+                    <option value="NombreAscendente">Nombre Ascendente</option>
+                    <option value="NombreDescendente">Nombre Descendente</option>
+                    <option value="CategoriaAscendente">Categoria Ascendente</option>
+                    <option value="CategoriaDescendente">Categoria Descendente</option>
                 </InputSelect>
             </div>
         </div>
@@ -112,8 +114,8 @@
     private List<LogMarketDTO>? logMarketDTOs = new List<LogMarketDTO>();
     string productSearch = String.Empty;
     string categorySearch = String.Empty;
-    string orderBy = String.Empty;
-    string filterBy = String.Empty;
+    string orderBy = "Seleccione";
+    string filterBy = "Seleccione";
     bool filterCategoryRequired = false;
     bool filterProductRequired = false;
     List<ToastMessage> messages = new List<ToastMessage>();
@@ -175,11 +177,17 @@
             case "Seleccione":
                 products = products.OrderBy(s => s.Id);
                 break;
-            case "Nombre":
+            case "NombreAscendente":
                 products = products.OrderBy(s => s.Name);
                 break;
-            case "Categoria":
+            case "NombreDescendente":
+                products = products.OrderByDescending(s => s.Name);
+                break;
+            case "CategoriaAscendente":
                 products = products.OrderBy(s => s.Category);
+                break;
+            case "CategoriaDescendente":
+                products = products.OrderByDescending(s => s.Category);
                 break;
             default:
                 products = products.OrderBy(s => s.Id);
