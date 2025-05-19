@@ -2,7 +2,10 @@
     dataTable3: null,
     buildDataTablesLog: function () {
         this.dataTable3 = $(".dtLogMarmet").DataTable({
-            "columnDefs": [{
+            language: {
+                url: 'https://cdn.datatables.net/plug-ins/2.3.1/i18n/es-ES.json',
+            },
+            columnDefs: [{
                 "targets": 0
             }],
         });

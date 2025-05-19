@@ -2,7 +2,10 @@
     dataTable1: null,
     buildDataTableCat: function () {
         this.dataTable1 = $("#dtCategory").DataTable({
-            "columnDefs": [{
+            language: {
+                url: 'https://cdn.datatables.net/plug-ins/2.3.1/i18n/es-ES.json',
+            },
+            columnDefs: [{
                 "targets": 0
             }],
         });
