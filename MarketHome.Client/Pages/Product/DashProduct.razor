@@ -3,6 +3,7 @@
 @using MarketHome.Client.Helper
 @using MarketHome.Domain.DTOs
 @using MarketHome.TransversalInfraestructure
+@using System.Text.Json
 @inject IOptions<AppConfigWEB> options
 @inject HttpClient Http
 @inject NavigationManager navigationManager
@@ -36,20 +37,26 @@
                 <table class="table" id="dtProduct">
                     <thead>
                         <tr>
-                            <th>Id</th>
+                            @* <th>Id</th> *@
                             <th>Nombre</th>
                             <th>Descripción</th>
                             <th>Categoria</th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (var product in products)
                         {
                             <tr>
-                                <td><a @onclick="() => gotoedit(product.Id)" class="btn btn-link">@product.Id </a></td>
+                                @* <td><a @onclick="() => gotoedit(product.Id)" class="btn btn-link">@product.Id </a></td> *@
                                 <td>@product.Name</td>
                                 <td>@product.Description</td>
                                 <td>@product.Category</td>
+                                <td>
+                                    @* <a @onclick="() => gotoedit(category.Id)" class="btn btn-link"><Icon Name="IconName.PencilSquare" Size="IconSize.x2" /> </a> *@
+                                    <Icon Name="IconName.PencilSquare" Size="IconSize.x4" Style="cursor: pointer" @onclick="() => gotoedit(product.Id)" />
+                                    <Icon Name="IconName.ArchiveFill" Size="IconSize.x4" Style="cursor: pointer" @onclick="() => Delete(product.Id)" />
+                                </td>
                             </tr>
                         }
                     </tbody>
@@ -58,12 +65,23 @@
         </div>
     </div>
 </div>
-
+<Modal @ref="modal" title="Advertencia" UseStaticBackdrop="true" CloseOnEscape="false">
+    <BodyTemplate>
+        ¿Esta seguro desea eliminar este producto?
+    </BodyTemplate>
+    <FooterTemplate>
+        <Button Color="ButtonColor.Secondary" @onclick="OnHideModalClick">Cancelar</Button>
+        <Button Color="ButtonColor.Primary" @onclick="OnShowModalClick">Eliminar</Button>
+    </FooterTemplate>
+</Modal>
 
 
 @code {
     private IEnumerable<ProductDTO>? products;
+    private ResponseDTO<ProductDTO> response = new ResponseDTO<ProductDTO>();
     [Inject] protected PreloadService PreloadService { get; set; } = default!;
+    private Modal modal; 
+    private long idProducto;
 
 
     protected override async Task OnInitializedAsync()
@@ -108,5 +126,38 @@
     async void IDisposable.Dispose()
     {
         await JS.InvokeVoidAsync("DataTablesPro.destroyDataTablePro");
+    }
+
+    private async Task OnShowModalClick()
+    {
+        PreloadService.Show(SpinnerColor.Light, "Eliminando");
+        await modal?.HideAsync();
+        var item = products.Where(s => s.Id == idProducto).FirstOrDefault();
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/product/delete", item);
+        var jsonString = await res.Content.ReadAsStringAsync();
+        response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
+        if (!response.error)
+        {
+            PreloadService.Hide();
+            await JS.InvokeVoidAsync("alert", response.message);
+            navigationManager.Refresh();
+        }
+        else
+        {
+            PreloadService.Hide();
+            await JS.InvokeVoidAsync("alert", response.message);
+        }
+    }
+
+    private async Task OnHideModalClick()
+    {
+        await modal?.HideAsync();
+        navigationManager.Refresh();
+    }
+
+    private async Task Delete(long id)
+    {
+        idProducto = id;
+        await modal?.ShowAsync();
     }
 }

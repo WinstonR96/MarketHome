@@ -66,7 +66,7 @@
 </div>
 <Modal @ref="modal" title="Advertencia" UseStaticBackdrop="true" CloseOnEscape="false">
     <BodyTemplate>
-        Esta categoría tiene asociado productos, al eliminar la categoría se eliminaran los productos asociados ¿Desea seguir?
+        Al eliminar la categoría se eliminaran los productos asociados ¿Desea seguir?
     </BodyTemplate>
     <FooterTemplate>
         <Button Color="ButtonColor.Secondary" @onclick="OnHideModalClick">Cancelar</Button>
@@ -138,6 +138,7 @@
         }
         else
         {
+            OnShowModalClick();
             var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/category/delete", item);
             var jsonString = await res.Content.ReadAsStringAsync();
             response = JsonSerializer.Deserialize<ResponseDTO<CategoryDTO>>(jsonString);
@@ -164,6 +165,7 @@
     private async Task OnHideModalClick()
     {
         await modal?.HideAsync();
+        navigationManager.Refresh();
     }
 
     private async Task DeleteData()
@@ -197,5 +199,6 @@
             await JS.InvokeVoidAsync("alert", response.message);
         }
         await modal?.HideAsync();
+        navigationManager.Refresh();
     }
 }

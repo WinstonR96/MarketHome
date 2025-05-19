@@ -173,6 +173,34 @@ namespace MarketHome.Application.Services.Implements
             return responseDTO;
         }
 
+        public async Task<ResponseDTO<ProductDTO>> DeleteProduct(ProductDTO categoryDTO)
+        {
+            ResponseDTO<ProductDTO> responseDTO = new ResponseDTO<ProductDTO>();
+            try
+            {
+                var product = mapper.Map<Product>(categoryDTO);
+                product.State = false;
+                var res = await productService.Update(product);
+                if (res == null)
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DELETE_FAILED;
+                }
+                else
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_DELETE_SUCCES;
+                    responseDTO.data = categoryDTO;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return responseDTO;
+        }
+
         public async Task<ResponseDTO<long>> deleteProductsByCategory(long IdCategory)
         {
             ResponseDTO<long> responseDTO = new ResponseDTO<long>();
