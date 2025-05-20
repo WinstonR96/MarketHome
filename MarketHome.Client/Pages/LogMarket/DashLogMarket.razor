@@ -92,12 +92,18 @@
                                                     </h2>
                                                     <div id="@id_" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample2">
                                                         <div class="accordion-body">
-                                                            @if (getByMonth(mes).FirstOrDefault().Month.Equals(monthCurrent) && getByQuincena(quincena, mes).FirstOrDefault().Quincena.Equals(quincenaCurrent))
-                                                            {
-                                                                <br />
-                                                                <button class="btn btn-primary" type="button" @onclick="() => edit(mes, quincena)">Editar Mercado</button>
-                                                                <br />
-                                                            }
+                                                            <div class="row">
+                                                                <div class="col text-end">
+                                                                    <br />
+                                                                    @if (getByMonth(mes).FirstOrDefault().Month.Equals(monthCurrent) && getByQuincena(quincena, mes).FirstOrDefault().Quincena.Equals(quincenaCurrent))
+                                                                    {
+                                                                       <button class="btn btn-link" type="button" @onclick="() => edit(mes, quincena)">Editar Mercado</button>
+                                                                       
+                                                                    }
+                                                                    <button class="btn btn-link" type="button" @onclick="() => detailt(mes,year,quincena)">Ver detalles</button>
+                                                                    <br />
+                                                                </div>
+                                                            </div>
                                                             <br />
                                                             <table class="table dtLogMarmet" id="dtLogMarmet">
                                                                 <thead>
@@ -270,6 +276,11 @@
         appStateService.IsUpdateLogMarket = true;
         await JS.InvokeVoidAsync("alert", "Carrito de compra cargado");
         navigationManager.NavigateTo("home");
+    }
+
+    private async void detailt(string mes, string year, string quincena)
+    {
+        navigationManager.NavigateTo($"logmarket/detail?month={mes}&year={year}&quincena={quincena}");
     }
 
     private async void HandleChangeSelectYear(string selectedValue)

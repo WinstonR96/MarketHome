@@ -1,0 +1,115 @@
+﻿@page "/logmarket/detail"
+@using MarketHome.Client.Helper
+@using MarketHome.Domain.DTOs
+@using MarketHome.TransversalInfraestructure
+@implements IDisposable
+@inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
+@inject NavigationManager navigationManager
+@inject IJSRuntime JS
+@inject AppStateService appStateService;
+@inject ISessionStorageService sessionStorage
+
+<div class="container">
+    <br />
+    <div class="row">
+        <div class="col-10">
+            Quincena: <strong><span>@quincena</span></strong><br />
+            Mes: <strong><span>@month</span></strong><br />
+            Año: <strong><span>@year</span></strong><br />
+            Cantidad de productos: <strong><span>@count</span></strong>
+        </div>
+        <div class="col-2 text-end">
+            <button class="btn btn-primary" onclick="@gotohome">Volver</button>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col">
+            @if (logMarketDTOs == null)
+            {
+                <p><em>No se encontraron datos...</em></p>
+            }
+            else
+            {
+                <table class="table dtLogMarmet" id="dtLogMarmet">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Categoria</th>
+                            <th>Cantidad</th>
+                            <th>Observaciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in logMarketDTOs)
+                        {
+                            <tr>
+                                <td>@item.Product.Name</td>
+                                <td>@item.Product.Category</td>
+                                <td>@item.Quantity</td>
+                                <td>@item.Description</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private string? month { get; set; }
+
+    [SupplyParameterFromQuery]
+    private string? year { get; set; }
+
+    [SupplyParameterFromQuery]
+    private string? quincena { get; set; }
+
+    private ICollection<LogMarketDTO>? logMarketDTOs;
+    private int count = 0;
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
+        var res = await Http.GetFromJsonAsync<ResponseDTO<ICollection<LogMarketDTO>>>($"{options.Value.ApiURL}v1/logmarket");
+        logMarketDTOs = res.data;
+        if (logMarketDTOs != null)
+        {
+            logMarketDTOs = logMarketDTOs.Where(s => (s.Year.Equals(year) && s.Month.Equals(month) && s.Quincena.Equals(quincena))).ToList();
+        }
+        count = logMarketDTOs.Count;
+        PreloadService.Hide();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (firstRender)
+        {
+            PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        }
+        if (logMarketDTOs is not null)
+        {
+            await JS.InvokeVoidAsync("DataTablesLog.destroyDataTablesLog");
+            await JS.InvokeVoidAsync("DataTablesLog.buildDataTablesLog");
+        }
+    }
+
+
+    async void IDisposable.Dispose()
+    {
+        await JS.InvokeVoidAsync("DataTablesLog.destroyDataTablesLog");
+    }
+
+    private void gotohome()
+    {
+        navigationManager.NavigateTo("logmarket");
+    }
+
+}
