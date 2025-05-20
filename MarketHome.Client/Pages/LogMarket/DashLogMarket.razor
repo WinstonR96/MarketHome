@@ -16,33 +16,53 @@
 <div class="container">
     <br />
     <div class="row">
-        <div class="col">
-            <h3>Mercados del: @year</h3>
+        <div class="col-4 text-center">
+            <br />
+            <h3>Historicos de mercados</h3>
         </div>
-        <div class="col">
-            <label>Filtrar por:</label><br />
-            <InputSelect class="form-select form-control-sm" TValue="string" Value="@year" ValueChanged="HandleChangeSelectYear" ValueExpression="@(() => year)">
-                @foreach (var a in anos)
-                {
-                    <option value="@a">@a</option>
-                }
-            </InputSelect>
-        </div>
-        <div class="col text-end">
-            <button class="btn btn-primary" onclick="@gotohome">Volver</button>
+        <div class="col-8">
+            <div class="row">
+                <div class="col-10 text-center">
+                    <div class="row">
+                        <div class="col-4"></div>
+                        <div class="col-4">
+                            <label>Filtrar por:</label>
+                            <InputSelect class="form-select form-control-sm" TValue="string" Value="@year" ValueChanged="HandleChangeSelectYear" ValueExpression="@(() => year)">
+                                @foreach (var a in anos)
+                                {
+                                    <option value="@a">@a</option>
+                                }
+                            </InputSelect>
+                        </div>
+                        <div class="col-4"></div>
+                    </div>                                        
+                </div>
+                <div class="col-2 text-end">
+                    <br />
+                    <button class="btn btn-primary" onclick="@gotohome">Volver</button>
+                </div>
+            </div>        
+            
         </div>
     </div>
     <br />
+    <hr />
+    <br />
     <div class="row">
-        <div class="col">
+        <div class="col-1"></div>
+        <div class="col-10" style="border: 1px solid #f0f0f0">
             @if (logMarketDTOs == null)
             {
                 <p><em>No se encontraron datos...</em></p>
             }
             else
             {
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item active" aria-current="page">@year</li>
+                    </ol>
+                </nav>
                 <div class="accordion accordion-flush" id="accordionFlushExample">
-                    @* @foreach (var mes in meses) *@
                     @foreach (var mes in GetMonths_(logMarketDTOs))
                     {
                         string id = $"flush-collapseOne{mes}{year}";
@@ -113,12 +133,12 @@
                 </div>
             }
         </div>
+        <div class="col-1"></div>
     </div>
 </div>
 
 
 @code {
-    //TODO: Lograr filtrar por año, hacer algo similar a lo que hice con las quincenas
     private IEnumerable<LogMarketDTO>? logMarketDTOs;
     private IEnumerable<LogMarketDTO>? logMarketDTOsaux = new List<LogMarketDTO>();
     private List<string> meses = new List<string>();
@@ -260,8 +280,8 @@
         logMarketDTOs = logMarketDTOs.Where(s => s.Year.ToLower().Contains(year));
         if (logMarketDTOs is not null)
         {
-            await JS.InvokeVoidAsync("DataTablesLog.destroyDataTablesLog");
-            await JS.InvokeVoidAsync("DataTablesLog.buildDataTablesLog");
+            // await JS.InvokeVoidAsync("DataTablesLog.destroyDataTablesLog");
+            // await JS.InvokeVoidAsync("DataTablesLog.buildDataTablesLog");
         }
     }
 
