@@ -51,18 +51,22 @@
                                     <option value="@category.Id">@category.Name</option>
                                 }
                             }
-                            @* @if(product.IdCategory is null)
-                    {
-                        <option value="0">Seleccione</option>
-                    }
-                    else
-                    {
-                        <option value=@product?.IdCategory>@product?.Category</option>
-                    }     *@                
-                            @* @if (product.IdCategory is not null)
-                    {
-                        <option value="">Seleccione</option>
-                    } *@
+                        </InputSelect>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <label>Seleccione Unidad</label><br />
+                        <InputSelect class="form-control-sm" @bind-Value="@product!.Id_UnidadMedida">
+                            @if (unidades != null)
+                            {
+                                <option value="0">Seleccione</option>
+                                @foreach (var unidad in unidades)
+                                {
+                                    <option value="@unidad.Id">@unidad.Name</option>
+                                }
+                            }
                         </InputSelect>
                     </div>
                 </div>
@@ -110,6 +114,7 @@
 
 @code {
     private IEnumerable<CategoryDTO>? categories;
+    private IEnumerable<UnidadMedidaDTO>? unidades;
     private ProductDTO? product = new ProductDTO();
     ResponseDTO<ProductDTO>? response;
     bool error = false;
@@ -124,6 +129,8 @@
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<CategoryDTO>>>($"{options.Value.ApiURL}v1/category");
         categories = res.data;
+        var resUnidad = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<UnidadMedidaDTO>>>($"{options.Value.ApiURL}v1/unit");
+        unidades = resUnidad.data;
         PreloadService.Hide();
     }
 
@@ -148,6 +155,13 @@
             //await JSRuntime.InvokeVoidAsync("alert", "Debe asignar una categoria");
             error = true;
             errorMessage = "Debe diligenciar una categoria";
+            return;
+        }
+        if (product.Id_UnidadMedida == 0)
+        {
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe asignar una categoria");
+            error = true;
+            errorMessage = "Debe diligenciar una unidad";
             return;
         }
         PreloadService.Show(SpinnerColor.Light, "Creando");

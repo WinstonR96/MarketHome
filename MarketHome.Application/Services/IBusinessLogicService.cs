@@ -25,5 +25,6 @@ namespace MarketHome.Application.Services
         Task<ResponseDTO<long>> CreateUser(UserDTO userDTO);
         Task<ResponseDTO<long>> UpdateUser(UserDTO userDTO);
         Task<ResponseDTO<long>> deleteProductsByCategory(long IdCategory);
+        Task<ResponseDTO<IEnumerable<UnidadMedidaDTO>>> GetAllUnidadMedida();
     }
 }

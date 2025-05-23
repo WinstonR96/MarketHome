@@ -57,6 +57,18 @@ public partial class BdContext : DbContext
             entity.Property(e => e.State).HasDefaultValue(true);
         });
 
+        modelBuilder.Entity<UnidadMedida>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__UnidadMedida__3214EC0742DBD97C");
+
+            entity.ToTable("UnidadMedida");
+            
+            entity.Property(e => e.Name)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.State).HasDefaultValue(true);
+        });
+
         modelBuilder.Entity<LogMarket>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__LogMarke__3214EC07C90C923F");
@@ -90,6 +102,7 @@ public partial class BdContext : DbContext
 
             entity.Property(e => e.Description).IsUnicode(false);
             entity.Property(e => e.IdCategory).HasColumnName("Id_Category");
+            entity.Property(e => e.Id_UnidadMedida).HasColumnName("Id_UnidadMedida");
             entity.Property(e => e.Name)
                 .HasMaxLength(25)
                 .IsUnicode(false);
@@ -99,6 +112,10 @@ public partial class BdContext : DbContext
             entity.HasOne(d => d.IdCategoryNavigation).WithMany(p => p.Products)
                 .HasForeignKey(d => d.IdCategory)
                 .HasConstraintName("FK_productCategory");
+
+            entity.HasOne(d => d.IdUnidadMedidaNavigation).WithMany(p => p.Products)
+                .HasForeignKey(d => d.Id_UnidadMedida)
+                .HasConstraintName("FK_productoUnidadMedida");
         });
 
         modelBuilder.Entity<User>(entity =>

@@ -13,5 +13,9 @@
         public string? Category { get; set; }
 
         public long? IdCategory { get; set; }
+
+        public string? UnidadMedida { get; set; }
+
+        public long? Id_UnidadMedida { get; set; }
     }
 }

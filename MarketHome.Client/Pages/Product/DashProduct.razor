@@ -39,6 +39,7 @@
                         <tr>
                             @* <th>Id</th> *@
                             <th>Nombre</th>
+                            <th>Unidad</th>
                             <th>Descripción</th>
                             <th>Categoria</th>
                             <th></th>
@@ -50,8 +51,9 @@
                             <tr>
                                 @* <td><a @onclick="() => gotoedit(product.Id)" class="btn btn-link">@product.Id </a></td> *@
                                 <td>@product.Name</td>
+                                <td>@product.UnidadMedida</td>
                                 <td>@product.Description</td>
-                                <td>@product.Category</td>
+                                <td>@product.Category</td>                                
                                 <td>
                                     @* <a @onclick="() => gotoedit(category.Id)" class="btn btn-link"><Icon Name="IconName.PencilSquare" Size="IconSize.x2" /> </a> *@
                                     <Icon Name="IconName.PencilSquare" Size="IconSize.x4" Style="cursor: pointer" @onclick="() => gotoedit(product.Id)" />
