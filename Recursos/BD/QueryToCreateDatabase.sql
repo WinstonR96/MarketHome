@@ -28,14 +28,22 @@ CREATE TABLE Category(
 	State BIT DEFAULT 1
 )
 
+CREATE TABLE UnidadMedida(
+	Id BIGINT PRIMARY KEY IDENTITY(1,1),
+	Name VARCHAR(50) NOT NULL,
+	State BIT DEFAULT 1
+)
+
 CREATE TABLE Product(
 	Id BIGINT PRIMARY KEY IDENTITY(1,1),
 	Name VARCHAR(25) NOT NULL,
 	UrlImage VARCHAR(MAX) NULL,
 	Description VARCHAR(MAX) NULL,
 	Id_Category BIGINT,
+	Id_UnidadMedida BIGINT,
 	State BIT DEFAULT 1,
-	CONSTRAINT FK_productCategory FOREIGN KEY (Id_Category) REFERENCES Category(Id)
+	CONSTRAINT FK_productCategory FOREIGN KEY (Id_Category) REFERENCES Category(Id),
+	CONSTRAINT FK_productoUnidadMedida FOREIGN KEY (Id_UnidadMedida) REFERENCES UnidadMedida(Id)
 )
 
 CREATE TABLE LogMarket(

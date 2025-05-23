@@ -12,9 +12,13 @@ public partial class Product
 
     public long? IdCategory { get; set; }
 
+    public long? Id_UnidadMedida { get; set; }
+
     public bool? State { get; set; }
 
     public virtual Category? IdCategoryNavigation { get; set; }
+
+    public virtual UnidadMedida? IdUnidadMedidaNavigation { get; set; }
 
     public virtual ICollection<LogMarket> LogMarkets { get; set; } = new List<LogMarket>();
 }

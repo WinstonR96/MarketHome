@@ -18,8 +18,9 @@ namespace MarketHome.Application.Services.Implements
         private readonly IProductService productService;
         private readonly ILogMarketService logMarketService;
         private readonly IUserService userService;
+        private readonly IUnidadMedidaService unidadMedidaService;
 
-        public BusinessLogicService(ILogger<BusinessLogicService> logger, IMapper mapper, IAuthService authService, ICategoryService categoryService, IProductService productService, ILogMarketService logMarketService, IUserService userService)
+        public BusinessLogicService(ILogger<BusinessLogicService> logger, IMapper mapper, IAuthService authService, ICategoryService categoryService, IProductService productService, ILogMarketService logMarketService, IUserService userService, IUnidadMedidaService unidadMedidaService)
         {
             this.logger = logger;
             this.mapper = mapper;
@@ -28,6 +29,7 @@ namespace MarketHome.Application.Services.Implements
             this.productService = productService;
             this.logMarketService = logMarketService;
             this.userService = userService;
+            this.unidadMedidaService = unidadMedidaService;
         }
 
         public async Task<ResponseDTO<CategoryDTO>> CreateCategory(CategoryDTO categoryDTO)
@@ -321,6 +323,33 @@ namespace MarketHome.Application.Services.Implements
                     responseDTO.error = true;
                     responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
                     responseDTO.data = resListDTO;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return responseDTO;
+        }
+
+        public async Task<ResponseDTO<IEnumerable<UnidadMedidaDTO>>> GetAllUnidadMedida()
+        {
+            ResponseDTO<IEnumerable<UnidadMedidaDTO>> responseDTO = new ResponseDTO<IEnumerable<UnidadMedidaDTO>>();
+            try
+            {
+                var resList = await unidadMedidaService.GetAll();
+                if (resList.Any())
+                {
+                    resList = resList.Where(s => s.State == true).ToList();
+                    var resListDTO = mapper.Map<IEnumerable<UnidadMedidaDTO>>(resList);
+                    responseDTO.error = false;
+                    responseDTO.data = resListDTO;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
                 }
             }
             catch (Exception ex)

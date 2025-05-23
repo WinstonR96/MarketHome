@@ -73,19 +73,20 @@
                     <br />
                     <div class="card-group">
                         <br />
-                        <div class="card" style="width: 18rem; height: 20rem; border: 1px solid #f0f0f0">
+                        <div class="card" style="width: 21rem; height: 20rem; border: 1px solid #f0f0f0">
                             <img src="@product.UrlImage" class="card-img-top" alt="..." style="object-fit: cover; height: 50%; border: 1px solid #f0f0f0;">
 
-                            <div class="card-body" style="object-fit: cover; height: 30%;">
+                            <div class="card-body" style="object-fit: cover; height: 30%; width: 100%">
                                 <div class="row" style="height: 100%">
-                                    <div class="col text-start" style="height: 100%">
-                                        <Tooltip Class="card-title" style="height:100%" Title="@product.Name" Placement="TooltipPlacement.Top">
+                                    <div class="col-9 text-start" style="height: 100%">
+                                        @* <Tooltip Class="card-title" style="height:100%" Title="@product.Name" Placement="TooltipPlacement.Top">
                                            @product.Name
-                                        </Tooltip>
+                                        </Tooltip> *@
+                                        <p class="card-text" style="height:20%">@product.Name</p>
                                     </div>
-                                    <div class="col text-end" style="height: 100%">
+                                    <div class="col-3 text-end" style="height: 100%">
                                         <Icon Name="IconName.CartPlusFill" Size="IconSize.x3" Style="cursor: pointer; height: 80%;" @onclick="() => addToCart(product.Id)" />
-                                        <p class="card-text text-secondary" style="height:20%">@product.Description</p>
+                                        @* <p class="card-text text-secondary" style="height:20%">@product.UnidadMedida</p> *@
                                     </div>
                                 </div>
                             </div>

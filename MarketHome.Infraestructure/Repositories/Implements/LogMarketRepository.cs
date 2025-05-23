@@ -29,7 +29,12 @@ namespace MarketHome.Infraestructure.Repositories.Implements
         {
             try
             {
-                var res = dbContext.LogMarkets.Include(c => c.IdProductNavigation).ThenInclude(x => x.IdCategoryNavigation).ToList();
+                var res = dbContext.LogMarkets
+                    .Include(c => c.IdProductNavigation)
+                    .ThenInclude(x => x.IdCategoryNavigation)
+                    .Include(c => c.IdProductNavigation)
+                    .ThenInclude(x => x.IdUnidadMedidaNavigation)
+                    .ToList();
                 return res;
             }
             catch (Exception ex)

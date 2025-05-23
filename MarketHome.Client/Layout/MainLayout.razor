@@ -64,14 +64,15 @@
                                         isDisable = false;
                                     }
                                     string id = $"btn-{indice}";
-                                    <div class="row" style="height: 4rem;">
+                                    <div class="row" style="height: 4.5rem;">
                                         <div class="col-2" style="height: 100%;">                                            
                                             <img src="@item.Product.UrlImage" style="height: 100%; width: 100%; border: 1px solid #f0f0f0;"  />
                                         </div>
-                                        <div class="col-3">
+                                        <div class="col-4">
                                             <span>
-                                                <p style="font:1.2rm"><strong>@item.Product.Name</strong></p>
-                                                <p style="color: blue; cursor: pointer;" @onclick="() => eliminarProductoDelCarrito(item.IdProduct)">Eliminar</p>
+                                                <p style="font:1rm"><strong>@item.Product.Name</strong>
+                                                    <br/><span class="text-secondary">@item.Product.UnidadMedida</span></p>
+                                                <p style="font:1rm; color: blue; cursor: pointer;" @onclick="() => eliminarProductoDelCarrito(item.IdProduct)">Eliminar</p>
                                             </span>
                                         </div>
                                         <div class="col-3">
@@ -79,14 +80,14 @@
                                                 <Button Id="@id" Color="ButtonColor.Light" Active="@isDisable" @onclick="() => restarCantidad(item)">
                                                     <Icon Name="IconName.DashLg"></Icon>
                                                 </Button>
-                                                <NumberInput class="form-control" TValue="int" TextAlignment="Alignment.Center" @bind-Value="item.Quantity" AllowNegativeNumbers="false" EnableMinMax="true" Min="1" Max="100" Step="0"/>
+                                                <NumberInput class="form-control" TValue="int" TextAlignment="Alignment.Center" @bind-Value="item.Quantity" AllowNegativeNumbers="false" EnableMinMax="true" Min="1" Max="15000" Step="0"/>
                                                 <Button Color="ButtonColor.Light" @onclick="() => sumarCantidad(item)">
                                                     <Icon Name="IconName.PlusLg"></Icon>
                                                 </Button>
                                             </div>
 
                                         </div>
-                                        <div class="col-4">
+                                        <div class="col-3">
                                             <InputTextArea style="border: 1px solid #f0f0f0" Rows="2" @bind-Value="item.Description" placeholder="Si necesita, escriba aquí sus observaciones" />
                                         </div>
                                     </div>

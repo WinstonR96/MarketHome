@@ -43,7 +43,7 @@ namespace MarketHome.Infraestructure.Repositories.Implements
         {
             try
             {
-                var res = dbContext.Products.Include(c => c.IdCategoryNavigation).ToList();
+                var res = dbContext.Products.Include(c => c.IdCategoryNavigation).Include(c => c.IdUnidadMedidaNavigation).ToList();
                 return res;
             }
             catch (Exception ex)
@@ -56,7 +56,7 @@ namespace MarketHome.Infraestructure.Repositories.Implements
         {
             try
             {
-                var res = await dbContext.Products.Where(s => s.Id == id).Include(c => c.IdCategoryNavigation).FirstOrDefaultAsync();
+                var res = await dbContext.Products.Where(s => s.Id == id).Include(c => c.IdCategoryNavigation).Include(c => c.IdUnidadMedidaNavigation).FirstOrDefaultAsync();
                 return res;
             }
             catch (Exception ex)
