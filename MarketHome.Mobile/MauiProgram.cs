@@ -2,7 +2,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Syncfusion.Maui.Core.Hosting;
 using System.Reflection;
 
 namespace MarketHome.Mobile
@@ -15,7 +14,6 @@ namespace MarketHome.Mobile
             builder
 
                 .UseMauiApp<App>()
-                .ConfigureSyncfusionCore()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
