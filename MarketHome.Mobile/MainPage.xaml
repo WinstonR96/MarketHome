@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:core="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+             x:Class="MarketHome.Mobile.MainPage"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Image
+                Source="fondomain.png"
+                HeightRequest="185"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot in a hovercraft number nine" />
+
+            <Label
+                Text="Iniciar sesión"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+           
+            <Entry
+                x:Name="Username"
+                Placeholder="Enter Username"
+                TextChanged="OnEntryUsernameTextChanged"
+                Completed="OnEntryUsernameCompleted" />
+
+            <Entry
+                x:Name="Pass"
+                IsPassword="True"
+                Placeholder="Enter Password"
+                TextChanged="OnEntryPassTextChanged"
+                Completed="OnEntryPassCompleted" />
+
+            <Button
+                x:Name="loginbtn"
+                Text="Login" 
+                Clicked="OnLoginClicked"
+                HorizontalOptions="Fill" />
+
+
+            <ActivityIndicator x:Name="activityIndicator" IsRunning="False" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
