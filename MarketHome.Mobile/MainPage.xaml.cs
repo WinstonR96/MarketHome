@@ -1,4 +1,5 @@
-﻿using MarketHome.Domain.DTOs;
+﻿using Azure;
+using MarketHome.Domain.DTOs;
 using MarketHome.Mobile.Page;
 using MarketHome.TransversalInfraestructure;
 using Microsoft.Extensions.Configuration;
@@ -17,7 +18,6 @@ namespace MarketHome.Mobile
         JsonSerializerOptions _serializerOptions;
         string username = String.Empty;
         string password = String.Empty;
-        //ActivityIndicator activityIndicator;
 
         public MainPage(IOptions<AppConfigMobile> options)
         {
@@ -60,37 +60,49 @@ namespace MarketHome.Mobile
 
         private async void OnLoginClicked(object? sender, EventArgs e)
         {
-            if (String.IsNullOrEmpty(username) || String.IsNullOrEmpty(password))
+            try
             {
-                await this.DisplayAlert("Advertencia", "Todos los campos son obligatorios" , "OK");
-            }
-            else
-            {
-                activityIndicator.IsRunning = true;
-                AuthDTO authDTO = new AuthDTO();
-                authDTO.username = username;
-                authDTO.password = password;
-                RequestEncrypDTO requestEncrypDTO = new RequestEncrypDTO();
-                ResponseDTO<AuthDTO>? response;
-                string dataToJson = JsonSerializer.Serialize<AuthDTO>(authDTO);
-                string dataEncrypt = Utils.Base64Encode(dataToJson);
-                requestEncrypDTO.data = dataEncrypt;
-                string json = JsonSerializer.Serialize<RequestEncrypDTO>(requestEncrypDTO, _serializerOptions);
-                StringContent content = new StringContent(json, Encoding.UTF8, "application/json");
-                HttpResponseMessage res = await _client.PostAsync($"{config.ApiURL}v1/Auth/login", content);
-                var jsonString = await res.Content.ReadAsStringAsync();
-                response = JsonSerializer.Deserialize<ResponseDTO<AuthDTO>>(jsonString);
-                activityIndicator.IsRunning = false;
-                if (response.error)
+                if (String.IsNullOrEmpty(username) || String.IsNullOrEmpty(password))
                 {
-                    await this.DisplayAlert("Advertencia", $"{response.message}", "OK");
+                    IOptions<AppConfigMobile> appSettingsOptions = Options.Create(config);
+                    await Navigation.PushAsync(new Home(appSettingsOptions));
+
+                    //await this.DisplayAlert("Advertencia", "Todos los campos son obligatorios", "OK");
+
                 }
                 else
                 {
-                    await Navigation.PushAsync(new Home()); // Navega a SecondPage
+                    activityIndicator.IsRunning = true;
+                    AuthDTO authDTO = new AuthDTO();
+                    authDTO.username = username;
+                    authDTO.password = password;
+                    RequestEncrypDTO requestEncrypDTO = new RequestEncrypDTO();
+                    ResponseDTO<AuthDTO>? response;
+                    string dataToJson = JsonSerializer.Serialize<AuthDTO>(authDTO);
+                    string dataEncrypt = Utils.Base64Encode(dataToJson);
+                    requestEncrypDTO.data = dataEncrypt;
+                    string json = JsonSerializer.Serialize<RequestEncrypDTO>(requestEncrypDTO, _serializerOptions);
+                    StringContent content = new StringContent(json, Encoding.UTF8, "application/json");
+                    HttpResponseMessage res = await _client.PostAsync($"{config.ApiURL}v1/Auth/login", content);
+                    var jsonString = await res.Content.ReadAsStringAsync();
+                    response = JsonSerializer.Deserialize<ResponseDTO<AuthDTO>>(jsonString);
+                    activityIndicator.IsRunning = false;
+                    if (response.error)
+                    {
+                        await this.DisplayAlert("Advertencia", $"{response.message}", "OK");
+                    }
+                    else
+                    {
+                        IOptions<AppConfigMobile> appSettingsOptions = Options.Create(config);
+                        await Navigation.PushAsync(new Home(appSettingsOptions));
 
+                    }
                 }
-
+            }
+            catch (Exception ex)
+            {
+                activityIndicator.IsRunning = false;
+                await this.DisplayAlert("Advertencia", "Ocurrio un error", "OK");
             }
         }
     }

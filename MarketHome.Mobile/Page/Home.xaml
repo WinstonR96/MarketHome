@@ -4,23 +4,63 @@
              x:Class="MarketHome.Mobile.Page.Home"
              Title="Home"
              Shell.NavBarIsVisible="False">
-    <CollectionView x:Name="collectionView" ItemsLayout="VerticalList" SelectionMode="Multiple">
-        <CollectionView.ItemTemplate>
-            <DataTemplate>
-                <Border>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width=".2*" />
-                            <ColumnDefinition Width=".8*" />
-                        </Grid.ColumnDefinitions>
-                        <Image Source="{Binding UrlImage}" Grid.Column="0" Grid.Row="0"/>
-                        <VerticalStackLayout Grid.Column="1" Grid.Row="0" Padding="5" VerticalOptions="Center">
-                            <Label Text="{Binding Name}" FontSize="Medium" FontAttributes="Bold"/>
-                            <Label Text="{Binding Category}"/>
-                        </VerticalStackLayout>
-                    </Grid>
-                </Border>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-    </CollectionView>
+    <ContentPage.Resources>
+        <ResourceDictionary
+            xmlns:local="clr-namespace:MarketHome.Mobile.Resources.Helper">
+            <local:Base64ToImageSource x:Key="Base64ToImageSource" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <VerticalStackLayout>
+        <ActivityIndicator x:Name="activityIndicator" IsRunning="true" />
+        <CollectionView x:Name="collectionView" ItemsLayout="VerticalGrid, 2" EmptyView="No hay data" SelectionChanged="MyColview_SelectionChanged" SelectionMode="Single">
+            <CollectionView.Header>
+                <Grid BackgroundColor="#f0f0f0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width=".7*" />
+                        <ColumnDefinition Width=".3*" />
+                    </Grid.ColumnDefinitions>
+                    <Entry x:Name="txtbuscar"
+                                Placeholder="Buscar"
+                                TextChanged="OnEntryBuscarTextChanged"
+                                Completed="OnEntryBuscarCompleted"
+                                Grid.Column="0" 
+                                Grid.Row="0"/>
+                    <HorizontalStackLayout Grid.Column="1" Grid.Row="0">
+                        <ImageButton Source="clockhistory.png"
+                            Clicked="OnImageButtonClicked"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            WidthRequest="20"
+                            HeightRequest="20"                                   
+                            Aspect="AspectFit"/>
+
+                        <ImageButton Source="cartplusfill.png"
+                            Clicked="OnImageButtonClicked"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            WidthRequest="20"
+                            HeightRequest="20"
+                            Aspect="AspectFit"/>
+                    </HorizontalStackLayout>
+                </Grid>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border  Margin="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width=".4*" />
+                                <ColumnDefinition Width=".6*" />
+                            </Grid.ColumnDefinitions>
+                            <Image Source="{Binding UrlImage, Converter={StaticResource Base64ToImageSource}}" Grid.Column="0" Grid.Row="0"/>
+                            <VerticalStackLayout Grid.Column="1" Grid.Row="0" Padding="5" VerticalOptions="Center">
+                                <Label Text="{Binding Name}" FontSize="Medium" FontAttributes="Bold"/>
+                                <Label Text="{Binding Category}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
 </ContentPage>
