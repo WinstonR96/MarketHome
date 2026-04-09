@@ -4,7 +4,7 @@ using System.Reflection;
 using MarketHome.Domain;
 using MarketHome.TransversalInfraestructure;
 using MarketHome.Domain.Models;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Serilog;
 using MarketHome.Infraestructure.Repositories;
 using MarketHome.Infraestructure.Repositories.Implements;
