@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MarketHome.Domain\MarketHome.Domain.csproj" />
     <ProjectReference Include="..\MarketHome.Infraestructure\MarketHome.Infraestructure.csproj" />
     <ProjectReference Include="..\MarketHome.TransversalInfraestructure\MarketHome.TransversalInfraestructure.csproj" />
   </ItemGroup>

@@ -1,6 +1,6 @@
 ﻿@page "/logmarket/detail"
 @using MarketHome.Client.Helper
-@using MarketHome.Domain.DTOs
+@using MarketHome.Core.DTOs
 @using MarketHome.TransversalInfraestructure
 @implements IDisposable
 @inject IOptions<AppConfigWEB> options
@@ -77,7 +77,7 @@
         PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
-        var res = await Http.GetFromJsonAsync<ResponseDTO<ICollection<LogMarketDTO>>>($"{options.Value.ApiURL}v1/logmarket");
+        var res = await Http.GetFromJsonAsync<ResponseDTO<ICollection<LogMarketDTO>>>($"{options.Value.ApiURL}logmarket");
         logMarketDTOs = res.data;
         if (logMarketDTOs != null)
         {

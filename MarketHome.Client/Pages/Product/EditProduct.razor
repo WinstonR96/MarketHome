@@ -1,7 +1,7 @@
 ﻿@page "/product/edit/{Id:int}"
 @using System.Text.Json
 @using MarketHome.Client.Helper
-@using MarketHome.Domain.DTOs
+@using MarketHome.Core.DTOs
 @using MarketHome.TransversalInfraestructure
 @inject IJSRuntime JSRuntime
 @inject IOptions<AppConfigWEB> options
@@ -129,11 +129,11 @@
         PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
-        var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<CategoryDTO>>>($"{options.Value.ApiURL}v1/category");
+        var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<CategoryDTO>>>($"{options.Value.ApiURL}category");
         categories = res.data;
-        var resunidad = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<UnidadMedidaDTO>>>($"{options.Value.ApiURL}v1/unit");
+        var resunidad = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<UnidadMedidaDTO>>>($"{options.Value.ApiURL}unit");
         unidades = resunidad.data;
-        var resPro = await Http.GetFromJsonAsync<ResponseDTO<ProductDTO>>($"{options.Value.ApiURL}v1/product/{Id}");
+        var resPro = await Http.GetFromJsonAsync<ResponseDTO<ProductDTO>>($"{options.Value.ApiURL}product/{Id}");
         product = resPro.data;
         if (!String.IsNullOrEmpty(product.UrlImage))
         {
@@ -179,7 +179,7 @@
         }
         Console.WriteLine($"categoria seleccionada: {product.IdCategory}");
         PreloadService.Show(SpinnerColor.Light, "Actualizando data");
-        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/product/update", product);
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}product/update", product);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
         if (!response.error)

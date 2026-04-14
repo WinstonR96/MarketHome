@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MarketHome.Domain\MarketHome.Domain.csproj" />
+    <ProjectReference Include="..\MarketHome.Core\MarketHome.Core.csproj" />
     <ProjectReference Include="..\MarketHome.TransversalInfraestructure\MarketHome.TransversalInfraestructure.csproj" />
   </ItemGroup>
 

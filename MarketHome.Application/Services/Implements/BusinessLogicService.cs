@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
-using MarketHome.Domain.DTOs;
-using MarketHome.Domain.Models;
-using MarketHome.Infraestructure.Services;
+using MarketHome.Core.DTOs;
+using MarketHome.Core.Interfaces.Services;
+using MarketHome.Core.Models;
 using MarketHome.TransversalInfraestructure;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;

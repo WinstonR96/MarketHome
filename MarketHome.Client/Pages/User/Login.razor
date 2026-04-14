@@ -2,7 +2,7 @@
 @using System.ComponentModel.DataAnnotations
 @using System.Text.Json
 @using MarketHome.Client.Helper
-@using MarketHome.Domain.DTOs
+@using MarketHome.Core.DTOs
 @using MarketHome.TransversalInfraestructure
 @inject IOptions<AppConfigWEB> options
 @inject HttpClient Http
@@ -105,7 +105,7 @@
         string dataToJson = JsonSerializer.Serialize<AuthDTO>(authDTO);
         string dataEncrypt = Utils.Base64Encode(dataToJson);
         requestEncrypDTO.data = dataEncrypt;
-        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/Auth/login", requestEncrypDTO);
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}Auth/login", requestEncrypDTO);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<AuthDTO>>(jsonString);
         if (!response.error)

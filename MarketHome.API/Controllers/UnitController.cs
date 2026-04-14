@@ -1,5 +1,6 @@
 ﻿using MarketHome.Application.Services;
-using MarketHome.Domain.DTOs;
+using MarketHome.Core.DTOs;
+using MarketHome.Core.Interfaces.Services;
 using MarketHome.TransversalInfraestructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,13 +11,8 @@ namespace MarketHome.API.Controllers
     public class UnitController : ControllerBase
     {
         private readonly ILogger<UnitController> _logger;
-        private readonly IBusinessLogicService service;
+        private readonly IUnidadMedidaService service;
 
-        public UnitController(ILogger<UnitController> logger, IBusinessLogicService service)
-        {
-            _logger = logger;
-            this.service = service;
-        }
 
         [HttpGet]
         public async Task<IActionResult> GetAll()
@@ -24,7 +20,7 @@ namespace MarketHome.API.Controllers
             ResponseDTO<IEnumerable<UnidadMedidaDTO>> response = new ResponseDTO<IEnumerable<UnidadMedidaDTO>>();
             try
             {
-                var res = await service.GetAllUnidadMedida();
+                var res = await service.
                 return Ok(res);
             }
             catch (Exception ex)

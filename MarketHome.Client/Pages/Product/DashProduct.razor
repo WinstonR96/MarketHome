@@ -1,7 +1,7 @@
 ﻿@page "/product"
 @implements IDisposable
 @using MarketHome.Client.Helper
-@using MarketHome.Domain.DTOs
+@using MarketHome.Core.DTOs
 @using MarketHome.TransversalInfraestructure
 @using System.Text.Json
 @inject IOptions<AppConfigWEB> options
@@ -91,7 +91,7 @@
         PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
-        var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<ProductDTO>>>($"{options.Value.ApiURL}v1/product");
+        var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<ProductDTO>>>($"{options.Value.ApiURL}product");
         products = res.data;
         PreloadService.Hide();
     }
@@ -135,7 +135,7 @@
         PreloadService.Show(SpinnerColor.Light, "Eliminando");
         await modal?.HideAsync();
         var item = products.Where(s => s.Id == idProducto).FirstOrDefault();
-        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/product/delete", item);
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}product/delete", item);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
         if (!response.error)

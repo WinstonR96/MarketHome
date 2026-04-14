@@ -1,15 +1,17 @@
-using MarketHome.Application.Services.Implements;
 using MarketHome.Application.Services;
-using System.Reflection;
-using MarketHome.Domain;
+using MarketHome.Application.Services.Implements;
+using MarketHome.Core;
+using MarketHome.Core.Interfaces;
+using MarketHome.Core.Interfaces.Repositories;
+using MarketHome.Core.Interfaces.Services;
+using MarketHome.Core.Models;
+using MarketHome.Infraestructure;
+using MarketHome.Infraestructure.Repositories;
+using MarketHome.Services.Services;
 using MarketHome.TransversalInfraestructure;
-using MarketHome.Domain.Models;
 using Microsoft.OpenApi;
 using Serilog;
-using MarketHome.Infraestructure.Repositories;
-using MarketHome.Infraestructure.Repositories.Implements;
-using MarketHome.Infraestructure.Services;
-using MarketHome.Infraestructure.Services.Implements;
+using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -66,6 +68,8 @@ string GetAssemblyVersionDosDig()
 
 void AddScoped(IServiceCollection services)
 {
+    builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+    services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
     services.AddScoped<IBusinessLogicService, BusinessLogicService>();
     services.AddScoped<IAuthRepository, AuthRepository>();
     services.AddScoped<IUserRepository, UserRepository>();

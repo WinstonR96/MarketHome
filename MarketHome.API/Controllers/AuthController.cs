@@ -1,18 +1,19 @@
 ﻿using MarketHome.Application.Services;
-using MarketHome.Domain.DTOs;
+using MarketHome.Core.DTOs;
+using MarketHome.Core.Interfaces.Services;
 using MarketHome.TransversalInfraestructure;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MarketHome.API.Controllers
 {
     [ApiController]
-    [Route("v1/[controller]")]
+    [Route("api/v1/[controller]")]
     public class AuthController : ControllerBase
     {
         private readonly ILogger<AuthController> _logger;
-        private readonly IBusinessLogicService service;
+        private readonly IAuthService service;
 
-        public AuthController(ILogger<AuthController> logger, IBusinessLogicService service)
+        public AuthController(ILogger<AuthController> logger, IAuthService service)
         {
             _logger = logger;
             this.service = service;

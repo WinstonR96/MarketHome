@@ -1,6 +1,6 @@
 ﻿@page "/category"
 @implements IDisposable
-@using MarketHome.Domain.DTOs
+@using MarketHome.Core.DTOs
 @using MarketHome.TransversalInfraestructure
 @using MarketHome.Client.Helper
 @using System.Text.Json
@@ -86,7 +86,7 @@
         PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
-        var res = await Http.GetFromJsonAsync<ResponseDTO<ICollection<CategoryDTO>>>($"{options.Value.ApiURL}v1/category");
+        var res = await Http.GetFromJsonAsync<ResponseDTO<ICollection<CategoryDTO>>>($"{options.Value.ApiURL}category");
         categories = res.data;
         PreloadService.Hide();
     }
@@ -130,7 +130,7 @@
         PreloadService.Show(SpinnerColor.Light, "Eliminando");
         idCategory = id;
         var item = categories.Where(s => s.Id == id).FirstOrDefault();
-        var tieneProductos = await Http.GetFromJsonAsync<ResponseDTO<ICollection<ProductDTO>>>($"{options.Value.ApiURL}v1/Product/GetByCategory/{item.Id}");
+        var tieneProductos = await Http.GetFromJsonAsync<ResponseDTO<ICollection<ProductDTO>>>($"{options.Value.ApiURL}Product/GetByCategory/{item.Id}");
         if (tieneProductos.data.Any())
         {
             PreloadService.Hide();
@@ -139,7 +139,7 @@
         else
         {
             OnShowModalClick();
-            var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/category/delete", item);
+            var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}category/delete", item);
             var jsonString = await res.Content.ReadAsStringAsync();
             response = JsonSerializer.Deserialize<ResponseDTO<CategoryDTO>>(jsonString);
             if (!response.error)
@@ -172,12 +172,12 @@
     {
         PreloadService.Show(SpinnerColor.Light, "Eliminando");
         var item = categories.Where(s => s.Id == idCategory).FirstOrDefault();
-        var resDelete = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/product/Deletebycategory", item);
+        var resDelete = await Http.PostAsJsonAsync($"{options.Value.ApiURL}product/Deletebycategory", item);
         var jsonString = await resDelete.Content.ReadAsStringAsync();
         var responsePro = JsonSerializer.Deserialize<ResponseDTO<long>>(jsonString);
         if (!response.error)
         {
-            var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/category/delete", item);
+            var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}category/delete", item);
             var jsonStringPr = await res.Content.ReadAsStringAsync();
             response = JsonSerializer.Deserialize<ResponseDTO<CategoryDTO>>(jsonStringPr);
             if (!response.error)
