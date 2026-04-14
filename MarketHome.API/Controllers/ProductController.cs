@@ -44,7 +44,7 @@ namespace MarketHome.API.Controllers
             ResponseDTO<ProductDTO> response = new ResponseDTO<ProductDTO>();
             try
             {
-                var res = await service.GetProductById(Id);
+                var res = await _service.GetProductById(Id);
                 return Ok(res);
             }
             catch (Exception ex)
@@ -63,7 +63,7 @@ namespace MarketHome.API.Controllers
             ResponseDTO<IEnumerable<ProductDTO>> response = new ResponseDTO<IEnumerable<ProductDTO>>();
             try
             {
-                var res = await service.GetAllProductByCategory(IdCategory);
+                var res = await _service.GetAllProductByCategory(IdCategory);
                 return Ok(res);
             }
             catch (Exception ex)
@@ -81,7 +81,7 @@ namespace MarketHome.API.Controllers
             ResponseDTO<ProductDTO> response = new ResponseDTO<ProductDTO>();
             try
             {
-                var res = await service.CreateProduct(entity);
+                var res = await _service.CreateProduct(entity);
                 return Ok(res);
             }
             catch (Exception ex)
@@ -100,7 +100,7 @@ namespace MarketHome.API.Controllers
             ResponseDTO<ProductDTO> response = new ResponseDTO<ProductDTO>();
             try
             {
-                var res = await service.UpdateProduct(entity);
+                var res = await _service.UpdateProduct(entity);
                 return Ok(res);
             }
             catch (Exception ex)
@@ -119,7 +119,7 @@ namespace MarketHome.API.Controllers
             ResponseDTO<long> response = new ResponseDTO<long>();
             try
             {
-                var res = await service.deleteProductsByCategory(entity.Id);
+                var res = await _service.deleteProductsByCategory(entity.Id);
                 return Ok(res);
             }
             catch (Exception ex)
@@ -138,7 +138,7 @@ namespace MarketHome.API.Controllers
             ResponseDTO<ProductDTO> response = new ResponseDTO<ProductDTO>();
             try
             {
-                var res = await service.DeleteProduct(entity);
+                var res = await _service.DeleteProduct(entity);
                 return Ok(res);
             }
             catch (Exception ex)
