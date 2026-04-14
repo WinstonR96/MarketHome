@@ -1,5 +1,6 @@
 ﻿using MarketHome.Application.Services;
 using MarketHome.Core.DTOs;
+using MarketHome.Core.Interfaces.Services;
 using MarketHome.TransversalInfraestructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,9 +11,9 @@ namespace MarketHome.API.Controllers
     public class CategoryController : ControllerBase
     {
         private readonly ILogger<CategoryController> _logger;
-        private readonly IBusinessLogicService service;
+        private readonly ICategoryService service;
 
-        public CategoryController(ILogger<CategoryController> logger, IBusinessLogicService service)
+        public CategoryController(ILogger<CategoryController> logger, ICategoryService service)
         {
             _logger = logger;
             this.service = service;
