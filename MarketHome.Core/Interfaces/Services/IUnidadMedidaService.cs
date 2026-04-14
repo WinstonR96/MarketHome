@@ -1,8 +1,10 @@
-﻿using MarketHome.Core.Models;
+﻿using MarketHome.Core.DTOs;
+using MarketHome.Core.Models;
 
 namespace MarketHome.Core.Interfaces.Services
 {
-    public interface IUnidadMedidaService : IGenericService<UnidadMedida>
+    public interface IUnidadMedidaService
     {
+        Task<ResponseDTO<IEnumerable<UnidadMedidaDTO>>> GetAllUnidadMedida();
     }
 }

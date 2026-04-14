@@ -11,7 +11,13 @@ namespace MarketHome.API.Controllers
     public class UnitController : ControllerBase
     {
         private readonly ILogger<UnitController> _logger;
-        private readonly IUnidadMedidaService service;
+        private readonly IUnidadMedidaService _service;
+
+        public UnitController(ILogger<UnitController> logger, IUnidadMedidaService service)
+        {
+            _logger = logger;
+            _service = service;
+        }
 
 
         [HttpGet]
@@ -20,7 +26,7 @@ namespace MarketHome.API.Controllers
             ResponseDTO<IEnumerable<UnidadMedidaDTO>> response = new ResponseDTO<IEnumerable<UnidadMedidaDTO>>();
             try
             {
-                var res = await service.
+                var res = await _service.GetAllUnidadMedida();
                 return Ok(res);
             }
             catch (Exception ex)
