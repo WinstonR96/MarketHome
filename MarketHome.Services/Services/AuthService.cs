@@ -50,18 +50,7 @@ namespace MarketHome.Services.Services
 
             return responseDTO;
         }
-
-        public async Task<Auth> login(string username, string password)
-        {
-            try
-            {
-                return await _authRepository.login(username, password);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
+       
 
         public async Task<ResponseDTO<AuthDTO>> Login(RequestEncrypDTO entity)
         {
@@ -93,17 +82,6 @@ namespace MarketHome.Services.Services
 
             return responseDTO;
         }
-
-        public async Task<bool> userExists(string username)
-        {
-            try
-            {
-                return await _authRepository.userExists(username);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
+        
     }
 }
