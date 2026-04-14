@@ -28,9 +28,19 @@ namespace MarketHome.Services.Services
             {
                 Category category = _mapper.Map<Category>(categoryDTO);
                 await _repository.AddAsync(category);
-                responseDTO.error = false;
-                responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
-                responseDTO.data = categoryDTO;
+                bool isSaved = await _repository.SaveChangesAsync();
+                if (isSaved)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                    responseDTO.data = categoryDTO;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                }
+                
                 
                 return responseDTO;
             }
@@ -48,9 +58,18 @@ namespace MarketHome.Services.Services
                 Category category = _mapper.Map<Category>(categoryDTO);
                 category.State = false;
                _repository.Delete(category);
-                responseDTO.error = false;
-                responseDTO.message = MessageHandler.MSG_DELETE_SUCCES;
-                responseDTO.data = categoryDTO;
+                bool isSaved = await _repository.SaveChangesAsync();
+                if (isSaved)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_DELETE_SUCCES;
+                    responseDTO.data = categoryDTO;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DELETE_FAILED;
+                }
             }
             catch (Exception ex)
             {
@@ -121,17 +140,26 @@ namespace MarketHome.Services.Services
                 Category category = _mapper.Map<Category>(categoryDTO);
                 category.State = true;
                 _repository.Update(category);
-                responseDTO.error = false;
-                responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
-                responseDTO.data = categoryDTO;
-                
+                bool isSaved = await _repository.SaveChangesAsync();
+                if (isSaved)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                    responseDTO.data = categoryDTO;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                }
+
+                return responseDTO;
             }
             catch (Exception ex)
             {
                 throw ex;
             }
 
-            return responseDTO;
         }
     }
 }
