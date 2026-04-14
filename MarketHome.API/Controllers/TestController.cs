@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace MarketHome.API.Controllers
 {
     [ApiController]
-    [Route("v1/[controller]")]
+    [Route("api/v1/[controller]")]
     public class TestController : ControllerBase
     {
         public TestController()

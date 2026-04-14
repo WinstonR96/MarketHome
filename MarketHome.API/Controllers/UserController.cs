@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace MarketHome.API.Controllers
 {
     [ApiController]
-    [Route("v1/[controller]")]
+    [Route("api/v1/[controller]")]
     public class UserController : ControllerBase
     {
         private readonly ILogger<UserController> _logger;
