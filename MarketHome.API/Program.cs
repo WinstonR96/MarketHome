@@ -1,5 +1,3 @@
-using MarketHome.Application.Services;
-using MarketHome.Application.Services.Implements;
 using MarketHome.Core;
 using MarketHome.Core.Interfaces;
 using MarketHome.Core.Interfaces.Repositories;
@@ -70,7 +68,6 @@ void AddScoped(IServiceCollection services)
 {
     builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
     services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-    services.AddScoped<IBusinessLogicService, BusinessLogicService>();
     services.AddScoped<IAuthRepository, AuthRepository>();
     services.AddScoped<IUserRepository, UserRepository>();
     services.AddScoped<ICategoryRepository, CategoryRepository>();

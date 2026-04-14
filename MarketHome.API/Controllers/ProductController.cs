@@ -1,5 +1,4 @@
-﻿using MarketHome.Application.Services;
-using MarketHome.Core.DTOs;
+﻿using MarketHome.Core.DTOs;
 using MarketHome.Core.Interfaces.Services;
 using MarketHome.Core.Models;
 using MarketHome.TransversalInfraestructure;

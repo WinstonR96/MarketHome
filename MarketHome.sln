@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.4.11626.88 stable
+VisualStudioVersion = 18.4.11626.88
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.API", "MarketHome.API\MarketHome.API.csproj", "{A62C77B3-C15C-4E7D-B194-4055DC8D0513}"
 EndProject
@@ -10,8 +10,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.TransversalInfraestructure", "MarketHome.TransversalInfraestructure\MarketHome.TransversalInfraestructure.csproj", "{D89170FA-3565-49D0-A474-C00A9E32B0EE}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Infraestructure", "MarketHome.Infraestructure\MarketHome.Infraestructure.csproj", "{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Application", "MarketHome.Application\MarketHome.Application.csproj", "{388BF7E9-277E-4449-ABDB-0EFC6330CE55}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Core", "MarketHome.Core\MarketHome.Core.csproj", "{0C0AB167-B37E-4BCB-88DF-3D1617420A5D}"
 EndProject
@@ -39,10 +37,6 @@ Global
 		{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}.Release|Any CPU.Build.0 = Release|Any CPU
-		{388BF7E9-277E-4449-ABDB-0EFC6330CE55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{388BF7E9-277E-4449-ABDB-0EFC6330CE55}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{388BF7E9-277E-4449-ABDB-0EFC6330CE55}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{388BF7E9-277E-4449-ABDB-0EFC6330CE55}.Release|Any CPU.Build.0 = Release|Any CPU
 		{0C0AB167-B37E-4BCB-88DF-3D1617420A5D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{0C0AB167-B37E-4BCB-88DF-3D1617420A5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0C0AB167-B37E-4BCB-88DF-3D1617420A5D}.Release|Any CPU.ActiveCfg = Release|Any CPU
