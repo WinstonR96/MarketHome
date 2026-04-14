@@ -1,5 +1,6 @@
 ﻿using MarketHome.Application.Services;
 using MarketHome.Core.DTOs;
+using MarketHome.Core.Interfaces.Services;
 using MarketHome.TransversalInfraestructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,12 +11,12 @@ namespace MarketHome.API.Controllers
     public class UserController : ControllerBase
     {
         private readonly ILogger<UserController> _logger;
-        private readonly IBusinessLogicService service;
+        private readonly IUserService _service;
 
-        public UserController(ILogger<UserController> logger, IBusinessLogicService service)
+        public UserController(ILogger<UserController> logger, IUserService service)
         {
             _logger = logger;
-            this.service = service;
+            _service = service;
         }
 
         [HttpGet("{Id}")]
@@ -24,7 +25,7 @@ namespace MarketHome.API.Controllers
             ResponseDTO<UserDTO> response = new ResponseDTO<UserDTO>();
             try
             {
-                var res = await service.GetUserById(Id);
+                var res = await _service.GetUserById(Id);
                 return Ok(res);
             }
             catch (Exception ex)
@@ -42,7 +43,7 @@ namespace MarketHome.API.Controllers
             ResponseDTO<long> response = new ResponseDTO<long>();
             try
             {
-                var res = await service.CreateUser(entity);
+                var res = await _service.CreateUser(entity);
                 return Ok(res);
             }
             catch (Exception ex)
@@ -61,7 +62,7 @@ namespace MarketHome.API.Controllers
             ResponseDTO<long> response = new ResponseDTO<long>();
             try
             {
-                var res = await service.UpdateUser(entity);
+                var res = await _service.UpdateUser(entity);
                 return Ok(res);
             }
             catch (Exception ex)

@@ -1,9 +1,12 @@
-﻿using MarketHome.Core.Models;
+﻿using MarketHome.Core.DTOs;
+using MarketHome.Core.Models;
 
 namespace MarketHome.Core.Interfaces.Services
 {
     public interface IUserService
     {
-        Task<User> getByIdAuth(long id);
+        Task<ResponseDTO<UserDTO>> GetUserById(long Id);
+        Task<ResponseDTO<long>> CreateUser(UserDTO userDTO);
+        Task<ResponseDTO<long>> UpdateUser(UserDTO userDTO);
     }
 }
