@@ -1,5 +1,6 @@
 ﻿using MarketHome.Application.Services;
 using MarketHome.Core.DTOs;
+using MarketHome.Core.Interfaces.Services;
 using MarketHome.TransversalInfraestructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,9 +11,9 @@ namespace MarketHome.API.Controllers
     public class LogMarketController : ControllerBase
     {
         private readonly ILogger<LogMarketController> _logger;
-        private readonly IBusinessLogicService service;
+        private readonly ILogMarketService service;
 
-        public LogMarketController(ILogger<LogMarketController> logger, IBusinessLogicService service)
+        public LogMarketController(ILogger<LogMarketController> logger, ILogMarketService service)
         {
             _logger = logger;
             this.service = service;
