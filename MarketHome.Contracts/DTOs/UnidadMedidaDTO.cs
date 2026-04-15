@@ -1,4 +1,4 @@
-﻿namespace MarketHome.Core.DTOs
+﻿namespace MarketHome.Contracts.DTOs
 {
     public class UnidadMedidaDTO
     {

@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using MarketHome.Core.DTOs;
+using MarketHome.Contracts.DTOs;
 using MarketHome.Core.Models;
 
 namespace MarketHome.Core
