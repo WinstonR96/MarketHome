@@ -1,3 +1,4 @@
+using MarketHome.API.Middlewares;
 using MarketHome.Core;
 using MarketHome.Core.Interfaces;
 using MarketHome.Core.Interfaces.Repositories;
@@ -12,6 +13,9 @@ using Serilog;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 // Add services to the container.
 builder.Host.UseSerilog((context, configuration) =>
@@ -37,6 +41,8 @@ builder.Services.AddDbContext<BdContext>();
 AddScoped(builder.Services);
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
@@ -66,7 +72,6 @@ string GetAssemblyVersionDosDig()
 
 void AddScoped(IServiceCollection services)
 {
-    builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
     services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
     services.AddScoped<IAuthRepository, AuthRepository>();
     services.AddScoped<IUserRepository, UserRepository>();
