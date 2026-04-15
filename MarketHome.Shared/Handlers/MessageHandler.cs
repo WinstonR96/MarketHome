@@ -1,4 +1,4 @@
-﻿namespace MarketHome.TransversalInfraestructure
+﻿namespace MarketHome.Shared.Handlers
 {
     public static class MessageHandler
     {

@@ -1,5 +1,6 @@
 ﻿using MarketHome.Contracts.DTOs;
-using MarketHome.TransversalInfraestructure;
+using MarketHome.Shared.Handlers;
+using MarketHome.Shared.Helpers;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 

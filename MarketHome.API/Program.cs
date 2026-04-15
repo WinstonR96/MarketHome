@@ -7,7 +7,7 @@ using MarketHome.Core.Models;
 using MarketHome.Infraestructure;
 using MarketHome.Infraestructure.Repositories;
 using MarketHome.Services.Services;
-using MarketHome.TransversalInfraestructure;
+using MarketHome.Shared.Config;
 using Microsoft.OpenApi;
 using Serilog;
 using System.Reflection;

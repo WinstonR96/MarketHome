@@ -1,7 +1,7 @@
 ﻿using MarketHome.Contracts.DTOs;
 using MarketHome.Core.Interfaces.Services;
 using MarketHome.Core.Models;
-using MarketHome.TransversalInfraestructure;
+using MarketHome.Shared.Handlers;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MarketHome.API.Controllers

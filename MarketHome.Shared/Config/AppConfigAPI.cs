@@ -1,4 +1,4 @@
-﻿namespace MarketHome.TransversalInfraestructure
+﻿namespace MarketHome.Shared.Config
 {
     public class AppConfigAPI
     {

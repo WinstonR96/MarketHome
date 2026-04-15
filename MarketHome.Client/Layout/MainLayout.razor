@@ -1,9 +1,11 @@
 ﻿@inherits LayoutComponentBase
 @using MarketHome.Client.Helper
 @using MarketHome.Contracts.DTOs
-@using MarketHome.TransversalInfraestructure
 @using System.Text.Json
 @using BlazorBootstrap
+@using MarketHome.Shared.Config
+@using MarketHome.Shared.Handlers
+@using MarketHome.Shared.Helpers
 @inject NavigationManager navigationManager
 @inject ISessionStorageService sessionStorage
 @inject IOptions<AppConfigWEB> options

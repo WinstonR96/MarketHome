@@ -1,8 +1,10 @@
 ﻿@page "/"
 @page "/home"
 @using MarketHome.Client.Helper
-@using MarketHome.TransversalInfraestructure
+@using MarketHome.Shared.Config
 @using MarketHome.Contracts.DTOs
+@using MarketHome.Shared.Handlers
+@using MarketHome.Shared.Helpers
 @inject HttpClient Http
 @inject NavigationManager navigationManager
 @inject ISessionStorageService sessionStorage

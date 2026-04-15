@@ -3,7 +3,8 @@ using MarketHome.Contracts.DTOs;
 using MarketHome.Core.Interfaces.Repositories;
 using MarketHome.Core.Interfaces.Services;
 using MarketHome.Core.Models;
-using MarketHome.TransversalInfraestructure;
+using MarketHome.Shared.Handlers;
+using MarketHome.Shared.Helpers;
 using System.Text.Json;
 
 namespace MarketHome.Services.Services

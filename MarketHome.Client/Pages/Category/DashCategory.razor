@@ -1,9 +1,10 @@
 ﻿@page "/category"
 @implements IDisposable
 @using MarketHome.Contracts.DTOs
-@using MarketHome.TransversalInfraestructure
+@using MarketHome.Shared.Config
 @using MarketHome.Client.Helper
 @using System.Text.Json
+@using MarketHome.Shared.Handlers
 @inject IOptions<AppConfigWEB> options
 @inject HttpClient Http
 @inject NavigationManager navigationManager

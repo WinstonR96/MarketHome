@@ -1,4 +1,4 @@
-﻿using MarketHome.TransversalInfraestructure;
+﻿using MarketHome.Shared.Config;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 

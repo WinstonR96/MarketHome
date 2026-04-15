@@ -22,7 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MarketHome.Contracts\MarketHome.Contracts.csproj" />
-    <ProjectReference Include="..\MarketHome.TransversalInfraestructure\MarketHome.TransversalInfraestructure.csproj" />
+    <ProjectReference Include="..\MarketHome.Shared\MarketHome.Shared.csproj" />
   </ItemGroup>
 
 </Project>

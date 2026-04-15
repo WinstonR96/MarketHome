@@ -3,7 +3,7 @@ using System.Net.NetworkInformation;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace MarketHome.TransversalInfraestructure
+namespace MarketHome.Shared.Helpers
 {
     public static class Utils
     {

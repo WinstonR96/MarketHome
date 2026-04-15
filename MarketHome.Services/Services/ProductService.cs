@@ -5,7 +5,7 @@ using MarketHome.Core.Interfaces.Repositories;
 using MarketHome.Core.Interfaces.Services;
 using MarketHome.Core.Models;
 using MarketHome.Infraestructure;
-using MarketHome.TransversalInfraestructure;
+using MarketHome.Shared.Handlers;
 
 namespace MarketHome.Services.Services
 {
