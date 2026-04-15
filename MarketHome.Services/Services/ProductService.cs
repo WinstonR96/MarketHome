@@ -40,9 +40,19 @@ namespace MarketHome.Services.Services
             {
                 Product product = _mapper.Map<Product>(productDTO);
                 await _repository.AddAsync(product);
-                responseDTO.error = false;
-                responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
-                responseDTO.data = productDTO;               
+                bool isSaved = await _repository.SaveChangesAsync();
+                if (isSaved)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                    responseDTO.data = productDTO;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                }
+
 
                 return responseDTO;
             }
@@ -52,24 +62,34 @@ namespace MarketHome.Services.Services
             }
         }
 
-        public async Task<ResponseDTO<ProductDTO>> DeleteProduct(ProductDTO categoryDTO)
+        public async Task<ResponseDTO<ProductDTO>> DeleteProduct(ProductDTO productDTO)
         {
             ResponseDTO<ProductDTO> responseDTO = new ResponseDTO<ProductDTO>();
             try
             {
-                var product = _mapper.Map<Product>(categoryDTO);
+                var product = _mapper.Map<Product>(productDTO);
                 product.State = false;
                 _repository.Update(product);
-                responseDTO.error = false;
-                responseDTO.message = MessageHandler.MSG_DELETE_SUCCES;
-                responseDTO.data = categoryDTO;
+                bool isSaved = await _repository.SaveChangesAsync();
+                if (isSaved)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_DELETE_SUCCES;
+                    responseDTO.data = productDTO;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_DELETE_FAILED;
+                }
+
+
+                return responseDTO;
             }
             catch (Exception ex)
             {
                 throw ex;
             }
-
-            return responseDTO;
         }
 
         public async Task<ResponseDTO<long>> deleteProductsByCategory(long IdCategory)
@@ -182,10 +202,21 @@ namespace MarketHome.Services.Services
             {
                 var product = _mapper.Map<Product>(productDTO);
                 product.State = true;
-                _productRepository.Update(product);
-                responseDTO.error = false;
-                responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
-                responseDTO.data = productDTO;
+                _repository.Update(product);
+                bool isSaved = await _repository.SaveChangesAsync();
+                if (isSaved)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                    responseDTO.data = productDTO;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                }
+
+
                 return responseDTO;
             }
             catch (Exception ex)

@@ -57,7 +57,7 @@ namespace MarketHome.Services.Services
             {
                 Category category = _mapper.Map<Category>(categoryDTO);
                 category.State = false;
-               _repository.Delete(category);
+                _repository.Delete(category);
                 bool isSaved = await _repository.SaveChangesAsync();
                 if (isSaved)
                 {
@@ -70,13 +70,14 @@ namespace MarketHome.Services.Services
                     responseDTO.error = true;
                     responseDTO.message = MessageHandler.MSG_DELETE_FAILED;
                 }
+                return responseDTO;
             }
             catch (Exception ex)
             {
                 throw ex;
             }
 
-            return responseDTO;
+            
         }
 
         public async Task<ResponseDTO<IEnumerable<CategoryDTO>>> GetAllCategory()

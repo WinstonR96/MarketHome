@@ -28,8 +28,19 @@ namespace MarketHome.Services.Services
                 User user = _mapper.Map<User>(userDTO);
                 user.State = true;
                 await _genericRepository.AddAsync(user);
-                responseDTO.error = false;
-                
+                bool isSaved = await _genericRepository.SaveChangesAsync();
+                if (isSaved)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                }
+
+
                 return responseDTO;
             }
             catch (Exception ex)
@@ -75,7 +86,20 @@ namespace MarketHome.Services.Services
                 var user = _mapper.Map<User>(userDTO);
                 user.State = true;
                 _genericRepository.Update(user);
-                responseDTO.error = false;
+                bool isSaved = await _genericRepository.SaveChangesAsync();
+                if (isSaved)
+                {
+                    responseDTO.error = false;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+
+                }
+                else
+                {
+                    responseDTO.error = true;
+                    responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                }
+
+
                 return responseDTO;
             }
             catch (Exception ex)

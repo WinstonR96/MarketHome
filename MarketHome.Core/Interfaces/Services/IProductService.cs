@@ -10,7 +10,7 @@ namespace MarketHome.Core.Interfaces.Services
         Task<ResponseDTO<ProductDTO>> CreateProduct(ProductDTO productDTO);
         Task<ResponseDTO<ProductDTO>> GetProductById(long Id);
         Task<ResponseDTO<ProductDTO>> UpdateProduct(ProductDTO productDTO);
-        Task<ResponseDTO<ProductDTO>> DeleteProduct(ProductDTO categoryDTO);
+        Task<ResponseDTO<ProductDTO>> DeleteProduct(ProductDTO productDTO);
         Task<ResponseDTO<long>> deleteProductsByCategory(long IdCategory);
     }
 }

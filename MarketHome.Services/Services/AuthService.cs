@@ -39,16 +39,26 @@ namespace MarketHome.Services.Services
                     entityAuth.password = Utils.ComputeSha256Hash(entityAuth.password);
                     Auth request = mapper.Map<Auth>(entityAuth);
                     await _repository.AddAsync(request);
-                    responseDTO.error = false;
-                    responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                    bool isSaved = await _repository.SaveChangesAsync();
+                    if (isSaved)
+                    {
+                        responseDTO.error = false;
+                        responseDTO.message = MessageHandler.MSG_REGISTERED_SUCCES;
+                    }
+                    else
+                    {
+                        responseDTO.error = true;
+                        responseDTO.message = MessageHandler.MSG_REGISTERED_FAILED;
+                    }
                 }
+
+                return responseDTO;
             }
             catch (Exception ex)
             {
                 throw ex;
             }
 
-            return responseDTO;
         }
        
 
