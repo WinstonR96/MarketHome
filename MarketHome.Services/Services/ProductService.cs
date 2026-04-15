@@ -11,20 +11,11 @@ namespace MarketHome.Services.Services
 {
     public class ProductService : IProductService
     {
-        //TODO: Implementar métodos de negocio relacionados con productos, utilizando el patrón Unit of Work
-
-        //Para una implementación más sencilla, podríamos usar solo el IUnitOfWork, pero aquí se muestra cómo inyectar ambos repositorios si es necesario.
-        //private readonly IUnitOfWork _unitOfWork;
-
         private readonly IGenericRepository<Product> _repository;
         private readonly IProductRepository _productRepository;
         private readonly IMapper _mapper;
 
-        //Controlador
-        //public ProductService(IUnitOfWork unitOfWork)
-        //{
-        //    _unitOfWork = unitOfWork;
-        //}
+        
 
         public ProductService(IGenericRepository<Product> repository, IProductRepository productRepository, IMapper mapper)
         {
@@ -224,27 +215,6 @@ namespace MarketHome.Services.Services
                 throw ex;
             }
         }
-
-
-
-
-
-
-        //public async Task<bool> CreateOrderAsync(Product product, int quantity)
-        //{
-        //    // Operación 1: Actualizar Stock
-        //    product.Stock -= quantity;
-        //    _unitOfWork.Products.Update(product);
-
-        //    // Operación 2: Registrar movimiento (asumiendo otra entidad)
-        //    // _unitOfWork.Orders.AddAsync(newOrder);
-
-        //    // Se guarda TODO como una sola transacción atómica
-        //    var result = await _unitOfWork.CompleteAsync();
-
-        //    return result > 0;
-        //}
-
 
     }
 }
