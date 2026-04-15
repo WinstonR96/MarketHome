@@ -1,7 +1,7 @@
 ﻿using MarketHome.Core.Interfaces.Repositories;
 using MarketHome.Core.Models;
 
-namespace MarketHome.Infraestructure.Repositories
+namespace MarketHome.Infrastructure.Repositories
 {
     public class CategoryRepository : GenericRepository<Category>, ICategoryRepository
     {

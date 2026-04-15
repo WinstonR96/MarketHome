@@ -2,7 +2,7 @@
 using MarketHome.Core.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace MarketHome.Infraestructure.Repositories
+namespace MarketHome.Infrastructure.Repositories
 {
     public class ProductRepository : IProductRepository
     {

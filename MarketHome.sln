@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Client", "Market
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Shared", "MarketHome.Shared\MarketHome.Shared.csproj", "{D89170FA-3565-49D0-A474-C00A9E32B0EE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Infraestructure", "MarketHome.Infraestructure\MarketHome.Infraestructure.csproj", "{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Infrastructure", "MarketHome.Infrastructure\MarketHome.Infrastructure.csproj", "{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Core", "MarketHome.Core\MarketHome.Core.csproj", "{0C0AB167-B37E-4BCB-88DF-3D1617420A5D}"
 EndProject
