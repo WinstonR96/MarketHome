@@ -170,8 +170,11 @@
         Console.WriteLine($"categoria seleccionada: {product.IdCategory}");
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}product", product);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
-        if (!response.Success)
+        response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success)
         {
             PreloadService.Hide();
             await JSRuntime.InvokeVoidAsync("alert", response.Message);

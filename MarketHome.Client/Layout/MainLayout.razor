@@ -180,10 +180,13 @@
     private async void confirmarMercado()
     {
         PreloadService.Show(SpinnerColor.Light, "Confirmando mercado");
-        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/logmarket", appStateService.LogMarketDTOs);
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}logmarket", appStateService.LogMarketDTOs);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString);
-        if (!response.Success)
+        response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success)
         {            
             appStateService.Count = 0;
             appStateService.LogMarketDTOs.Clear();
@@ -203,10 +206,13 @@
     private async void actualizarMercado()
     {
         PreloadService.Show(SpinnerColor.Light, "Actualizando mercado");
-        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/logmarket/update", appStateService.LogMarketDTOs);
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}logmarket/update", appStateService.LogMarketDTOs);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString);
-        if (!response.Success)
+        response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success)
         {
             appStateService.Count = 0;
             appStateService.LogMarketDTOs.Clear();

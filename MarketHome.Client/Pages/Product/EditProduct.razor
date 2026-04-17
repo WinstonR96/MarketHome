@@ -183,8 +183,11 @@
         PreloadService.Show(SpinnerColor.Light, "Actualizando data");
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}product/update", product);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
-        if (!response.Success)
+        response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success)
         {
             PreloadService.Hide();
             await JSRuntime.InvokeVoidAsync("alert", response.Message);

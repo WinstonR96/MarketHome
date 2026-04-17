@@ -34,8 +34,9 @@ namespace MarketHome.Infrastructure.Repositories
 
         public async Task<int> deleteProductsByCategory(long IdCategory)
         {
-            List<Product> products = dbContext.Products.Where(u => u.IdCategory == IdCategory).ToList();
-            products.ForEach(a => { a.State = false; });
+            List<Product> products = dbContext.Products.Where(u => u.IdCategory == IdCategory).AsNoTracking().ToList();
+            //products.ForEach(a => { a.State = false; });
+            dbContext.Products.RemoveRange(products);
             var res = await dbContext.SaveChangesAsync();
             return res;
 

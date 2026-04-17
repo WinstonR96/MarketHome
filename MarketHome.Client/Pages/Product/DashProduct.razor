@@ -139,8 +139,11 @@
         var item = products.Where(s => s.Id == idProducto).FirstOrDefault();
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}product/delete", item);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
-        if (!response.Success)
+        response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success)
         {
             PreloadService.Hide();
             await JS.InvokeVoidAsync("alert", response.Message);
