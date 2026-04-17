@@ -1,18 +1,19 @@
-﻿using MarketHome.Application.Services;
-using MarketHome.Domain.DTOs;
-using MarketHome.TransversalInfraestructure;
+﻿using MarketHome.Contracts.DTOs.Request;
+using MarketHome.Contracts.DTOs.Response;
+using MarketHome.Core.Interfaces.Services;
+using MarketHome.Shared.Handlers;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MarketHome.API.Controllers
 {
     [ApiController]
-    [Route("v1/[controller]")]
+    [Route("api/v1/[controller]")]
     public class CategoryController : ControllerBase
     {
         private readonly ILogger<CategoryController> _logger;
-        private readonly IBusinessLogicService service;
+        private readonly ICategoryService service;
 
-        public CategoryController(ILogger<CategoryController> logger, IBusinessLogicService service)
+        public CategoryController(ILogger<CategoryController> logger, ICategoryService service)
         {
             _logger = logger;
             this.service = service;
@@ -21,93 +22,43 @@ namespace MarketHome.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            ResponseDTO<IEnumerable<CategoryDTO>> response = new ResponseDTO<IEnumerable<CategoryDTO>>();
-            try
-            {
-                var res = await service.GetAllCategory();
-                return Ok(res);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Error en category controller: {ex.Message}");
-                response.error = true;
-                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
-                return StatusCode(StatusCodes.Status500InternalServerError, response);
-            }
+            var res = await service.GetAllCategory();
+            return Ok(res);
+
         }
 
         [HttpGet("{Id}")]
         public async Task<IActionResult> GetById(long Id)
         {
-            ResponseDTO<CategoryDTO> response = new ResponseDTO<CategoryDTO>();
-            try
-            {
-                var res = await service.GetCategoryById(Id);
-                return Ok(res);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Error en category controller: {ex.Message}");
-                response.error = true;
-                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
-                return StatusCode(StatusCodes.Status500InternalServerError, response);
-            }
+            var res = await service.GetCategoryById(Id);
+            return Ok(res);
+
         }
 
         [HttpPost]
         [Route("[action]")]
         public async Task<IActionResult> Update([FromBody] CategoryDTO entity)
         {
-            ResponseDTO<CategoryDTO> response = new ResponseDTO<CategoryDTO>();
-            try
-            {
-                var res = await service.UpdateCategory(entity);
-                return Ok(res);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Error en category controller: {ex.Message}");
-                response.error = true;
-                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
-                return StatusCode(StatusCodes.Status500InternalServerError, response);
-            }
+            var res = await service.UpdateCategory(entity);
+            return Ok(res);
+
         }
 
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] CategoryDTO entity)
         {
-            ResponseDTO<CategoryDTO> response = new ResponseDTO<CategoryDTO>();
-            try
-            {
-                var res = await service.CreateCategory(entity);
-                return Ok(res);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Error en category controller: {ex.Message}");
-                response.error = true;
-                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
-                return StatusCode(StatusCodes.Status500InternalServerError, response);
-            }
+            var res = await service.CreateCategory(entity);
+            return Ok(res);
         }
+        
 
         [HttpPost]
         [Route("[action]")]
         public async Task<IActionResult> Delete([FromBody] CategoryDTO entity)
         {
-            ResponseDTO<CategoryDTO> response = new ResponseDTO<CategoryDTO>();
-            try
-            {
-                var res = await service.DeleteCategory(entity);
-                return Ok(res);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Error en category controller: {ex.Message}");
-                response.error = true;
-                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
-                return StatusCode(StatusCodes.Status500InternalServerError, response);
-            }
+            var res = await service.DeleteCategory(entity);
+            return Ok(res);
+
         }
     }
 }

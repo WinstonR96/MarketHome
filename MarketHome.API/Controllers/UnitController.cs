@@ -1,39 +1,31 @@
-﻿using MarketHome.Application.Services;
-using MarketHome.Domain.DTOs;
-using MarketHome.TransversalInfraestructure;
+﻿using MarketHome.Contracts.DTOs.Request;
+using MarketHome.Contracts.DTOs.Response;
+using MarketHome.Core.Interfaces.Services;
+using MarketHome.Shared.Handlers;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MarketHome.API.Controllers
 {
     [ApiController]
-    [Route("v1/[controller]")]
+    [Route("api/v1/[controller]")]
     public class UnitController : ControllerBase
     {
         private readonly ILogger<UnitController> _logger;
-        private readonly IBusinessLogicService service;
+        private readonly IUnidadMedidaService _service;
 
-        public UnitController(ILogger<UnitController> logger, IBusinessLogicService service)
+        public UnitController(ILogger<UnitController> logger, IUnidadMedidaService service)
         {
             _logger = logger;
-            this.service = service;
+            _service = service;
         }
+
 
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            ResponseDTO<IEnumerable<UnidadMedidaDTO>> response = new ResponseDTO<IEnumerable<UnidadMedidaDTO>>();
-            try
-            {
-                var res = await service.GetAllUnidadMedida();
-                return Ok(res);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Error en Unit controller: {ex.Message}");
-                response.error = true;
-                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
-                return StatusCode(StatusCodes.Status500InternalServerError, response);
-            }
+            var res = await _service.GetAllUnidadMedida();
+            return Ok(res);
+
         }
     }
 }

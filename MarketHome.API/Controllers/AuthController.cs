@@ -1,18 +1,19 @@
-﻿using MarketHome.Application.Services;
-using MarketHome.Domain.DTOs;
-using MarketHome.TransversalInfraestructure;
+﻿using MarketHome.Contracts.DTOs.Request;
+using MarketHome.Contracts.DTOs.Response;
+using MarketHome.Core.Interfaces.Services;
+using MarketHome.Shared.Handlers;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MarketHome.API.Controllers
 {
     [ApiController]
-    [Route("v1/[controller]")]
+    [Route("api/v1/[controller]")]
     public class AuthController : ControllerBase
     {
         private readonly ILogger<AuthController> _logger;
-        private readonly IBusinessLogicService service;
+        private readonly IAuthService service;
 
-        public AuthController(ILogger<AuthController> logger, IBusinessLogicService service)
+        public AuthController(ILogger<AuthController> logger, IAuthService service)
         {
             _logger = logger;
             this.service = service;
@@ -22,24 +23,15 @@ namespace MarketHome.API.Controllers
         public async Task<IActionResult> register([FromBody] RequestEncrypDTO entity)
         {
             ResponseDTO<string> response = new ResponseDTO<string>();
-            try
+            if (!ModelState.IsValid)
             {
-                if (!ModelState.IsValid)
-                {
-                    _logger.LogError($"Error en el controller Auth: {ModelState}");
-                    return BadRequest($"Error en el controller Auth: {ModelState}");
-                }
-                var res = await service.InsertUserAuth(entity);
+                _logger.LogError($"Error en el controller Auth: {ModelState}");
+                return BadRequest($"Error en el controller Auth: {ModelState}");
+            }
+            var res = await service.InsertUserAuth(entity);
 
-                return Ok(res);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Error en Auth controller: {ex.Message}");
-                response.error = true;
-                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
-                return StatusCode(StatusCodes.Status500InternalServerError, response);
-            }
+            return Ok(res);
+
 
         }
 
@@ -47,24 +39,16 @@ namespace MarketHome.API.Controllers
         public async Task<IActionResult> login([FromBody] RequestEncrypDTO entity)
         {
             ResponseDTO<AuthDTO> response = new ResponseDTO<AuthDTO>();
-            try
-            {
-                if (!ModelState.IsValid)
-                {
-                    _logger.LogError($"Error en el controller Auth: {ModelState}");
-                    return BadRequest($"Error en el controller Auth: {ModelState}");
-                }
-                var res = await service.Login(entity);
 
-                return Ok(res);
-            }
-            catch (Exception ex)
+            if (!ModelState.IsValid)
             {
-                _logger.LogError($"Error en Auth controller: {ex.Message}");
-                response.error = true;
-                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
-                return StatusCode(StatusCodes.Status500InternalServerError, response);
+                _logger.LogError($"Error en el controller Auth: {ModelState}");
+                return BadRequest($"Error en el controller Auth: {ModelState}");
             }
+            var res = await service.Login(entity);
+
+            return Ok(res);
+
 
         }
     }

@@ -19,10 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MarketHome.Application\MarketHome.Application.csproj" />
-    <ProjectReference Include="..\MarketHome.Domain\MarketHome.Domain.csproj" />
-    <ProjectReference Include="..\MarketHome.Infraestructure\MarketHome.Infraestructure.csproj" />
-    <ProjectReference Include="..\MarketHome.TransversalInfraestructure\MarketHome.TransversalInfraestructure.csproj" />
+    <ProjectReference Include="..\MarketHome.Services\MarketHome.Services.csproj" />
+    <ProjectReference Include="..\MarketHome.Shared\MarketHome.Shared.csproj" />
   </ItemGroup>
 
   <ItemGroup>

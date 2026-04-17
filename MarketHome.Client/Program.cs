@@ -1,6 +1,6 @@
 using MarketHome.Client;
 using MarketHome.Client.Helper;
-using MarketHome.TransversalInfraestructure;
+using MarketHome.Shared.Config;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using System.Net.NetworkInformation;

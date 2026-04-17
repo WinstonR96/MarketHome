@@ -1,7 +1,9 @@
 ﻿@page "/logmarket/detail"
 @using MarketHome.Client.Helper
-@using MarketHome.Domain.DTOs
-@using MarketHome.TransversalInfraestructure
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
+@using MarketHome.Shared.Config
+@using MarketHome.Shared.Handlers
 @implements IDisposable
 @inject IOptions<AppConfigWEB> options
 @inject HttpClient Http
@@ -77,8 +79,8 @@
         PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
-        var res = await Http.GetFromJsonAsync<ResponseDTO<ICollection<LogMarketDTO>>>($"{options.Value.ApiURL}v1/logmarket");
-        logMarketDTOs = res.data;
+        var res = await Http.GetFromJsonAsync<ResponseDTO<ICollection<LogMarketDTO>>>($"{options.Value.ApiURL}logmarket");
+        logMarketDTOs = res.Data;
         if (logMarketDTOs != null)
         {
             logMarketDTOs = logMarketDTOs.Where(s => (s.Year.Equals(year) && s.Month.Equals(month) && s.Quincena.Equals(quincena))).ToList();
