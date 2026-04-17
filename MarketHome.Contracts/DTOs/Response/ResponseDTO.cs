@@ -23,7 +23,8 @@
             {
                 Success = false,
                 Message = message,
-                Errors = errors
+                Errors = errors,
+                Data = default(T)
             };
 
         public static ResponseDTO<T> Ok(string? message)

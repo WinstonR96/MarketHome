@@ -1,6 +1,7 @@
 ﻿@inherits LayoutComponentBase
 @using MarketHome.Client.Helper
-@using MarketHome.Contracts.DTOs
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
 @using System.Text.Json
 @using BlazorBootstrap
 @using MarketHome.Shared.Config
@@ -182,12 +183,12 @@
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/logmarket", appStateService.LogMarketDTOs);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString);
-        if (!response.error)
+        if (!response.Success)
         {            
             appStateService.Count = 0;
             appStateService.LogMarketDTOs.Clear();
             PreloadService.Hide();
-            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            await JSRuntime.InvokeVoidAsync("alert", response.Message);
             navigationManager.NavigateTo("logmarket");
         }
         else
@@ -195,7 +196,7 @@
             appStateService.Count = 0;
             appStateService.LogMarketDTOs.Clear();
             PreloadService.Hide();
-            await JSRuntime.InvokeVoidAsync("alert", $"{response.message} {Utils.StringMonth()} por favor editelo si desea añadir mas productos");
+            await JSRuntime.InvokeVoidAsync("alert", $"{response.Message} {Utils.StringMonth()} por favor editelo si desea añadir mas productos");
         }
     }
 
@@ -205,13 +206,13 @@
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/logmarket/update", appStateService.LogMarketDTOs);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString);
-        if (!response.error)
+        if (!response.Success)
         {
             appStateService.Count = 0;
             appStateService.LogMarketDTOs.Clear();
             appStateService.IsUpdateLogMarket = false;
             PreloadService.Hide();
-            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            await JSRuntime.InvokeVoidAsync("alert", response.Message);
             navigationManager.NavigateTo("logmarket");
         }
         else
@@ -219,7 +220,7 @@
             appStateService.Count = 0;
             appStateService.LogMarketDTOs.Clear();
             PreloadService.Hide();
-            await JSRuntime.InvokeVoidAsync("alert", $"{response.message} {Utils.StringMonth()} por favor editelo si desea añadir mas productos");
+            await JSRuntime.InvokeVoidAsync("alert", $"{response.Message} {Utils.StringMonth()} por favor editelo si desea añadir mas productos");
         }
     }
 

@@ -2,7 +2,8 @@
 @page "/home"
 @using MarketHome.Client.Helper
 @using MarketHome.Shared.Config
-@using MarketHome.Contracts.DTOs
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
 @using MarketHome.Shared.Handlers
 @using MarketHome.Shared.Helpers
 @inject HttpClient Http
@@ -155,7 +156,7 @@
             appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
             appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
             var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<ProductDTO>>>($"{options.Value.ApiURL}product");
-            products = res.data;
+            products = res.Data;
             productsAux = products;
             PreloadService.Hide();
         }

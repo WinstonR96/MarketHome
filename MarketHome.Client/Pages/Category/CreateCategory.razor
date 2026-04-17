@@ -1,7 +1,8 @@
 ﻿@page "/category/create"
 @using System.Text.Json
 @using MarketHome.Client.Helper
-@using MarketHome.Contracts.DTOs
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
 @using MarketHome.Shared.Config
 @using MarketHome.Shared.Handlers
 @inject IJSRuntime JSRuntime
@@ -98,11 +99,15 @@
         PreloadService.Show(SpinnerColor.Light, "Creando");
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}category", category);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO<CategoryDTO>>(jsonString);
-        if (!response.error)
+        response = JsonSerializer.Deserialize<ResponseDTO<CategoryDTO>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive =  true
+        });
+
+        if (response.Success)
         {
             PreloadService.Hide();
-            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            await JSRuntime.InvokeVoidAsync("alert", response.Message);
             navigationManager.NavigateTo("category");
         }
         else
@@ -110,7 +115,7 @@
             PreloadService.Hide();
             //await JSRuntime.InvokeVoidAsync("alert", response.message);
             error = true;
-            errorMessage = response.message;
+            errorMessage = response.Message;
         }
     }
 

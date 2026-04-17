@@ -1,7 +1,8 @@
 ﻿@page "/profile/{Id:int}"
 @using System.Text.Json
 @using MarketHome.Client.Helper
-@using MarketHome.Contracts.DTOs
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
 @using MarketHome.Shared.Config
 @using MarketHome.Shared.Handlers
 @inject IJSRuntime JSRuntime
@@ -132,7 +133,7 @@
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<UserDTO>>($"{options.Value.ApiURL}user/{Id}");
-        userEdit = res.data;
+        userEdit = res.Data;
         if (userEdit != null)
         {
             dataRegisted = true;
@@ -177,7 +178,7 @@
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}user", userCreate);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<long>>(jsonString);
-        if (!response.error && response.data > 0)
+        if (!response.Success && response.Data > 0)
         {
             PreloadService.Hide();
             userEdit = userCreate;
@@ -191,7 +192,7 @@
             PreloadService.Hide();
             //await JSRuntime.InvokeVoidAsync("alert", response.message);
             error = true;
-            errorMessage = response.message;
+            errorMessage = response.Message;
         }
     }
 
@@ -223,7 +224,7 @@
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}user/update", userEdit);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<long>>(jsonString);
-        if (!response.error && response.data > 0)
+        if (!response.Success && response.Data > 0)
         {
             PreloadService.Hide();
             //await JSRuntime.InvokeVoidAsync("alert", response.message);
@@ -234,7 +235,7 @@
             PreloadService.Hide();
             //await JSRuntime.InvokeVoidAsync("alert", response.message);
             error = true;
-            errorMessage = response.message;
+            errorMessage = response.Message;
         }
     }
 

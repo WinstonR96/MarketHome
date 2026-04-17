@@ -1,4 +1,4 @@
-﻿using MarketHome.Contracts.DTOs;
+﻿using MarketHome.Contracts.DTOs.Request;
 
 namespace MarketHome.Client.Helper
 {

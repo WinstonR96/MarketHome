@@ -1,7 +1,8 @@
 ﻿@page "/product/create"
 @using System.Text.Json
 @using MarketHome.Client.Helper
-@using MarketHome.Contracts.DTOs
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
 @using MarketHome.Shared.Config
 @using MarketHome.Shared.Handlers
 @inject IJSRuntime JSRuntime
@@ -129,9 +130,9 @@
         appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
         appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
         var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<CategoryDTO>>>($"{options.Value.ApiURL}category");
-        categories = res.data;
+        categories = res.Data;
         var resUnidad = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<UnidadMedidaDTO>>>($"{options.Value.ApiURL}unit");
-        unidades = resUnidad.data;
+        unidades = resUnidad.Data;
         PreloadService.Hide();
     }
 
@@ -170,10 +171,10 @@
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}product", product);
         var jsonString = await res.Content.ReadAsStringAsync();
         response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString);
-        if (!response.error)
+        if (!response.Success)
         {
             PreloadService.Hide();
-            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            await JSRuntime.InvokeVoidAsync("alert", response.Message);
             navigationManager.NavigateTo("product");
         }
         else
@@ -181,7 +182,7 @@
             PreloadService.Hide();
             //await JSRuntime.InvokeVoidAsync("alert", response.message);
             error = true;
-            errorMessage = response.message;
+            errorMessage = response.Message;
         }
     }
 
