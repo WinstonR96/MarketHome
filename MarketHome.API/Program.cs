@@ -1,17 +1,21 @@
-using MarketHome.Application.Services.Implements;
-using MarketHome.Application.Services;
-using System.Reflection;
-using MarketHome.Domain;
-using MarketHome.TransversalInfraestructure;
-using MarketHome.Domain.Models;
+using MarketHome.API.Middlewares;
+using MarketHome.Core;
+using MarketHome.Core.Interfaces;
+using MarketHome.Core.Interfaces.Repositories;
+using MarketHome.Core.Interfaces.Services;
+using MarketHome.Core.Models;
+using MarketHome.Infrastructure;
+using MarketHome.Infrastructure.Repositories;
+using MarketHome.Services.Services;
+using MarketHome.Shared.Config;
 using Microsoft.OpenApi;
 using Serilog;
-using MarketHome.Infraestructure.Repositories;
-using MarketHome.Infraestructure.Repositories.Implements;
-using MarketHome.Infraestructure.Services;
-using MarketHome.Infraestructure.Services.Implements;
+using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 // Add services to the container.
 builder.Host.UseSerilog((context, configuration) =>
@@ -37,6 +41,8 @@ builder.Services.AddDbContext<BdContext>();
 AddScoped(builder.Services);
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
@@ -66,7 +72,7 @@ string GetAssemblyVersionDosDig()
 
 void AddScoped(IServiceCollection services)
 {
-    services.AddScoped<IBusinessLogicService, BusinessLogicService>();
+    services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
     services.AddScoped<IAuthRepository, AuthRepository>();
     services.AddScoped<IUserRepository, UserRepository>();
     services.AddScoped<ICategoryRepository, CategoryRepository>();

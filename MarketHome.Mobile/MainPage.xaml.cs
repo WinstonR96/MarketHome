@@ -1,7 +1,9 @@
 ﻿using Azure;
-using MarketHome.Domain.DTOs;
+using MarketHome.Contracts.DTOs.Request;
+using MarketHome.Contracts.DTOs.Response;
 using MarketHome.Mobile.Page;
-using MarketHome.TransversalInfraestructure;
+using MarketHome.Shared.Config;
+using MarketHome.Shared.Helpers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using Microsoft.Identity.Client;
@@ -87,9 +89,9 @@ namespace MarketHome.Mobile
                     var jsonString = await res.Content.ReadAsStringAsync();
                     response = JsonSerializer.Deserialize<ResponseDTO<AuthDTO>>(jsonString);
                     activityIndicator.IsRunning = false;
-                    if (response.error)
+                    if (!response.Success)
                     {
-                        await this.DisplayAlert("Advertencia", $"{response.message}", "OK");
+                        await this.DisplayAlert("Advertencia", $"{response.Message}", "OK");
                     }
                     else
                     {

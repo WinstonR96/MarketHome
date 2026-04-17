@@ -1,8 +1,8 @@
-﻿using MarketHome.TransversalInfraestructure;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using System.Reflection;
+using MarketHome.Shared.Config;
 
 namespace MarketHome.Mobile
 {

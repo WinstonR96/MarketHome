@@ -83,8 +83,11 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\MarketHome.Domain\MarketHome.Domain.csproj" />
+	  <ProjectReference Include="..\MarketHome.Contracts\MarketHome.Contracts.csproj" />
+	  <ProjectReference Include="..\MarketHome.Core\MarketHome.Core.csproj" />
+	  <ProjectReference Include="..\MarketHome.Shared\MarketHome.Shared.csproj" />
 	</ItemGroup>
+
 
 	<ItemGroup>
 	  <MauiXaml Update="Page\Home.xaml">

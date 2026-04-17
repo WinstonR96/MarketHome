@@ -1,7 +1,9 @@
 using Azure;
+using MarketHome.Contracts.DTOs.Request;
+using MarketHome.Shared.Config;
+
+
 //using Java.Util;
-using MarketHome.Domain.DTOs;
-using MarketHome.TransversalInfraestructure;
 using Microsoft.Extensions.Options;
 using System.Collections.Generic;
 using System.Net.Http.Json;

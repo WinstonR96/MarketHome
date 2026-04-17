@@ -1,8 +1,11 @@
 ﻿@page "/register"
 @using System.ComponentModel.DataAnnotations
 @using System.Text.Json
-@using MarketHome.Domain.DTOs
-@using MarketHome.TransversalInfraestructure
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
+@using MarketHome.Shared.Config
+@using MarketHome.Shared.Handlers
+@using MarketHome.Shared.Helpers
 @inject IOptions<AppConfigWEB> options
 @inject HttpClient Http
 @inject ISessionStorageService sessionStorage
@@ -112,18 +115,22 @@
         string dataToJson = JsonSerializer.Serialize<AuthDTO>(authDTO);
         string dataEncrypt = Utils.Base64Encode(dataToJson);
         requestEncrypDTO.data = dataEncrypt;
-        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}v1/Auth/register", requestEncrypDTO);
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}Auth/register", requestEncrypDTO);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO<string>>(jsonString);
-        if (!response.error)
+        response = JsonSerializer.Deserialize<ResponseDTO<string>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success)
         {            
-            await JSRuntime.InvokeVoidAsync("alert", response.message);
+            await JSRuntime.InvokeVoidAsync("alert", response.Message);
+            await JSRuntime.InvokeVoidAsync("alert", response.Message);
             navigationManager.NavigateTo("login");
         }
         else
         {
             error = true;
-            errorMessage = response.message;
+            errorMessage = response.Message;
             //await JSRuntime.InvokeVoidAsync("alert", response.message);
         }
         PreloadService.Hide();
