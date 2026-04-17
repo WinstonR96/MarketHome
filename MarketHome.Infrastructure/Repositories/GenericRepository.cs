@@ -1,4 +1,5 @@
-﻿using MarketHome.Core.Interfaces.Repositories;
+﻿using MarketHome.Core.Exceptions;
+using MarketHome.Core.Interfaces.Repositories;
 using MarketHome.Core.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -25,7 +26,17 @@ namespace MarketHome.Infrastructure.Repositories
 
         public void Delete(T entity) => _dbSet.Remove(entity);
 
-        public async Task<bool> SaveChangesAsync() => await _context.SaveChangesAsync() > 0;
+        public async Task<bool> SaveChangesAsync()
+        {
+            try
+            {
+                 return await _context.SaveChangesAsync() > 0;
+            }
+            catch (DbUpdateException ex)
+            {
+                throw new PersistenceException($"Error al guardar en la base de datos: {ex}");
+            }
+        }
     }
 }
 

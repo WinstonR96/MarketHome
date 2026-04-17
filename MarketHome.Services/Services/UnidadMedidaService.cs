@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
-using MarketHome.Contracts.DTOs;
+using MarketHome.Contracts.DTOs.Request;
+using MarketHome.Contracts.DTOs.Response;
 using MarketHome.Core.Interfaces.Repositories;
 using MarketHome.Core.Interfaces.Services;
 using MarketHome.Core.Models;
@@ -22,29 +23,17 @@ namespace MarketHome.Services.Services
 
         public async Task<ResponseDTO<IEnumerable<UnidadMedidaDTO>>> GetAllUnidadMedida()
         {
-            ResponseDTO<IEnumerable<UnidadMedidaDTO>> responseDTO = new ResponseDTO<IEnumerable<UnidadMedidaDTO>>();
-            try
+            var resList = await _repository.GetAllAsync();
+            if (resList.Any())
             {
-                var resList = await _repository.GetAllAsync();
-                if (resList.Any())
-                {
-                    resList = resList.Where(s => s.State == true).ToList();
-                    var resListDTO = _mapper.Map<IEnumerable<UnidadMedidaDTO>>(resList);
-                    responseDTO.error = false;
-                    responseDTO.data = resListDTO;
-                }
-                else
-                {
-                    responseDTO.error = true;
-                    responseDTO.message = MessageHandler.MSG_DATA_NOT_FOUND;
-                }
+                resList = resList.Where(s => s.State == true).ToList();
+                var resListDTO = _mapper.Map<IEnumerable<UnidadMedidaDTO>>(resList);
+                return ResponseDTO<IEnumerable<UnidadMedidaDTO>>.Ok(MessageHandler.MSG_OK, resListDTO);
             }
-            catch (Exception ex)
+            else
             {
-                throw ex;
+                return ResponseDTO<IEnumerable<UnidadMedidaDTO>>.Fail(MessageHandler.MSG_DATA_NOT_FOUND);
             }
-
-            return responseDTO;
         }
     }
 }

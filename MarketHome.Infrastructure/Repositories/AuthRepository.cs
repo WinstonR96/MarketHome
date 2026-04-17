@@ -13,34 +13,20 @@ namespace MarketHome.Infrastructure.Repositories
 
         public async Task<Auth> login(string username, string password)
         {
-            try
-            {
-                var userAuth = dbContext.Auths.Where(b => b.Username == username && b.Pass == password).FirstOrDefault();
-                return userAuth;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            var userAuth = dbContext.Auths.Where(b => b.Username == username && b.Pass == password).FirstOrDefault();
+            return userAuth;
         }
 
         public async Task<bool> userExists(string username)
         {
             bool res = false;
-            try
+            var userAuth = dbContext.Auths.Where(b => b.Username == username).FirstOrDefault();
+            if (userAuth != null)
             {
-                var userAuth = dbContext.Auths.Where(b => b.Username == username).FirstOrDefault();
-                if (userAuth != null)
-                {
-                    res = true;
-                }
+                res = true;
+            }
 
-                return res;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            return res;
         }
     }
 }

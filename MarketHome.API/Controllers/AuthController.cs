@@ -1,4 +1,5 @@
-﻿using MarketHome.Contracts.DTOs;
+﻿using MarketHome.Contracts.DTOs.Request;
+using MarketHome.Contracts.DTOs.Response;
 using MarketHome.Core.Interfaces.Services;
 using MarketHome.Shared.Handlers;
 using Microsoft.AspNetCore.Mvc;
@@ -22,24 +23,15 @@ namespace MarketHome.API.Controllers
         public async Task<IActionResult> register([FromBody] RequestEncrypDTO entity)
         {
             ResponseDTO<string> response = new ResponseDTO<string>();
-            try
+            if (!ModelState.IsValid)
             {
-                if (!ModelState.IsValid)
-                {
-                    _logger.LogError($"Error en el controller Auth: {ModelState}");
-                    return BadRequest($"Error en el controller Auth: {ModelState}");
-                }
-                var res = await service.InsertUserAuth(entity);
+                _logger.LogError($"Error en el controller Auth: {ModelState}");
+                return BadRequest($"Error en el controller Auth: {ModelState}");
+            }
+            var res = await service.InsertUserAuth(entity);
 
-                return Ok(res);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Error en Auth controller: {ex.Message}");
-                response.error = true;
-                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
-                return StatusCode(StatusCodes.Status500InternalServerError, response);
-            }
+            return Ok(res);
+
 
         }
 
@@ -47,24 +39,16 @@ namespace MarketHome.API.Controllers
         public async Task<IActionResult> login([FromBody] RequestEncrypDTO entity)
         {
             ResponseDTO<AuthDTO> response = new ResponseDTO<AuthDTO>();
-            try
-            {
-                if (!ModelState.IsValid)
-                {
-                    _logger.LogError($"Error en el controller Auth: {ModelState}");
-                    return BadRequest($"Error en el controller Auth: {ModelState}");
-                }
-                var res = await service.Login(entity);
 
-                return Ok(res);
-            }
-            catch (Exception ex)
+            if (!ModelState.IsValid)
             {
-                _logger.LogError($"Error en Auth controller: {ex.Message}");
-                response.error = true;
-                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
-                return StatusCode(StatusCodes.Status500InternalServerError, response);
+                _logger.LogError($"Error en el controller Auth: {ModelState}");
+                return BadRequest($"Error en el controller Auth: {ModelState}");
             }
+            var res = await service.Login(entity);
+
+            return Ok(res);
+
 
         }
     }

@@ -1,5 +1,4 @@
-﻿
-namespace MarketHome.Contracts.DTOs
+﻿namespace MarketHome.Contracts.DTOs.Request
 {
     public class UserDTO
     {

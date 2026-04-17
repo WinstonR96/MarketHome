@@ -1,4 +1,5 @@
-﻿using MarketHome.Contracts.DTOs;
+﻿using MarketHome.Contracts.DTOs.Request;
+using MarketHome.Contracts.DTOs.Response;
 using MarketHome.Core.Interfaces.Services;
 using MarketHome.Shared.Handlers;
 using Microsoft.AspNetCore.Mvc;
@@ -22,19 +23,9 @@ namespace MarketHome.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            ResponseDTO<IEnumerable<UnidadMedidaDTO>> response = new ResponseDTO<IEnumerable<UnidadMedidaDTO>>();
-            try
-            {
-                var res = await _service.GetAllUnidadMedida();
-                return Ok(res);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Error en Unit controller: {ex.Message}");
-                response.error = true;
-                response.message = MessageHandler.MSG_ERROR_DESCRIPTION;
-                return StatusCode(StatusCodes.Status500InternalServerError, response);
-            }
+            var res = await _service.GetAllUnidadMedida();
+            return Ok(res);
+
         }
     }
 }

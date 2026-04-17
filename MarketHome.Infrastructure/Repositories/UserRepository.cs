@@ -16,15 +16,9 @@ namespace MarketHome.Infrastructure.Repositories
 
         public async Task<User> getByIdAuth(long id)
         {
-            try
-            {
-                var user = await dbContext.Users.Where(s => s.IdAuth == id).FirstOrDefaultAsync();
-                return user;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            var user = await dbContext.Users.Where(s => s.IdAuth == id).FirstOrDefaultAsync();
+            return user;
+
         }
     }
 }
