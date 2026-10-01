@@ -1,6 +1,6 @@
-@MarketHome.API_HostAddress = http://localhost:5112
-
-GET {{MarketHome.API_HostAddress}}/weatherforecast/
+GET Test Controller
+###
+GET http://localhost:5002/api/v1/test
 Accept: application/json
 
 ###
