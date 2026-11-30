@@ -1,13 +1,269 @@
 ﻿@inherits LayoutComponentBase
+@using MarketHome.Client.Helper
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
+@using System.Text.Json
+@using BlazorBootstrap
+@using MarketHome.Shared.Config
+@using MarketHome.Shared.Handlers
+@using MarketHome.Shared.Helpers
+@inject NavigationManager navigationManager
+@inject ISessionStorageService sessionStorage
+@inject IOptions<AppConfigWEB> options
+@inject AppStateService appStateService;
+@implements IDisposable
+@inject HttpClient Http
+@inject IJSRuntime JSRuntime
+
+
 <div class="page">
-    @* <div class="sidebar">
-        <NavMenu />
-    </div> *@
+    @if (appStateService.IsLogged)
+    {
+        <div class="sidebar">
+            <NavMenu />
+        </div>
+    }
 
     <main>
-        @* <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>*@
-            @Body
+        @if (appStateService.IsLogged)
+        {
+            <div class="top-row px-4">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                    <span class="bi bi-cart-plus-fill" aria-hidden="true"></span> <span class="badge text-bg-secondary">@appStateService.Count</span>
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        Bienvenido @appStateService.User
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><button type="button" class="btn btn-link" @onclick="() => goToProfile(appStateService.UserId)">Perfil</button></li>
+                        <li><button type="button" class="btn btn-link" onclick="@cerrarSesion">Cerrar sesión</button></li>
+                    </ul>
+                </div>
+            </div>
+
+        }
+        @Body
+
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Carrito de compra</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        @if (appStateService.Count > 0)
+                        {
+                            <div class="container">
+                                @foreach(var item in appStateService.LogMarketDTOs)
+                                {
+                                    @if(item.Quantity >= 1)
+                                    {
+                                        isDisable = true;
+                                    }
+                                    else
+                                    {
+                                        isDisable = false;
+                                    }
+                                    string id = $"btn-{indice}";
+                                    <div class="row" style="height: 4.5rem;">
+                                        <div class="col-2" style="height: 100%;">                                            
+                                            <img src="@item.Product.UrlImage" style="height: 100%; width: 100%; border: 1px solid #f0f0f0;"  />
+                                        </div>
+                                        <div class="col-4">
+                                            <span>
+                                                <p style="font:1rm"><strong>@item.Product.Name</strong>
+                                                    <br/><span class="text-secondary">@item.Product.UnidadMedida</span></p>
+                                                <p style="font:1rm; color: blue; cursor: pointer;" @onclick="() => eliminarProductoDelCarrito(item.IdProduct)">Eliminar</p>
+                                            </span>
+                                        </div>
+                                        <div class="col-3">
+                                            <div class="input-group" style="border: 1px solid #f0f0f0">
+                                                <Button Id="@id" Color="ButtonColor.Light" Active="@isDisable" @onclick="() => restarCantidad(item)">
+                                                    <Icon Name="IconName.DashLg"></Icon>
+                                                </Button>
+                                                <NumberInput class="form-control" TValue="int" TextAlignment="Alignment.Center" @bind-Value="item.Quantity" AllowNegativeNumbers="false" EnableMinMax="true" Min="1" Max="15000" Step="0"/>
+                                                <Button Color="ButtonColor.Light" @onclick="() => sumarCantidad(item)">
+                                                    <Icon Name="IconName.PlusLg"></Icon>
+                                                </Button>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-3">
+                                            <InputTextArea style="border: 1px solid #f0f0f0" Rows="2" @bind-Value="item.Description" placeholder="Si necesita, escriba aquí sus observaciones" />
+                                        </div>
+                                    </div>
+                                    <hr/>
+                                    indice++;
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p>No tienes elementos en el carrito de compra</p>
+                        }
+                    </div>
+                    <div class="modal-footer">
+                        @if(appStateService.Count > 0)
+                        {
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" @onclick="vaciarCarrito">Vaciar carrito</button>
+                            @if (appStateService.IsUpdateLogMarket)
+                            {
+                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="@actualizarMercado">Actualizar mercado</button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="@confirmarMercado">Confirmar mercado</button>
+                            }
+
+                        }
+                        else
+                        {
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <Preload LoadingText="Loading..." />
     </main>
 </div>
+
+@code{
+
+    ResponseDTO<List<LogMarketDTO>>? response;
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
+    private bool isDisable = false;
+    private int indice = 1;
+
+    protected override void OnInitialized()
+    {
+        appStateService.OnChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        appStateService.OnChange -= StateHasChanged;
+    }
+
+    private void cerrarSesion()
+    {
+        PreloadService.Show(SpinnerColor.Light, "Cerrando sesión");
+        sessionStorage.Clear();
+        sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, false);
+        appStateService.IsLogged = false;
+        appStateService.User = String.Empty;
+        PreloadService.Hide();
+        navigationManager.NavigateTo("login");
+    }
+
+    private void vaciarCarrito()
+    {
+        PreloadService.Show(SpinnerColor.Light, "Vaciando carrito");
+        appStateService.LogMarketDTOs.Clear();
+        appStateService.Count = appStateService.LogMarketDTOs.Count;
+        appStateService.IsUpdateLogMarket = false;
+        PreloadService.Hide();
+    }
+
+    private void eliminarProductoDelCarrito(long id)
+    {
+        PreloadService.Show(SpinnerColor.Light, "Actualizando carrito");
+        var itemToRemove = appStateService.LogMarketDTOs.FirstOrDefault(r => r.IdProduct == id);
+        appStateService.LogMarketDTOs.Remove(itemToRemove);
+        appStateService.Count = appStateService.LogMarketDTOs.Count;
+        PreloadService.Hide();
+    }
+
+    private async void confirmarMercado()
+    {
+        PreloadService.Show(SpinnerColor.Light, "Confirmando mercado");
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}logmarket", appStateService.LogMarketDTOs);
+        var jsonString = await res.Content.ReadAsStringAsync();
+        response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success)
+        {            
+            appStateService.Count = 0;
+            appStateService.LogMarketDTOs.Clear();
+            PreloadService.Hide();
+            await JSRuntime.InvokeVoidAsync("alert", response.Message);
+            navigationManager.NavigateTo("logmarket");
+        }
+        else
+        {
+            appStateService.Count = 0;
+            appStateService.LogMarketDTOs.Clear();
+            PreloadService.Hide();
+            await JSRuntime.InvokeVoidAsync("alert", $"{response.Message} {Utils.StringMonth()} por favor editelo si desea añadir mas productos");
+        }
+    }
+
+    private async void actualizarMercado()
+    {
+        PreloadService.Show(SpinnerColor.Light, "Actualizando mercado");
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}logmarket/update", appStateService.LogMarketDTOs);
+        var jsonString = await res.Content.ReadAsStringAsync();
+        response = JsonSerializer.Deserialize<ResponseDTO<List<LogMarketDTO>>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success)
+        {
+            appStateService.Count = 0;
+            appStateService.LogMarketDTOs.Clear();
+            appStateService.IsUpdateLogMarket = false;
+            PreloadService.Hide();
+            await JSRuntime.InvokeVoidAsync("alert", response.Message);
+            navigationManager.NavigateTo("logmarket");
+        }
+        else
+        {
+            appStateService.Count = 0;
+            appStateService.LogMarketDTOs.Clear();
+            PreloadService.Hide();
+            await JSRuntime.InvokeVoidAsync("alert", $"{response.Message} {Utils.StringMonth()} por favor editelo si desea añadir mas productos");
+        }
+    }
+
+    private void goToProfile(string id)
+    {
+        navigationManager.NavigateTo($"profile/{id}");
+    }
+
+    private async void restarCantidad(LogMarketDTO logMarketDTO)
+    {
+        if(logMarketDTO.Quantity > 1)
+        {
+            appStateService.LogMarketDTOs.Where(s => s.Id == logMarketDTO.Id).Select(s => { s.Quantity -= 1; return s; }).ToList();
+            appStateService.OnChange += StateHasChanged;
+        }
+        else
+        {
+            bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm", "¿Desea eliminar el producto?");
+            if (confirmed)
+            {
+                PreloadService.Show(SpinnerColor.Light, "Actualizando carrito");
+                var itemToRemove = appStateService.LogMarketDTOs.FirstOrDefault(r => r.IdProduct == logMarketDTO.IdProduct);
+                appStateService.LogMarketDTOs.Remove(itemToRemove);
+                appStateService.Count = appStateService.LogMarketDTOs.Count;
+                PreloadService.Hide();
+            }
+            else
+            {
+                return;
+            }
+        }
+    }
+
+    private async void sumarCantidad(LogMarketDTO logMarketDTO)
+    {
+        appStateService.LogMarketDTOs.Where(s => s.Id == logMarketDTO.Id).Select(s => { s.Quantity += 1; return s; }).ToList();
+        appStateService.OnChange += StateHasChanged;
+    }
+
+}

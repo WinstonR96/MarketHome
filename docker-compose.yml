@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+# --- Base de Datos SQL Server ---
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: markethome_sql_container
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Biyu2026*_# # Cambia esta contraseña por una segura
+      - MSSQL_PID=Express # O Developer si prefieres esa edición
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+      - ./Recursos:/var/opt/mssql/backup
+    networks:
+      - markethome-net
+  
+  # --- Backend (API) ---
+  markethome.api:
+    image: markethome-api:latest
+    build:
+      context: .
+      dockerfile: MarketHome.API/Dockerfile
+    container_name: markethome_api_container
+    ports:
+      - "5002:8080"
+      - "5001:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - AppConfigAPI__DB__dbConnection=Server=sqlserver;Database=MarketHome;User Id=sa;Password=Biyu2026*_#;TrustServerCertificate=True;
+    depends_on:
+      - sqlserver
+    networks:
+      - markethome-net
+
+# --- Frontend (Blazor) ---
+  markethome.client:
+    image: markethome-client:latest
+    build:
+      context: .
+      dockerfile: MarketHome.Client/Dockerfile
+    container_name: markethome_client_container
+    ports:
+      - "8080:80"
+    depends_on:
+      - markethome.api
+    networks:
+      - markethome-net
+volumes:
+  mssql_data: # Volumen para persistir los datos de la BD
+
+networks:
+  markethome-net:
+    driver: bridge

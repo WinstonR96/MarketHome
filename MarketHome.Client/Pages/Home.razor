@@ -1,21 +1,275 @@
 ﻿@page "/"
+@page "/home"
+@using MarketHome.Client.Helper
+@using MarketHome.Shared.Config
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
+@using MarketHome.Shared.Handlers
+@using MarketHome.Shared.Helpers
+@inject HttpClient Http
 @inject NavigationManager navigationManager
+@inject ISessionStorageService sessionStorage
+@inject IOptions<AppConfigWEB> options
+@inject AppStateService appStateService;
+@inject IJSRuntime JSRuntime
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
 
-Welcome to your new app.
+<div class="container">
+    @* <div class="row">
+        <div class="col text-center">
+            <h3>Dashboard</h3>
+        </div>
+    </div> *@
+    <br />
+    @if (products == null)
+    {
+        <div class="row">
+            <div class="col text-center">
+                <p>No se encontraron registros</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col text-center">
+                <label>Filtrar por:</label><br />
+                <InputSelect class="form-select form-control-sm" TValue="string" Value="@filterBy" ValueChanged="HandleChangeSelectFil" ValueExpression="@(() => filterBy)">
+                    <option value="Seleccione">Seleccione</option>
+                    <option value="Nombre">Nombre</option>
+                    <option value="Categoria">Categoria</option>
+                </InputSelect>
+            </div>
+            <div class="col text-center">
+                @if (filterProductRequired)
+                {
+                    <label>Buscar:</label>
+                    <br />
+                    <input class="form-control" @bind="@productSearch" @bind:event="onchange" @bind:after="HandlerNameSearch" />
+                }
+                @if (filterCategoryRequired)
+                {
+                    <label>Buscar:</label>
+                    <br />
+                    <input class="form-text form-control-sm" @bind="@categorySearch" @bind:event="onchange" @bind:after="HandlerCategorySearch" />
+                }
+            </div>
+            <div class="col text-center">
+                <label>Ordenar por:</label><br />
+                <InputSelect class="form-select form-control-sm" TValue="string" Value="@orderBy" ValueChanged="HandleChangeSelect" ValueExpression="@(() => orderBy)">
+                    <option value="Seleccione">Seleccione</option>
+                    <option value="NombreAscendente">Nombre Ascendente</option>
+                    <option value="NombreDescendente">Nombre Descendente</option>
+                    <option value="CategoriaAscendente">Categoria Ascendente</option>
+                    <option value="CategoriaDescendente">Categoria Descendente</option>
+                </InputSelect>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            @foreach (var product in products)
+            {
+                <br />
+                <div class="col-2">
+                    <br />
+                    <div class="card-group">
+                        <br />
+                        <div class="card" style="width: 21rem; height: 20rem; border: 1px solid #f0f0f0">
+                            <img src="@product.UrlImage" class="card-img-top" alt="..." style="object-fit: cover; height: 50%; border: 1px solid #f0f0f0;">
 
-@code{
-    bool isLogged = true;
+                            <div class="card-body" style="object-fit: cover; height: 30%; width: 100%">
+                                <div class="row" style="height: 100%">
+                                    <div class="col-9 text-start" style="height: 100%">
+                                        @* <Tooltip Class="card-title" style="height:100%" Title="@product.Name" Placement="TooltipPlacement.Top">
+                                           @product.Name
+                                        </Tooltip> *@
+                                        <p class="card-text" style="height:20%">@product.Name</p>
+                                    </div>
+                                    <div class="col-3 text-end" style="height: 100%">
+                                        <Icon Name="IconName.CartPlusFill" Size="IconSize.x3" Style="cursor: pointer; height: 80%;" @onclick="() => addToCart(product.Id)" />
+                                        @* <p class="card-text text-secondary" style="height:20%">@product.UnidadMedida</p> *@
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer" style="object-fit: cover; height: 20%;">
+                                <div class="row">
+                                    <div class="col text-start">
+                                        <p>@product.Category</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                    </div>
+                    <br />
+                </div>
+                <br />
+            }
+        </div>
+    }
+    <Toasts class="p-3" Messages="messages" AutoHide="true" Delay="3000" Placement="ToastsPlacement.BottomRight" />
+</div>
+
+@code {
+    bool isLogged = false;
+    private IEnumerable<ProductDTO>? products = new List<ProductDTO>();
+    private IEnumerable<ProductDTO>? productsAux = new List<ProductDTO>();
+    private List<LogMarketDTO>? logMarketDTOs = new List<LogMarketDTO>();
+    string productSearch = String.Empty;
+    string categorySearch = String.Empty;
+    string orderBy = "Seleccione";
+    string filterBy = "Seleccione";
+    bool filterCategoryRequired = false;
+    bool filterProductRequired = false;
+    List<ToastMessage> messages = new List<ToastMessage>();
+
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        }
+    }
 
     protected override async Task OnInitializedAsync()
     {
-        if (isLogged)
+
+        if (options.Value.debug)
+        {
+            sessionStorage.SetItem(SessionStorageHandler.IS_LOGGED, true);
+            sessionStorage.SetItem(SessionStorageHandler.USER, "Admin");
+            appStateService.IsLogged = true;
+            appStateService.User = "Admin";
+        }
+        isLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        if (!isLogged)
         {
             navigationManager.NavigateTo("login");
         }
+        else
+        {
+            PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+            appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+            appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
+            var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<ProductDTO>>>($"{options.Value.ApiURL}product");
+            products = res.Data;
+            productsAux = products;
+            PreloadService.Hide();
+        }
     }
+
+    private void gotocategorydash()
+    {
+        navigationManager.NavigateTo("category");
+    }
+
+    private void HandlerNameSearch()
+    {
+        products = productsAux;
+        products = products.Where(s => s.Name.ToLower().Contains(productSearch.ToLower()));
+    }
+
+    private void HandleChangeSelect(string selectedValue)
+    {
+        products = productsAux;
+        orderBy = selectedValue;
+        switch (selectedValue)
+        {
+            case "Seleccione":
+                products = products.OrderBy(s => s.Id);
+                break;
+            case "NombreAscendente":
+                products = products.OrderBy(s => s.Name);
+                break;
+            case "NombreDescendente":
+                products = products.OrderByDescending(s => s.Name);
+                break;
+            case "CategoriaAscendente":
+                products = products.OrderBy(s => s.Category);
+                break;
+            case "CategoriaDescendente":
+                products = products.OrderByDescending(s => s.Category);
+                break;
+            default:
+                products = products.OrderBy(s => s.Id);
+                break;
+
+        }
+    }
+    private void HandleChangeSelectFil(string selectedValue)
+    {
+        products = productsAux;
+        filterBy = selectedValue;
+        switch (selectedValue)
+        {
+            case "Seleccione":
+                filterCategoryRequired = false;
+                filterProductRequired = false;
+                break;
+            case "Nombre":
+                filterCategoryRequired = false;
+                filterProductRequired = true;
+                break;
+            case "Categoria":
+                filterCategoryRequired = true;
+                filterProductRequired = false;
+                break;
+            default:
+                filterCategoryRequired = false;
+                filterProductRequired = false;
+                break;
+
+        }
+    }
+    private void HandlerCategorySearch()
+    {
+        products = productsAux;
+        products = products.Where(s => s.Category.ToLower().Contains(categorySearch.ToLower()));
+    }
+
+    private void addToCart(long id)
+    {
+        logMarketDTOs = appStateService.LogMarketDTOs;
+        var product = products.Where(options => options.Id == id).FirstOrDefault();
+        var res = appStateService.LogMarketDTOs.Where(s => s.IdProduct == product.Id).FirstOrDefault();
+        if (res == null)
+        {
+            logMarketDTOs.Add(
+            new LogMarketDTO()
+                {
+                    IdProduct = product.Id,
+                    Month = Utils.StringMonth(),
+                    Year = Utils.StringYear(),
+                    Quincena = Utils.getQuincena(),
+                    Product = product,
+                    Quantity = 1,
+                    Description = "Sin Observaciones"
+                }
+            );
+            appStateService.LogMarketDTOs = logMarketDTOs;
+            appStateService.Count = logMarketDTOs.Count;
+            ShowMessage(ToastType.Primary, $"{product.Name} agregado al carrito");
+        }
+        else
+        {
+            ShowMessage(ToastType.Warning, $"{product.Name} ya esta agregado, actualize la cantidad desde el carrito");
+        }
+
+    }
+
+    private void ShowMessage(ToastType toastType, string message) => messages.Add(CreateToastMessage(toastType, message));
+
+    private ToastMessage CreateToastMessage(ToastType toastType, string message)
+    => new ToastMessage
+        {
+            Type = toastType,
+            Title = "Carrito de compra",
+            HelpText = $"{DateTime.Now}",
+            Message = message,
+        };
 }
 

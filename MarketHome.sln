@@ -1,11 +1,21 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.13.35931.197
+# Visual Studio Version 18
+VisualStudioVersion = 18.4.11626.88
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.API", "MarketHome.API\MarketHome.API.csproj", "{A62C77B3-C15C-4E7D-B194-4055DC8D0513}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Client", "MarketHome.Client\MarketHome.Client.csproj", "{5A5981E3-09BE-4E4B-B71D-8B89246DD23E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Shared", "MarketHome.Shared\MarketHome.Shared.csproj", "{D89170FA-3565-49D0-A474-C00A9E32B0EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Infrastructure", "MarketHome.Infrastructure\MarketHome.Infrastructure.csproj", "{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Core", "MarketHome.Core\MarketHome.Core.csproj", "{0C0AB167-B37E-4BCB-88DF-3D1617420A5D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Services", "MarketHome.Services\MarketHome.Services.csproj", "{268E8C2C-CA66-4336-9703-98A0234418DD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketHome.Contracts", "MarketHome.Contracts\MarketHome.Contracts.csproj", "{99A69091-BE02-A25E-91C1-C0E566400D9B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +31,26 @@ Global
 		{5A5981E3-09BE-4E4B-B71D-8B89246DD23E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5A5981E3-09BE-4E4B-B71D-8B89246DD23E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5A5981E3-09BE-4E4B-B71D-8B89246DD23E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D89170FA-3565-49D0-A474-C00A9E32B0EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D89170FA-3565-49D0-A474-C00A9E32B0EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D89170FA-3565-49D0-A474-C00A9E32B0EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D89170FA-3565-49D0-A474-C00A9E32B0EE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA99209B-C36F-4134-BB8D-BE0AAC3FC992}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0C0AB167-B37E-4BCB-88DF-3D1617420A5D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C0AB167-B37E-4BCB-88DF-3D1617420A5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C0AB167-B37E-4BCB-88DF-3D1617420A5D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C0AB167-B37E-4BCB-88DF-3D1617420A5D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{268E8C2C-CA66-4336-9703-98A0234418DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{268E8C2C-CA66-4336-9703-98A0234418DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{268E8C2C-CA66-4336-9703-98A0234418DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{268E8C2C-CA66-4336-9703-98A0234418DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{99A69091-BE02-A25E-91C1-C0E566400D9B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{99A69091-BE02-A25E-91C1-C0E566400D9B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{99A69091-BE02-A25E-91C1-C0E566400D9B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{99A69091-BE02-A25E-91C1-C0E566400D9B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

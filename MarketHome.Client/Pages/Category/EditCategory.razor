@@ -1,0 +1,147 @@
+﻿@page "/category/edit/{Id:int}"
+@using System.Text.Json
+@using MarketHome.Client.Helper
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
+@using MarketHome.Shared.Config
+@using MarketHome.Shared.Handlers
+@inject IJSRuntime JSRuntime
+@inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
+@inject NavigationManager navigationManager
+@inject AppStateService appStateService;
+@inject ISessionStorageService sessionStorage
+
+<PageTitle>Editar Category</PageTitle>
+
+
+<div class="container-fluid text-center">
+    <br />
+    <div class="row">
+        <div class="col"></div>
+        <div class="col">
+            <h3>Editar Categoria</h3>
+        </div>
+        <div class="col text-end">
+            <button class="btn btn-primary" onclick="@gotodash">Cancelar</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <EditForm Model="@category" OnValidSubmit="@Edit">
+                <h1><DataAnnotationsValidator /></h1>
+                <div class="row">
+                    <div class="col">
+                        <label>Ingresar nombre categoria</label><br />
+                        <InputText class="form-control-sm" @bind-Value="@category.Name" />
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <label>Ingresar descripción categoria</label><br />
+                        <InputTextArea class="form-control-sm" @bind-Value="@category.Description" />
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <button class="btn btn-primary" type="submit">Actualizar</button>
+                    </div>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+    @if (error)
+    {
+        <br />
+        <div class="row fixed-bottom">
+            <div class="col"></div>
+            <div class="col"></div>
+            <div class="col">
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @errorMessage
+                    <button type="button" class="btn-close" onclick="@closeAlert" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private CategoryDTO? category = new CategoryDTO();
+    ResponseDTO<CategoryDTO>? response;
+    bool error = false;
+    string errorMessage = String.Empty;
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
+        var res = await Http.GetFromJsonAsync<ResponseDTO<CategoryDTO>>($"{options.Value.ApiURL}category/{Id}");
+        category = res.Data;
+        PreloadService.Hide();
+    }
+
+    protected async Task Edit()
+    {
+        if (String.IsNullOrEmpty(category.Name))
+        {
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una categoria");
+            error = true;
+            errorMessage = "Debe diligenciar una categoria";
+            return;
+        }
+        if (String.IsNullOrEmpty(category.Description))
+        {
+           // await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una descripción");
+            error = true;
+            errorMessage = "Debe diligenciar una descripción";
+            return;
+        }
+        PreloadService.Show(SpinnerColor.Light, "Actualizando data");
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}category/update", category);
+        var jsonString = await res.Content.ReadAsStringAsync();
+        response = JsonSerializer.Deserialize<ResponseDTO<CategoryDTO>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success)
+        {
+            PreloadService.Hide();
+            await JSRuntime.InvokeVoidAsync("alert", response.Message);
+            navigationManager.NavigateTo("category");
+        }
+        else
+        {
+            PreloadService.Hide();
+            //await JSRuntime.InvokeVoidAsync("alert", response.message);
+            error = true;
+            errorMessage = response.Message;
+        }
+    }
+    private void gotodash()
+    {
+        navigationManager.NavigateTo("category");
+    }
+
+    private void closeAlert()
+    {
+        error = false;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (firstRender)
+        {
+            PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        }
+    }
+
+}

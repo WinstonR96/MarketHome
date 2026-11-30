@@ -1,0 +1,302 @@
+﻿@page "/logmarket"
+@using MarketHome.Client.Helper
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
+@using MarketHome.Shared.Config
+@using MarketHome.Shared.Handlers
+@using MarketHome.Shared.Helpers
+@implements IDisposable
+@inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
+@inject NavigationManager navigationManager
+@inject IJSRuntime JS
+@inject AppStateService appStateService;
+@inject ISessionStorageService sessionStorage
+
+
+
+
+<div class="container">
+    <br />
+    <div class="row">
+        <div class="col-4 text-center">
+            <br />
+            <h3>Historicos de mercados</h3>
+        </div>
+        <div class="col-8">
+            <div class="row">
+                <div class="col-10 text-center">
+                    <div class="row">
+                        <div class="col-4"></div>
+                        <div class="col-4">
+                            <label>Filtrar por:</label>
+                            <InputSelect class="form-select form-control-sm" TValue="string" Value="@year" ValueChanged="HandleChangeSelectYear" ValueExpression="@(() => year)">
+                                @foreach (var a in anos)
+                                {
+                                    <option value="@a">@a</option>
+                                }
+                            </InputSelect>
+                        </div>
+                        <div class="col-4"></div>
+                    </div>                                        
+                </div>
+                <div class="col-2 text-end">
+                    <br />
+                    <button class="btn btn-primary" onclick="@gotohome">Volver</button>
+                </div>
+            </div>        
+            
+        </div>
+    </div>
+    <br />
+    <hr />
+    <br />
+    <div class="row">
+        <div class="col-1"></div>
+        <div class="col-10" style="border: 1px solid #f0f0f0">
+            @if (logMarketDTOs == null)
+            {
+                <p><em>No se encontraron datos...</em></p>
+            }
+            else
+            {
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item active" aria-current="page">@year</li>
+                    </ol>
+                </nav>
+                <div class="accordion accordion-flush" id="accordionFlushExample">
+                    @foreach (var mes in GetMonths_(logMarketDTOs))
+                    {
+                        string id = $"flush-collapseOne{mes}{year}";
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#@id" aria-expanded="false" aria-controls="@id">
+                                    @mes.ToUpper()
+                                </button>
+                            </h2>
+                            <div id="@id" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body">
+                                    @if (getByMonth(mes) == null)
+                                    {
+                                        <p><em>Loading...</em></p>
+                                    }
+                                    else
+                                    {
+                                        <div class="accordion accordion-flush" id="accordionFlushExample2">
+                                            @foreach (var quincena in GetQuincena(getByMonth(mes)))
+                                            {
+                                                string id_ = $"flush-collapseOne{mes}{quincena}{year}";
+                                                <div class="accordion-item">
+                                                    <h2 class="accordion-header">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#@id_" aria-expanded="false" aria-controls="@id_">
+                                                            Quincena @quincena.ToUpper()
+                                                        </button>
+                                                    </h2>
+                                                    <div id="@id_" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample2">
+                                                        <div class="accordion-body">
+                                                            <div class="row">
+                                                                <div class="col text-end">
+                                                                    <br />
+                                                                    @if (getByMonth(mes).FirstOrDefault().Month.Equals(monthCurrent) && getByQuincena(quincena, mes).FirstOrDefault().Quincena.Equals(quincenaCurrent))
+                                                                    {
+                                                                       <button class="btn btn-link" type="button" @onclick="() => edit(mes, quincena)">Editar Mercado</button>
+                                                                       
+                                                                    }
+                                                                    <button class="btn btn-link" type="button" @onclick="() => detailt(mes,year,quincena)">Ver detalles</button>
+                                                                    <br />
+                                                                </div>
+                                                            </div>
+                                                            <br />
+                                                            <table class="table dtLogMarmet" id="dtLogMarmet">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Nombre</th>
+                                                                        <th>Categoria</th>
+                                                                        <th>Cantidad</th>
+                                                                        <th>Observaciones</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    @foreach (var item in getByQuincena(quincena, mes))
+                                                                    {
+                                                                        <tr>
+                                                                            <td>@item.Product.Name</td>
+                                                                            <td>@item.Product.Category</td>
+                                                                            <td>@item.Quantity @item.Product.UnidadMedida</td>
+                                                                            <td>@item.Description</td>
+                                                                        </tr>
+                                                                    }
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+        <div class="col-1"></div>
+    </div>
+</div>
+
+
+@code {
+    private IEnumerable<LogMarketDTO>? logMarketDTOs;
+    private IEnumerable<LogMarketDTO>? logMarketDTOsaux = new List<LogMarketDTO>();
+    private List<string> meses = new List<string>();
+    private List<string> mesesAux = new List<string>();
+    private List<string> anos = new List<string>();
+    private string year = DateTime.Now.Year.ToString();
+    private string monthCurrent = Utils.StringMonth();
+    private string quincenaCurrent = Utils.getQuincena();
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
+        var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<LogMarketDTO>>>($"{options.Value.ApiURL}logmarket");
+        logMarketDTOs = res.Data;
+        logMarketDTOsaux = logMarketDTOs;        
+        if (logMarketDTOs != null)
+        {
+            GetMonths(logMarketDTOs);
+            GetYears(logMarketDTOs);
+            logMarketDTOs = logMarketDTOs.Where(s => s.Year.Equals(year));
+        }
+        PreloadService.Hide();
+    }
+
+    private void gotohome()
+    {
+        navigationManager.NavigateTo("home");
+    }
+
+    private void GetMonths(IEnumerable<LogMarketDTO> logMarketDTOs)
+    {
+        foreach (var item in logMarketDTOs)
+        {
+            if (!meses.Contains(item.Month))
+            {
+                meses.Add(item.Month);
+            }
+        }
+
+        meses.Reverse();
+    }
+
+    private List<string> GetMonths_(IEnumerable<LogMarketDTO> logMarketDTOs)
+    {
+        List<string> meses_ = new List<string>();
+        foreach (var item in logMarketDTOs)
+        {
+            if (!meses_.Contains(item.Month))
+            {
+                meses_.Add(item.Month);
+            }
+        }
+
+        meses_.Reverse();
+        return meses_;
+    }
+
+    private List<string> GetQuincena(List<LogMarketDTO> logMarketDTOs)
+    {
+        List<string> quincenas = new List<string>();
+        foreach (var item in logMarketDTOs)
+        {
+            if (!quincenas.Contains(item.Quincena))
+            {
+                quincenas.Add(item.Quincena);
+            }
+        }
+
+        quincenas.Reverse();
+        return quincenas;
+    }
+
+    private void GetYears(IEnumerable<LogMarketDTO> logMarketDTOs)
+    {
+        foreach (var item in logMarketDTOs)
+        {
+            if (!anos.Contains(item.Year))
+            {
+                anos.Add(item.Year);
+            }
+        }
+
+        anos.Reverse();
+    }
+
+    private List<LogMarketDTO> getByMonth(string month)
+    {
+        List<LogMarketDTO> logMarkets = new List<LogMarketDTO>();
+        logMarkets = logMarketDTOs.Where(s => s.Month.ToLower().Equals(month.ToLower())).ToList();
+        return logMarkets;
+    }
+
+    private List<LogMarketDTO> getByQuincena(string quincena, string mes)
+    {
+        List<LogMarketDTO> logMarkets = new List<LogMarketDTO>();
+        logMarkets = logMarketDTOs.Where(s => s.Month.Equals(mes) && s.Quincena.ToLower().Equals(quincena.ToLower())).ToList();
+        return logMarkets;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (firstRender)
+        {
+            PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        }
+        if (logMarketDTOs is not null)
+        {
+            // await JS.InvokeVoidAsync("DataTablesLog.destroyDataTablesLog");
+            // await JS.InvokeVoidAsync("DataTablesLog.buildDataTablesLog");
+        }
+    }
+
+    async void IDisposable.Dispose()
+    {
+        await JS.InvokeVoidAsync("DataTablesLog.destroyDataTablesLog");
+    }
+
+    private async void edit(string mes, string quincena)
+    {
+        var marketLogs = getByMonth(mes);
+        marketLogs = marketLogs.Where(s => s.Quincena.Equals(quincena)).ToList();
+        appStateService.LogMarketDTOs = marketLogs;
+        appStateService.Count = marketLogs.Count;
+        appStateService.IsUpdateLogMarket = true;
+        await JS.InvokeVoidAsync("alert", "Carrito de compra cargado");
+        navigationManager.NavigateTo("home");
+    }
+
+    private async void detailt(string mes, string year, string quincena)
+    {
+        navigationManager.NavigateTo($"logmarket/detail?month={mes}&year={year}&quincena={quincena}");
+    }
+
+    private async void HandleChangeSelectYear(string selectedValue)
+    {
+        
+        logMarketDTOs = logMarketDTOsaux;
+        year = selectedValue;
+        logMarketDTOs = logMarketDTOs.Where(s => s.Year.ToLower().Contains(year));
+        if (logMarketDTOs is not null)
+        {
+            // await JS.InvokeVoidAsync("DataTablesLog.destroyDataTablesLog");
+            // await JS.InvokeVoidAsync("DataTablesLog.buildDataTablesLog");
+        }
+    }
+
+}

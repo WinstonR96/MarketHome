@@ -1,0 +1,243 @@
+﻿@page "/product/edit/{Id:int}"
+@using System.Text.Json
+@using MarketHome.Client.Helper
+@using MarketHome.Contracts.DTOs.Request
+@using MarketHome.Contracts.DTOs.Response
+@using MarketHome.Shared.Config
+@using MarketHome.Shared.Handlers
+@inject IJSRuntime JSRuntime
+@inject IOptions<AppConfigWEB> options
+@inject HttpClient Http
+@inject NavigationManager navigationManager
+@inject AppStateService appStateService;
+@inject ISessionStorageService sessionStorage
+
+<div class="container-fluid text-center">
+    <br />
+    <div class="row">
+        <div class="col"></div>
+        <div class="col">
+            <h3>Editar Producto</h3>
+        </div>
+        <div class="col text-end">
+            <button class="btn btn-primary" onclick="@gotodash">Cancelar</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <EditForm Model="@product" OnValidSubmit="@Edit">
+                <h1><DataAnnotationsValidator /></h1>
+                <div class="row">
+                    <div class="col">
+                        <label>Ingresar nombre producto</label><br />
+                        <InputText class="form-control-sm" @bind-Value="@product.Name" />
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <label>Ingresar descripción producto</label><br />
+                        <InputTextArea class="form-control-sm" @bind-Value="@product.Description" />
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <label>Seleccione Categoria</label><br />
+                        <InputSelect class="form-control-sm" @bind-Value="@product!.IdCategory">
+                            @if (categories != null)
+                            {
+                                <option value="0">Seleccione</option>
+                                @foreach (var category in categories)
+                                {
+                                    <option value="@category.Id">@category.Name</option>
+                                }
+                            }
+                        </InputSelect>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <label>Seleccione Unidad</label><br />
+                        <InputSelect class="form-control-sm" @bind-Value="@product!.Id_UnidadMedida">
+                            @if (unidades != null)
+                            {
+                                <option value="0">Seleccione</option>
+                                @foreach (var unidad in unidades)
+                                {
+                                    <option value="@unidad.Id">@unidad.Name</option>
+                                }
+                            }
+                        </InputSelect>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col">
+                        <label>Subir imagen</label><br />
+                        <InputFile class="form-control-sm" OnChange="OnFileChange" />
+                    </div>
+                </div>
+                <br />
+                @if (isFileUpload)
+                {
+                    <div class="row">
+                        <div class="col">
+                            <img src="@product.UrlImage" style="width: 18rem; height: 20rem;" />
+                        </div>
+                    </div>
+                    <br />
+                }
+                <div class="row">
+                    <div class="col">
+                        <button class="btn btn-primary" type="submit">Actualizar</button>
+                    </div>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+    @if (error)
+    {
+        <br />
+        <div class="row fixed-bottom">
+            <div class="col"></div>
+            <div class="col"></div>
+            <div class="col">
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @errorMessage
+                    <button type="button" class="btn-close" onclick="@closeAlert" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private IEnumerable<CategoryDTO>? categories;
+    private IEnumerable<UnidadMedidaDTO>? unidades;
+    private ProductDTO? product = new ProductDTO();
+    ResponseDTO<ProductDTO>? response;
+    bool error = false;
+    string errorMessage = String.Empty;
+    bool isFileUpload = false;
+    [Inject] protected PreloadService PreloadService { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        appStateService.IsLogged = sessionStorage.GetItem<bool>(SessionStorageHandler.IS_LOGGED);
+        appStateService.User = sessionStorage.GetItem<string>(SessionStorageHandler.USER);
+        var res = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<CategoryDTO>>>($"{options.Value.ApiURL}category");
+        categories = res.Data;
+        var resunidad = await Http.GetFromJsonAsync<ResponseDTO<IEnumerable<UnidadMedidaDTO>>>($"{options.Value.ApiURL}unit");
+        unidades = resunidad.Data;
+        var resPro = await Http.GetFromJsonAsync<ResponseDTO<ProductDTO>>($"{options.Value.ApiURL}product/{Id}");
+        product = resPro.Data;
+        if (!String.IsNullOrEmpty(product.UrlImage))
+        {
+            isFileUpload = true;
+        }
+        PreloadService.Hide();
+    }
+
+    private void gotodash()
+    {
+        navigationManager.NavigateTo("product");
+    }
+
+    protected async Task Edit()
+    {
+        if (String.IsNullOrEmpty(product.Name))
+        {
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar un producto");
+            error = true;
+            errorMessage = "Debe diligenciar un producto";
+            return;
+        }
+        if (String.IsNullOrEmpty(product.Description))
+        {
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe diligenciar una descripción");
+            error = true;
+            errorMessage = "Debe diligenciar una descripción";
+            return;
+        }
+        if (product.IdCategory == 0)
+        {
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe asignar una categoria");
+            error = true;
+            errorMessage = "Debe diligenciar una categoria";
+            return;
+        }
+        if (product.Id_UnidadMedida == 0)
+        {
+            //await JSRuntime.InvokeVoidAsync("alert", "Debe asignar una categoria");
+            error = true;
+            errorMessage = "Debe diligenciar una unidad de medida";
+            return;
+        }
+        Console.WriteLine($"categoria seleccionada: {product.IdCategory}");
+        PreloadService.Show(SpinnerColor.Light, "Actualizando data");
+        var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}product/update", product);
+        var jsonString = await res.Content.ReadAsStringAsync();
+        response = JsonSerializer.Deserialize<ResponseDTO<ProductDTO>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success)
+        {
+            PreloadService.Hide();
+            await JSRuntime.InvokeVoidAsync("alert", response.Message);
+            navigationManager.NavigateTo("product");
+        }
+        else
+        {
+            PreloadService.Hide();
+            //await JSRuntime.InvokeVoidAsync("alert", response.message);
+            error = true;
+            errorMessage = response.Message;
+        }
+    }
+
+    private async Task OnFileChange(InputFileChangeEventArgs e)
+    {
+        if (e.File.Name.ToLower().Contains(".png") || e.File.Name.ToLower().Contains(".jpg") || e.File.Name.ToLower().Contains(".jpeg"))
+        {
+            isFileUpload = true;
+            var format = e.File.ContentType;
+            var resizeImage = await e.File.RequestImageFileAsync(format, 288, 320);
+            var buffer = new byte[resizeImage.Size];
+            await resizeImage.OpenReadStream().ReadAsync(buffer);
+            var imageData = $"data:{format};base64,{Convert.ToBase64String(buffer)}";
+
+            product.UrlImage = imageData;
+
+            //await JSRuntime.InvokeVoidAsync("alert", imageData);
+        }
+        else
+        {
+            //await JSRuntime.InvokeVoidAsync("alert", "Wrong format selected");
+            error = true;
+            errorMessage = "Escoja un formato correcto";
+        }
+
+    }
+
+    private void closeAlert()
+    {
+        error = false;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (firstRender)
+        {
+            PreloadService.Show(SpinnerColor.Light, "Obteniendo data");
+        }
+    }
+
+}
