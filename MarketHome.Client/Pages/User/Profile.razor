@@ -177,8 +177,11 @@
         userCreate.IdAuth = Id;
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}user", userCreate);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO<long>>(jsonString);
-        if (!response.Success && response.Data > 0)
+        response = JsonSerializer.Deserialize<ResponseDTO<long>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success && response.Data > 0)
         {
             PreloadService.Hide();
             userEdit = userCreate;
@@ -223,8 +226,11 @@
         userEdit.IdAuth = Id;
         var res = await Http.PostAsJsonAsync($"{options.Value.ApiURL}user/update", userEdit);
         var jsonString = await res.Content.ReadAsStringAsync();
-        response = JsonSerializer.Deserialize<ResponseDTO<long>>(jsonString);
-        if (!response.Success && response.Data > 0)
+        response = JsonSerializer.Deserialize<ResponseDTO<long>>(jsonString, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        if (response.Success && response.Data > 0)
         {
             PreloadService.Hide();
             //await JSRuntime.InvokeVoidAsync("alert", response.message);
